@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold-check:
+    name: Repository scaffold check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify key project files
+        run: |
+          test -f README.md
+          test -f AGENTS.md
+          test -f MEMORY.md
+          test -f CONTRIBUTING.md
+          test -f .gitignore
