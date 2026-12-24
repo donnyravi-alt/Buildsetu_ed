@@ -1,0 +1,44 @@
+# BuildSetu — Project Commit Ledger
+
+> **Lifecycle Target:** `>= 300` meaningful, logically coherent Conventional Commits across the full development lifecycle.  
+> **Current Actual Commit Count (`docs/product-architecture`):** `10` commits (+1 ledger commit = `11` total; `5` on `main` + `6` on `docs/product-architecture`).  
+> **Policy:** Never reset or rewrite existing Git history; engineering quality and working software always take priority over commit count.
+
+---
+
+## 1. Committed History Ledger
+
+| # | Commit Hash | Branch / PR | Conventional Title / Scope | Milestone / Phase | Validation Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `df54b89` | `main` | `Initial commit` | Phase 0 (Remote init) | Verified on `origin/main` |
+| 2 | `907c6aa` | `main` | `chore: initial BuildSetu project scaffold` | Phase 0 (Scaffold) | Verified on `main` |
+| 3 | `b5c695e` | `main` | `chore: merge remote main into initial scaffold` | Phase 0 (Sync) | Verified on `main` |
+| 4 | `ce73c86` | `chore/project-foundation` | `chore: configure BuildSetu development foundation` | Phase 1 (`.agents/`, `.gitignore`, `agent-cooperation.md`) | `git diff --check` + `git check-ignore` passed |
+| 5 | `d34b9cb` | `main` (PR #1) | `Merge pull request #1 from donnyravi-alt/chore/project-foundation` | Phase 1 Merged | Merged cleanly into `main` |
+| 6 | `4f482db` | `docs/product-architecture` | `docs(governance): update agent instructions, project memory, and line-ending policy` (includes `.gitattributes` & `docs/research/`) | Phase 2–2.1 | Verified |
+| 7 | `99941a7` | `docs/product-architecture` | `docs(requirements): define SkillBridge AI scope, journeys, and scoring policy` | Phase 2–2.2 | Verified |
+| 8 | `ea0db16` | `docs/product-architecture` | `docs(architecture): specify SkillBridge AI system, DB, API, security, and ADRs` | Phase 2–2.2 | Verified |
+| 9 | `b3ffecc` | `docs/product-architecture` | `docs(audit): add Phase 2.2/3 technical audits and Phase 3 blueprint` | Phase 2.2–3 | Verified |
+| 10 | `02bb1f4` | `docs/product-architecture` | `docs(project): add implementation roadmap, onboarding context, and migration guide` | Phase 2–3 | Verified |
+| 11 | *(this commit)* | `docs/product-architecture` | `docs(ledger): record Phase 2 and Phase 3 documentation commits` | Checkpoint | Verified |
+
+---
+
+## 2. Pending Uncommitted Work
+
+None on `docs/product-architecture` once this ledger update is committed.
+
+---
+
+## 3. Natural Lifecycle Commit Emergence Plan (~300+ Meaningful Commits)
+
+| Phase / Milestone | Scope | Expected Natural Commit Range |
+| :--- | :--- | :--- |
+| **Phase 0–2.2 + 3** | Scaffold, `.agents/`, security/architecture/research/blueprint docs | 8–12 |
+| **M3 (`database/`)** | Alembic setup, 16 tables in focused migrations, constraints/indexes, seed taxonomy (`python`, `dsa`, `dbms`, `sql`), migration tests | 25–35 |
+| **M4 (`backend/`)** | FastAPI core, auth/cookie/CSRF, transactional register, diagnostic/attempt APIs, rubric engine, `SKIP LOCKED` queue, unit + integration tests | 65–85 |
+| **M5 (`frontend/`)** | React + Vite + TS shell, auth/profile, diagnostic runner, code/SQL editor, readiness dashboard, accessibility + component/Vitest tests | 65–85 |
+| **M6 (`ai-ml/` & Sandbox)** | Dedicated Sandbox VM worker, pinned Python/DSA runner, PostgreSQL ephemeral SQL runner, `/v1/diagnose`, `/v1/feedback`, prompt-injection evals | 45–60 |
+| **M7–M8 (`tests/` & CI)** | Cross-component E2E tests, contract tests, security/idempotency/timeout negative tests, CI pipelines (`ci.yml`, `pip-audit`, `npm audit`, secret scan) | 40–55 |
+| **M9 (`infrastructure/` & Phase B)** | Dockerfiles, compose, staging/prod IaC, observability, Phase B internship matching, bugfixes & maintenance | 55–75 |
+| **Total** | **Full Lifecycle** | **~303–407 meaningful commits** |
