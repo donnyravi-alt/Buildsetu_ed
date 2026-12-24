@@ -11,7 +11,8 @@ BuildSetu project repository.
 - `infrastructure/` — deployment and infrastructure configuration
 - `tests/` — shared and cross-component tests
 - `docs/` — architecture, requirements and development documentation
-- `.antigravity/` — project-specific Antigravity rules and workflows
+- `.agents/` — active Antigravity workspace rules, skills and workflow docs
+- `.antigravity/` — placeholder notes (see `.agents/` for discovered configs)
 - `.github/` — GitHub workflows and contribution templates
 
 ## Getting started

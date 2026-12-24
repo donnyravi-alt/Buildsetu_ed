@@ -1,6 +1,5 @@
-# Antigravity Rules
+# Antigravity Rules (Placeholder)
 
-Place project-specific Antigravity rules in this directory.
+> **Discovery Note:** Antigravity automatically discovers workspace rules from `AGENTS.md` and `.agents/rules/*.md` — **not** from `.antigravity/`. Place active project rules in `.agents/rules/` and keep `AGENTS.md` as the central project instruction file.
 
-Keep rules concise, scoped and consistent with the repository-level `AGENTS.md`.
 Do not store secrets or machine-specific configuration here.
