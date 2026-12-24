@@ -4,27 +4,41 @@
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.crt
+*.jks
+*.keystore
 secrets/
 
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
 .venv/
 venv/
+env/
 
 # Node / frontend
 node_modules/
 dist/
 build/
+out/
 .next/
+.turbo/
+.vite/
 coverage/
 
 # IDE and OS
 .vscode/
 .idea/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
 
@@ -33,12 +47,28 @@ Thumbs.db
 .tmp/
 temp/
 
-# Model and dataset artifacts (track intentionally via approved storage/LFS if needed)
+# Databases (local)
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Model, serialization, and dataset artifacts (track intentionally via approved storage/LFS if needed)
 *.pt
 *.pth
 *.ckpt
 *.onnx
 *.h5
+*.safetensors
+ai-ml/**/*.bin
+*.tflite
+*.pb
+*.mlmodel
+*.pkl
+*.pickle
+*.joblib
 *.parquet
 *.csv
 !**/README.md
