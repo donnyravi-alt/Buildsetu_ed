@@ -33,6 +33,7 @@ out/
 .turbo/
 .vite/
 coverage/
+*.tsbuildinfo
 
 # IDE and OS
 .vscode/
