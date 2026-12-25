@@ -35,12 +35,12 @@
 ## 6. Git Workflow & Engineering Commit Policy
 - **Never** develop directly on `main`; use descriptive branches (`feature/<name>`, `fix/<name>`, `chore/<name>`, `docs/<name>`).
 - **Never** force-push, reset, or rewrite existing shared Git history, and never push, merge, or create PRs without explicit owner approval.
-- **300+ Meaningful Commits Target:** BuildSetu targets at least **300 meaningful Git commits** over its complete development lifecycle. Engineering quality, reproducibility, and working software always take priority over commit count.
+- **400+ Meaningful Commits Target:** BuildSetu targets at least **400 meaningful Git commits** over its complete development lifecycle. Engineering quality, reproducibility, and working software always take priority over commit count.
   - Every commit must represent a genuine, logically coherent engineering change using **Conventional Commits** (`feat(...)`, `fix(...)`, `test(...)`, `docs(...)`, `chore(...)`, `refactor(...)`, `ci(...)`).
   - Keep commits focused, independently understandable, and reviewable; include relevant tests with implementation changes.
   - Maintain traceability between requirements, ADRs, implementation, and tests.
   - **Prohibited:** Empty commits, duplicate commits, artificial changes, misleading history, or splitting a single trivial change to inflate commit count.
-  - **Uncommitted Work Rule:** Existing uncommitted documentation work counts toward the 300-commit target **only when it is actually committed**.
+  - **Uncommitted Work Rule:** Existing uncommitted documentation work counts toward the 400-commit target **only when it is actually committed**.
   - **Commit Ledger:** Maintain `docs/development/commit-ledger.md` recording milestones, commit hashes, scope, and validation status, and report actual commit counts at milestone reviews.
 
 ## 7. Agent Cooperation & Tool Ownership

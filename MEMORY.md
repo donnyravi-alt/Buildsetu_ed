@@ -6,9 +6,8 @@ Concise persistent project context for AI coding agents and human contributors.
 - **Repository / Project:** BuildSetu (`https://github.com/donnyravi-alt/Buildsetu_ed`)
 - **Official Product & Brand:** **ASCENDARY** *(rebranded from SkillBridge AI on 2026-12-24; philosophy: `DISCOVER → DEVELOP → DEMONSTRATE → RISE`)*
 - **Current Phase:** `FRONTEND DEVELOPMENT`
-- **Current Milestone:** `ASCENDARY LANDING PAGE — SCROLL-DRIVEN VIDEO INTEGRATED (STAGE 2)`
-- **Current Task:** `BROWSER VERIFICATION & FINAL SIGN-OFF`
-- **Current Branch:** `feature/frontend` (branched from `main` at `6ab7f5c`, `12` commits on `main`)
+- **Current Milestone:** `MILESTONES 1–4 IMPLEMENTED — MILESTONE 4 (STUDENT DASHBOARD) AWAITING OWNER VISUAL APPROVAL`
+- **Current Branch:** `feature/frontend` (HEAD `4f6b189`, branched from `main` at `6ab7f5c`)
 
 ## Approved Decisions
 - **Target Audience & Initial Skills:** CSE/IT college students; Python, DSA, DBMS, SQL.
@@ -17,25 +16,30 @@ Concise persistent project context for AI coding agents and human contributors.
 - **Tech Stack (`ADR-0002` — Accepted 2026-12-24):** React + Vite + TypeScript (`frontend/`), Tailwind CSS, React Router, TanStack Query, React Hook Form, Zod, Lucide React; FastAPI + Python (`backend/`); PostgreSQL (`database/` + `FOR UPDATE SKIP LOCKED` pilot job queue); Managed Containers + Dedicated pull-based Sandbox VM (`infrastructure/`).
 - **Architecture:** Strict 5-domain separation (`frontend/`, `backend/`, `ai-ml/`, `database/`, `infrastructure/`) and 5-subcomponent `ai-ml/` separation (`models/`, `datasets/`, `training/`, `inference/`, `evaluation/`) per `ADR-0001`.
 - **Phase A AI/ML Simplification:** Deterministic rubric engine for `Diagnose` gap calculation; optional AI `/v1/feedback` hints only (never overrides deterministic grades).
-- **Two-Stage Video Approval Workflow:**
-  - **Stage 1:** Produce standalone 55s 16:9 abstract cinematic intro video (`ascendary-intro.mp4`, `ascendary-intro-poster.webp`, production source files) for human review.
-  - **Stage 2:** Integrate into `LandingPage.tsx` / `HeroSection.tsx` **only after explicit user approval** of the standalone video.
+- **Theme Policy:** Light-first ivory workspace (`#F7F5EF`) with forest-green shell (`#102E26` / `#153D32`). Dark/light mode toggle remains deferred until after Milestone 9.
 
-## Completed Milestones
+## Implemented vs. Planned Status
+- **Implemented (Frontend on `feature/frontend`):**
+  - **Committed (`4f6b189`):** Frozen ASCENDARY landing page (`/`), scroll-driven sticky cinematic intro video & web assets, design tokens, `AscendaryLogo`, and rebranding.
+  - **Milestone 1 (Uncommitted docs):** `docs/frontend/{FRONTEND_AUDIT_REPORT,MASTER_FRONTEND_CONTROL,WORKFLOW_EXECUTION_PROTOCOL}.md`.
+  - **Milestone 2 (Uncommitted):** Authentication UI (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`), `/early-access` Sign In / Sign Up bridge, memory-only `AuthContext`, `ProtectedRoute`, `authService.ts` contract adapter, Zod schemas + custom `zodResolver.ts`, single-brand auth layout, `vite-env.d.ts`, and `AuthFlow.test.tsx` (`12` tests).
+  - **Milestone 3 (Uncommitted):** Framed `AppShell`, collapsible forest-green `Sidebar`, aligned `56px` `Topbar`, focus-trapped `MobileNavigation` drawer, single-source-of-truth `navigation.ts` (`7` primary + `2` account routes), reusable `components/ui/workspace/` primitives, `ModuleFoundationPage.tsx`, and `DashboardFoundation.test.tsx` (`7` tests).
+  - **Milestone 4 (Uncommitted — Awaiting Owner Visual Approval):** `StudentDashboardPage.tsx` replacing `DashboardFoundationPage.tsx`, 8 modular components under `components/student/`, `types/dashboard.ts`, `services/dashboardService.ts` (honest empty defaults; zero fabricated metrics), `STUDENT_DASHBOARD_IMPLEMENTATION.md`, and `StudentDashboard.test.tsx` (`6` tests).
+  - **Temporary Dev-Only Preview (Uncommitted — Remove Before Backend Auth Integration):** `frontend/src/features/dev-preview/` + `frontend/tests/DevPreview.test.tsx` (`4` tests), double-gated by `import.meta.env.DEV === true && import.meta.env.VITE_DEV_PREVIEW === "true"`, tree-shaken out of production `dist/`.
+  - **Current Verified Checks:** `typecheck` PASS, `lint` PASS, Vitest **`37/37` across `5` files**, production `build` PASS (`0` preview strings/chunks).
+- **Planned / Not Implemented:**
+  - Frontend Milestones 5–9: Learning Workspace (`/learning`), Assessment Workspace (`/assessments`), Skill Intelligence Centre (`/intelligence`), Supporting Pages (`/profile`, `/settings`, `/progress`, `/achievements`, `/roadmap`), and final full-app QA.
+  - `backend/` (FastAPI auth/session/OAuth, readiness/diagnostics/submissions/gaps/recommendations/profile APIs), `database/` (PostgreSQL schema & migrations), `ai-ml/` (models, datasets, training, inference, evaluation), and `infrastructure/` (sandbox VM execution).
+
+## Completed Prior Milestones
 - **Phase 0–1 (Merged in PR #1, `d34b9cb`):** Initial scaffold, `.agents/` discovery setup, `.gitignore` security hardening, `docs/development/agent-cooperation.md`.
 - **Phase 2–3 Blueprint (Merged in PR #2, `6ab7f5c`):** Requirements (`docs/requirements/`), system/AI-ML/security/infra/DB/API architecture (`docs/architecture/`), ADRs (`ADR-0001`, `ADR-0002`), research (`docs/research/`), audits, commit policy, and Phase 3 technical blueprint.
-- **Frontend Foundation (`feature/frontend`, uncommitted):** React + Vite + TypeScript + Tailwind setup, ASCENDARY design tokens (`#153D32`, `#102E26`, `#E9DFC9`, `#F7F5EF`, `#8CA995`, `#252C28`, `#B88B55`, `#68746D`, `#E4E5DD`), `AscendaryLogo`, landing page (Hero + Canvas 2D `IntelligenceNetwork`, Challenge, Method, Domains, CTA, Footer, mobile nav), `DashboardShell` placeholder, and Vitest suite (`4/4` passing). Desktop visual direction approved by user via manual screenshots.
-
-## Pending Tasks & Scope Restrictions
-- **Pending:** Stage 1 standalone video production → human review → Stage 2 video integration (only after approval) → mobile viewport verification → transparent SVG logo assets (`ascendary-mark.svg`, `ascendary-logo.svg`) → M3 `database/` & M4 `backend/`.
-- **Active Scope Restrictions (Until Video Is Approved):** Do not integrate video prematurely, do not modify `LandingPage.tsx`/`HeroSection.tsx` for video, do not start dashboard development, do not modify backend/database/AI-ML, and do not commit, push, or change branches.
-- **Go / No-Go Gate:** Phase 2.1 audit (`docs/research/research-quality-audit.md`) recommends a 2-week validation pilot (`n = 30–50`) + neutral interviews/survey before full MVP engineering build.
 
 ## Technical Constraints & Known Issues
-- **Lifecycle Commit Target:** BuildSetu targets **300+ meaningful Conventional Commits** (`commit-ledger.md`). Uncommitted work counts only once committed.
-- **Logo Assets:** Only `frontend/public/assets/brand/ascendary-logo-reference.jpg` exists; transparent SVG exports (`ascendary-mark.svg`, `ascendary-logo.svg`) are not yet added.
-- **Browser Testing:** Automated Chrome DevTools MCP previously failed (`DevToolsActivePort` missing); mobile viewports (`390px`, `360px`, `768px`, `1024px`) are not yet verified in automated browser testing.
-- **Local Tools:** Antigravity + Roo Code (`rooveterinaryinc.roo-cline-3.54.0`) installed; GSD, Ralph Loop, and CodeRabbit CLI not installed locally.
+- **Lifecycle Commit Target:** BuildSetu targets **400+ meaningful Conventional Commits** over the product lifecycle (`commit-ledger.md`). Never create artificial commits to inflate the count; uncommitted work counts only once committed.
+- **Logo Assets:** Only `frontend/public/assets/brand/ascendary-logo-reference.jpg` exists; transparent SVG exports (`ascendary-mark.svg`, `ascendary-logo.svg`) are pending from owner.
+- **QA & Tooling:** Headless Edge (`puppeteer-core`) is used for automated browser QA. Antigravity is the active orchestrator; Roo Code is IDE-only; GSD, Ralph Loop, CodeRabbit CLIs, and Chrome `DevToolsActivePort` MCP are not available locally. Physical iOS/Android touch testing remains pending.
+- **Hygiene:** `.gitignore` now excludes `*.tsbuildinfo` so incremental TypeScript build caches stay uncommitted.
 
 ## Next Action
-Wait for user instruction to begin **Stage 1: Standalone Cinematic Introduction Video Production** (without modifying landing page components).
+Owner review of the approved pre-commit cleanup and updated commit sequence; wait for explicit authorization before staging, committing, pushing, or starting **Milestone 5 — Learning Workspace**.
