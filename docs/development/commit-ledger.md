@@ -1,7 +1,7 @@
 # BuildSetu — Project Commit Ledger
 
-> **Lifecycle Target:** `>= 300` meaningful, logically coherent Conventional Commits across the full development lifecycle.  
-> **Current Actual Commit Count (`docs/product-architecture`):** `10` commits (+1 ledger commit = `11` total; `5` on `main` + `6` on `docs/product-architecture`).  
+> **Lifecycle Target:** `>= 400` meaningful, logically coherent Conventional Commits across the full development lifecycle.
+> **Current Actual Commit Count (`feature/frontend`):** `20` commits (+1 ledger commit = `21` total; `13` on `origin/feature/frontend` + `8` local unpublished commits).
 > **Policy:** Never reset or rewrite existing Git history; engineering quality and working software always take priority over commit count.
 
 ---
@@ -20,17 +20,27 @@
 | 8 | `ea0db16` | `docs/product-architecture` | `docs(architecture): specify SkillBridge AI system, DB, API, security, and ADRs` | Phase 2–2.2 | Verified |
 | 9 | `b3ffecc` | `docs/product-architecture` | `docs(audit): add Phase 2.2/3 technical audits and Phase 3 blueprint` | Phase 2.2–3 | Verified |
 | 10 | `02bb1f4` | `docs/product-architecture` | `docs(project): add implementation roadmap, onboarding context, and migration guide` | Phase 2–3 | Verified |
-| 11 | *(this commit)* | `docs/product-architecture` | `docs(ledger): record Phase 2 and Phase 3 documentation commits` | Checkpoint | Verified |
+| 11 | `8833091` | `docs/product-architecture` | `docs(ledger): record Phase 2 and Phase 3 documentation commits` | Checkpoint | Verified |
+| 12 | `6ab7f5c` | `main` (PR #2) | `Merge pull request #2 from donnyravi-alt/docs/product-architecture` | Phase 2–3 Merged | Merged cleanly into `main` |
+| 13 | `4f6b189` | `feature/frontend` | `feat(frontend): implement ASCENDARY landing page, sticky cinematic intro, and rebranding` | Frontend Landing Baseline | Verified on `origin/feature/frontend` |
+| 14 | `9371647` | `feature/frontend` | `chore(repo): ignore TypeScript incremental build caches` | Hygiene (`.gitignore`) | `git diff --cached --check` passed |
+| 15 | `e0f59d9` | `feature/frontend` | `feat(auth): implement Milestone 2 authentication UI, contract adapter, and route guard` | Milestone 2 (Auth UI) | `typecheck` passed |
+| 16 | `028b440` | `feature/frontend` | `feat(dashboard): add Milestone 3 framed shell, navigation, and workspace primitives` | Milestone 3 (Shell & Primitives) | `typecheck` passed |
+| 17 | `b1fe58a` | `feature/frontend` | `feat(dashboard): implement Milestone 4 Student Dashboard` | Milestone 4 (Student Dashboard) | `typecheck` passed |
+| 18 | `e245df7` | `feature/frontend` | `chore(dev-preview): add temporary dev-only preview wrapper and wire app routes` | Temp Dev Preview + `App.tsx` | `typecheck` passed |
+| 19 | `4d5ec49` | `feature/frontend` | `test(frontend): add Milestone 2–4 auth, shell, and Student Dashboard tests` | Test Suites | `37/37` Vitest passed |
+| 20 | `dd9de25` | `feature/frontend` | `docs(frontend): add Milestone 1–4 governance, architecture, and state docs` | Docs & State Sync | `git diff --cached --check` passed |
+| 21 | *(this commit)* | `feature/frontend` | `docs(ledger): record Milestone 1–4 frontend commits` | Checkpoint | Verified |
 
 ---
 
 ## 2. Pending Uncommitted Work
 
-None on `docs/product-architecture` once this ledger update is committed.
+None on `feature/frontend` once this ledger update is committed. *(Local commits are ahead of `origin/feature/frontend`; push awaits owner approval.)*
 
 ---
 
-## 3. Natural Lifecycle Commit Emergence Plan (~300+ Meaningful Commits)
+## 3. Natural Lifecycle Commit Emergence Plan (~400+ Meaningful Commits)
 
 | Phase / Milestone | Scope | Expected Natural Commit Range |
 | :--- | :--- | :--- |
