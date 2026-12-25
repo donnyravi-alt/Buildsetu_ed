@@ -1,0 +1,58 @@
+/* Scoped workspace shell styles — isolated from landing (/) and auth screens. */
+
+.asc-ws-frame {
+  /* Derived strictly from existing tokens.css values (no foreign color palette). */
+  --asc-ws-canvas: color-mix(in srgb, var(--asc-sand) 32%, var(--asc-ivory));
+  background-color: var(--asc-ws-canvas);
+}
+
+.asc-ws-sidebar {
+  transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.asc-ws-drawer {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.asc-ws-backdrop {
+  transition: opacity 200ms ease;
+}
+
+.asc-ws-skeleton {
+  animation: asc-ws-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes asc-ws-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.asc-ws-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 60;
+}
+
+.asc-ws-skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asc-ws-sidebar,
+  .asc-ws-drawer,
+  .asc-ws-backdrop {
+    transition: none;
+  }
+
+  .asc-ws-skeleton {
+    animation: none;
+    opacity: 0.65;
+  }
+}
