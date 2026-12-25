@@ -14,7 +14,7 @@ export function EarlyAccessPlaceholder() {
         className="w-full max-w-lg rounded-[10px] border p-9 text-center"
         style={{
           borderColor: "rgba(233, 223, 201, 0.16)",
-          background: "rgba(16, 46, 38, 0.62)",
+          background: "rgba(16, 46, 38, 0.68)",
           backdropFilter: "blur(14px)",
           WebkitBackdropFilter: "blur(14px)",
         }}
@@ -23,26 +23,33 @@ export function EarlyAccessPlaceholder() {
           <AscendaryLogo variant="wordmark" tone="light" size="md" showTagline />
         </div>
         <h1 className="mt-7 font-display text-2xl font-semibold tracking-tight text-ivory">
-          Early access is opening soon
+          Access ASCENDARY
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-ivory/75">
-          ASCENDARY is currently in frontend foundation development. Student
-          onboarding and diagnostic assessments will connect here once the
-          FastAPI authentication and database milestones are implemented.
+          Sign In with an existing account or Sign Up to prepare for diagnostics.
+          Protected workspace access requires a backend-verified session.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
-            to="/"
+            to="/login"
             className="rounded-lg bg-sand px-5 py-2.5 text-sm font-semibold text-forest-deep transition hover:bg-[#f3ead8]"
           >
-            Back to landing page
+            Sign In
           </Link>
           <Link
-            to="/dashboard"
-            className="rounded-lg border px-5 py-2.5 text-sm font-medium text-ivory transition hover:border-sand/60 hover:text-sand"
-            style={{ borderColor: "rgba(233, 223, 201, 0.28)" }}
+            to="/register"
+            className="rounded-lg border px-5 py-2.5 text-sm font-semibold text-ivory transition hover:border-sand/60 hover:text-sand"
+            style={{ borderColor: "rgba(233, 223, 201, 0.34)" }}
           >
-            View workspace shell
+            Sign Up
+          </Link>
+        </div>
+        <div className="mt-6">
+          <Link
+            to="/"
+            className="text-xs font-medium text-sand/80 underline underline-offset-4 hover:text-ivory"
+          >
+            Back to landing page
           </Link>
         </div>
       </div>
