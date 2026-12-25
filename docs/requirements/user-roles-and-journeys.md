@@ -1,6 +1,6 @@
-# SkillBridge AI (BuildSetu) — User Roles and Journeys
+# ASCENDARY (BuildSetu) — User Roles and Journeys
 
-> **Status:** Updated to Reflect Approved SkillBridge AI Scope (Phase 2 Correction Pass)
+> **Status:** Updated to Reflect Official **ASCENDARY** Brand *(formerly SkillBridge AI)* & Approved Scope
 
 ---
 

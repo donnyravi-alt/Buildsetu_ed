@@ -1,8 +1,9 @@
-# Agent Instructions — BuildSetu (SkillBridge AI)
+# Agent Instructions — BuildSetu (ASCENDARY)
 
 ## 1. Project Identity & Objectives
 - **Repository / Project:** BuildSetu
-- **Product:** SkillBridge AI
+- **Official Product & Brand:** **ASCENDARY** *(rebranded from SkillBridge AI; historical architecture/research docs retain SkillBridge AI as a superseded brand reference)*
+- **Brand Philosophy:** `DISCOVER → DEVELOP → DEMONSTRATE → RISE`
 - **Target Audience:** CSE/IT college students (initial focus: Python, DSA, DBMS, SQL).
 - **Approved Product Workflow:** `1. Diagnose → 2. Learn → 3. Verify → 4. Match → 5. Improve`.
 - **Approved MVP Scope:** Student profiles, AI assessment, gap analysis, personalized learning, practical coding verification, internship matching (deferred to Phase B after verification trust is established), and a readiness dashboard.

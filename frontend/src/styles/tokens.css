@@ -1,0 +1,18 @@
+:root {
+  /* Official ASCENDARY Palette */
+  --asc-forest: #153d32;
+  --asc-forest-deep: #102e26;
+  --asc-sand: #e9dfc9;
+  --asc-ivory: #f7f5ef;
+  --asc-sage: #8ca995;
+  --asc-graphite: #252c28;
+  --asc-brass: #b88b55;
+  --asc-muted: #68746d;
+  --asc-border: #e4e5dd;
+  --asc-border-subtle: rgba(37, 44, 40, 0.13);
+
+  /* Typography */
+  --asc-font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --asc-font-sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --asc-font-mono: "DM Mono", "JetBrains Mono", ui-monospace, monospace;
+}

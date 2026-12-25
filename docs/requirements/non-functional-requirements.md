@@ -1,6 +1,6 @@
-# SkillBridge AI (BuildSetu) — Non-Functional Requirements
+# ASCENDARY (BuildSetu) — Non-Functional Requirements
 
-> **Status:** Updated with Sandbox & Pilot Targets (Phase 2 Correction Pass)
+> **Status:** Updated with Sandbox & Pilot Targets (**ASCENDARY**, *formerly SkillBridge AI*)
 
 ---
 

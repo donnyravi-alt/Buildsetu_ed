@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ASCENDARY 30s Brand Film (WebGL2 + Kinetic Type)</title>
+    <style>
+      /* FONT_FACE_INJECT */
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #081813;
+        font-family: "DM Sans", sans-serif;
+        color: #f7f5ef;
+      }
+      #stage-wrap {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: radial-gradient(circle at 50% 55%, #123329 0%, #0a2019 55%, #05110d 100%);
+        overflow: hidden;
+      }
+      canvas#gl {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+      }
+      #overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      /* Shared Kinetic Typography Layer */
+      .cue {
+        position: absolute;
+        opacity: 0;
+        will-change: transform, opacity, filter;
+      }
+      .display {
+        font-family: "Manrope", sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
+        color: #f7f5ef;
+        text-shadow: 0 10px 42px rgba(5, 17, 13, 0.78);
+      }
+      .sub {
+        font-family: "DM Sans", sans-serif;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.35;
+        color: #e9dfc9;
+        text-shadow: 0 6px 26px rgba(5, 17, 13, 0.75);
+      }
+      .mono {
+        font-family: "DM Mono", monospace;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.24em;
+        font-size: 22px;
+        color: #d9ac73;
+        text-shadow: 0 4px 20px rgba(5, 17, 13, 0.95);
+      }
+      .accent-brass {
+        color: #b88b55;
+      }
+      .accent-sand {
+        color: #e9dfc9;
+      }
+      .accent-sage {
+        color: #8ca995;
+      }
+
+      /* Develop floating 3D track markers */
+      .tracks-layer {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+      .track-chip {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 22px;
+        border: 1px solid rgba(233, 223, 201, 0.22);
+        border-radius: 999px;
+        background: rgba(16, 46, 38, 0.52);
+        backdrop-filter: blur(8px);
+        font-family: "DM Mono", monospace;
+        font-size: 21px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        color: #f7f5ef;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      }
+      .track-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #b88b55;
+        box-shadow: 0 0 14px rgba(184, 139, 85, 0.9);
+      }
+
+      /* Final approved logo canvas */
+      #final-logo-wrap {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+      }
+      #logo-canvas {
+        max-width: 880px;
+        max-height: 360px;
+        filter: drop-shadow(0 18px 48px rgba(0, 0, 0, 0.55));
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage-wrap">
+      <canvas id="gl" width="1920" height="1080"></canvas>
+      <div id="overlay">
+        <!-- SCENE 1: THE PROBLEM (0-7s) -->
+        <div id="s1-learn" class="cue" style="left: 140px; top: 320px;">
+          <div class="display" style="font-size: 126px; font-weight: 800;">Learning.</div>
+        </div>
+        <div id="s1-practise" class="cue" style="right: 140px; top: 430px; text-align: right;">
+          <div class="display" style="font-size: 126px; font-weight: 800; color: #e9dfc9;">Practising.</div>
+        </div>
+        <div id="s1-try" class="cue" style="left: 50%; top: 39%; transform: translate(-50%, -50%); text-align: center;">
+          <div class="display" style="font-size: 136px; font-weight: 800;">Trying.</div>
+        </div>
+        <div id="s1-question" class="cue" style="left: 50%; top: 39%; width: 1400px; transform: translate(-50%, -50%); text-align: center;">
+          <div class="sub" style="font-size: 40px; color: #8ca995; margin-bottom: 14px;">But are you actually</div>
+          <div class="display" style="font-size: 128px; font-weight: 800; color: #b88b55;">progressing?</div>
+        </div>
+
+        <!-- SCENE 2: THE SOLUTION (7-11s) -->
+        <div id="s2-better" class="cue" style="left: 50%; top: 46%; width: 1400px; transform: translate(-50%, -50%); text-align: center;">
+          <div class="display" style="font-size: 68px; font-weight: 600;">
+            There is a <span class="accent-sand">better way.</span>
+          </div>
+        </div>
+        <div id="s2-meet" class="cue" style="left: 50%; top: 48%; width: 1500px; transform: translate(-50%, -50%); text-align: center;">
+          <div class="mono" style="margin-bottom: 18px;">Meet</div>
+          <div id="s2-wordmark" class="display" style="font-size: 142px; font-weight: 800; letter-spacing: 0.08em;">ASCENDARY</div>
+        </div>
+
+        <!-- SCENE 3: DISCOVER (11-14s) -->
+        <div id="s3-discover" class="cue" style="left: 140px; top: 43%; width: 760px;">
+          <div class="mono" style="margin-bottom: 18px;">01 / Discover</div>
+          <div class="display" style="font-size: 108px; font-weight: 800; margin-bottom: 22px;">Discover</div>
+          <div class="sub" style="font-size: 32px; color: #f7f5ef;">Understand your strengths. <span class="accent-sage">Identify your gaps.</span></div>
+        </div>
+
+        <!-- SCENE 4: DEVELOP (14-17s) -->
+        <div id="s4-develop" class="cue" style="right: 140px; top: 130px; width: 780px; text-align: right;">
+          <div class="mono" style="margin-bottom: 16px;">02 / Develop</div>
+          <div class="display" style="font-size: 102px; font-weight: 800; margin-bottom: 18px;">Develop</div>
+          <div class="sub" style="font-size: 31px;">Learn with intention. <span class="accent-brass">Build real skills.</span></div>
+        </div>
+        <div id="s4-tracks" class="tracks-layer">
+          <div id="trk-0" class="track-chip"><span class="track-dot"></span>PYTHON</div>
+          <div id="trk-1" class="track-chip"><span class="track-dot"></span>DSA</div>
+          <div id="trk-2" class="track-chip"><span class="track-dot"></span>DBMS</div>
+          <div id="trk-3" class="track-chip"><span class="track-dot"></span>SQL</div>
+        </div>
+
+        <!-- SCENE 5: DEMONSTRATE (17-20s) -->
+        <div id="s5-demonstrate" class="cue" style="left: 50%; bottom: 110px; width: 1200px; transform: translateX(-50%); text-align: center;">
+          <div class="mono" style="margin-bottom: 14px;">03 / Demonstrate</div>
+          <div class="display" style="font-size: 98px; font-weight: 800; margin-bottom: 14px;">Demonstrate</div>
+          <div class="sub" style="font-size: 32px; color: #e9dfc9;">Show what you can do.</div>
+        </div>
+
+        <!-- SCENE 6: RISE (20-23s) -->
+        <div id="s6-rise" class="cue" style="left: 140px; bottom: 140px; width: 820px;">
+          <div class="mono" style="margin-bottom: 14px;">04 / Rise</div>
+          <div class="display" style="font-size: 130px; font-weight: 800; margin-bottom: 16px; color: #e9dfc9;">Rise</div>
+          <div class="sub" style="font-size: 34px; color: #f7f5ef;">Turn progress into direction.</div>
+        </div>
+
+        <!-- SCENE 7: FINAL BRAND REVEAL (23-30s) -->
+        <div id="s7-dont" class="cue" style="left: 50%; top: 47%; width: 1400px; transform: translate(-50%, -50%); text-align: center;">
+          <div class="display" style="font-size: 76px; font-weight: 600;">
+            Don't just <span class="accent-sage">learn more.</span>
+          </div>
+        </div>
+        <div id="s7-capable" class="cue" style="left: 50%; top: 47%; width: 1400px; transform: translate(-50%, -50%); text-align: center;">
+          <div class="sub" style="font-size: 42px; color: #f7f5ef; margin-bottom: 10px;">Become more</div>
+          <div class="display" style="font-size: 136px; font-weight: 800; color: #e9dfc9;">capable.</div>
+        </div>
+        <div id="final-logo-wrap">
+          <canvas id="logo-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // -------------------------------------------------------------
+      // 1. LOAD & CLEANLY KEY OUT APPROVED ASCENDARY LOGO REFERENCE
+      // -------------------------------------------------------------
+      const logoImg = new Image();
+      logoImg.src = "__LOGO_SRC__";
+      window.__logoReady = new Promise((resolve) => {
+        logoImg.onload = () => {
+          const lc = document.getElementById("logo-canvas");
+          lc.width = logoImg.naturalWidth;
+          lc.height = logoImg.naturalHeight;
+          const lctx = lc.getContext("2d");
+          lctx.drawImage(logoImg, 0, 0);
+          const imgData = lctx.getImageData(0, 0, lc.width, lc.height);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            const lum = (r + g + b) / 3;
+            if (lum > 224 && Math.abs(r - b) < 26) {
+              d[i + 3] = 0;
+            } else if (g > r + 8 && g >= b && lum < 145) {
+              d[i] = 247; d[i + 1] = 245; d[i + 2] = 239;
+            }
+          }
+          lctx.putImageData(imgData, 0, 0);
+          resolve(true);
+        };
+        logoImg.onerror = () => resolve(false);
+      });
+
+      // -------------------------------------------------------------
+      // 2. WEBGL2 28,000-PARTICLE VOLUMETRIC GLOB & STREAM ENGINE
+      // -------------------------------------------------------------
+      const glCanvas = document.getElementById("gl");
+      const gl = glCanvas.getContext("webgl2", { alpha: true, antialias: false, preserveDrawingBuffer: true });
+      if (!gl) {
+        throw new Error("WebGL2 context unavailable");
+      }
+
+      const PARTICLE_COUNT = 28000;
+
+      const vsSource = `#version 300 es
+        precision highp float;
+        layout(location = 0) in vec4 aSeed;     // x: u[0..1], y: v[0..1], z: rand, w: role[0..1]
+        layout(location = 1) in vec4 aCluster;  // x: cluster[0..11], y: track[0..3], z: phi, w: theta
+
+        uniform float uTime;
+        uniform vec2 uRes;
+        uniform float uWPain;
+        uniform float uWSol;
+        uniform float uWDisc;
+        uniform float uWDev;
+        uniform float uWDemo;
+        uniform float uWRise;
+        uniform float uWFinal;
+        uniform vec3 uCamPos;
+        uniform vec3 uCamRot; // x: pitch, y: yaw, z: roll
+
+        out vec3 vColor;
+        out float vAlpha;
+
+        vec3 rotX(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, p.y*c - p.z*s, p.y*s + p.z*c); }
+        vec3 rotY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x*c + p.z*s, p.y, -p.x*s + p.z*c); }
+        vec3 rotZ(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x*c - p.y*s, p.x*s + p.y*c, p.z); }
+
+        // Smooth organic 3D turbulence for giant morphing globs
+        vec3 globNoise(vec3 p, float t) {
+          return vec3(
+            sin(p.y * 1.7 + t * 1.1) * cos(p.z * 1.3 - t * 0.8),
+            sin(p.z * 1.6 - t * 0.9) * cos(p.x * 1.4 + t * 1.2),
+            sin(p.x * 1.5 + t * 1.0) * cos(p.y * 1.2 - t * 0.7)
+          );
+        }
+
+        void main() {
+          float u = aSeed.x;
+          float v = aSeed.y;
+          float rnd = aSeed.z;
+          float role = aSeed.w;
+          float cid = aCluster.x;
+          float tid = aCluster.y;
+          float phi = aCluster.z;
+          float theta = aCluster.w;
+          float t = uTime;
+
+          // Giant Glob Center Attractors (12 orbiting dense cloud globs)
+          float ca = cid * 0.5236 + t * (0.28 + mod(cid, 3.0) * 0.08);
+          float cr = 1.6 + sin(cid * 2.1 + t * 0.5) * 0.85;
+          vec3 globCenter = vec3(cos(ca) * cr, sin(ca * 1.3) * 0.65, sin(ca) * cr);
+          vec3 localOffset = vec3(
+            cos(phi * 3.0 + t) * sin(theta),
+            sin(phi * 2.0 - t * 0.7) * cos(theta * 2.0),
+            cos(theta * 3.0 + t * 0.5)
+          ) * (0.22 + rnd * 0.68);
+
+          // 1. PAIN: Fragmented vortex & restless incomplete ring at bottom-center + scattered storm globs
+          float painAngle = u * 6.28318 * 3.0 + t * (0.65 + (1.0 - v) * 0.9);
+          float painRad = 0.75 + pow(v, 1.4) * 3.2;
+          vec3 pPain;
+          if (role < 0.55) {
+            // Distant swirling vortex ring (with restless gaps)
+            float gap = step(0.18, fract(u * 5.0 + t * 0.2));
+            pPain = vec3(cos(painAngle) * painRad, -1.05 + (rnd - 0.5) * 0.22 * v, sin(painAngle) * painRad);
+            pPain += globNoise(pPain, t * 1.8) * (0.12 + 0.25 * (1.0 - gap));
+          } else {
+            // Giant drifting cloud globs
+            pPain = globCenter * 1.35 + localOffset * 1.25 + globNoise(globCenter, t) * 0.45;
+          }
+
+          // 2. SOLUTION (Act 2): Sweeping colossal accretion ribbon & dense illuminated nebula globs
+          float solAngle = u * 6.28318 * 2.0 + t * 0.55;
+          float solRad = 0.95 + pow(v, 1.2) * 4.2;
+          vec3 pSol = vec3(cos(solAngle) * solRad, (rnd - 0.5) * 0.35 * (0.3 + v), sin(solAngle) * solRad);
+          if (role > 0.62) {
+            pSol += globNoise(pSol * 0.6, t) * 0.55;
+          }
+          pSol = rotZ(pSol, -0.48); // Sweeping diagonal accretion band like reference
+
+          // 3. DISCOVER: Right-shifted expanding radar rings + giant emerging insight globs
+          float discRing = floor(v * 5.0) * 0.78 + 0.8;
+          float discAng = u * 6.28318 + t * (0.4 + floor(v * 5.0) * 0.12);
+          vec3 pDisc = vec3(0.95 + cos(discAng) * discRing, sin(discAng) * discRing * 0.75, (rnd - 0.5) * 0.8);
+          if (role > 0.55) {
+            pDisc = vec3(0.95, 0.0, 0.0) + globCenter * 0.85 + localOffset * 0.8;
+          }
+
+          // 4. DEVELOP: 4 Massive flowing 3D braided particle rivers (PYTHON, DSA, DBMS, SQL)
+          float streamX = (u - 0.5) * 8.4;
+          float waveY = sin(streamX * 0.85 - t * 2.6 + tid * 1.57) * 0.18;
+          float waveZ = cos(streamX * 0.75 - t * 2.2 + tid * 1.57) * 0.28;
+          vec3 pDev = vec3(
+            streamX,
+            (-1.2 + tid * 0.82) + waveY + (rnd - 0.5) * 0.26,
+            waveZ + (v - 0.5) * 0.45
+          );
+          if (role > 0.72) {
+            pDev += globNoise(pDev * 0.9, t * 1.4) * 0.42; // Giant moving energy globs on rails
+          }
+          pDev = rotY(pDev, -0.22);
+
+          // 5. DEMONSTRATE: Precision Fibonacci Sphere + Equatorial Verified Ring
+          vec3 pDemo;
+          if (role < 0.68) {
+            float rSph = 1.55 + sin(t * 2.0 + phi * 4.0) * 0.03;
+            pDemo = vec3(sin(phi) * cos(theta + t * 0.55), cos(phi), sin(phi) * sin(theta + t * 0.55)) * rSph;
+          } else {
+            float eqA = u * 6.28318 - t * 0.8;
+            float eqR = 2.05 + (rnd - 0.5) * 0.28;
+            pDemo = vec3(cos(eqA) * eqR, (v - 0.5) * 0.12, sin(eqA) * eqR);
+            pDemo = rotX(pDemo, 0.25);
+          }
+          pDemo.y += 0.25;
+
+          // 6. RISE: Colossal upward sweeping 45° golden trajectory & soaring volumetric globs
+          float riseT = fract(u + t * 0.16);
+          float riseX = (riseT - 0.45) * 8.2;
+          float riseY = -2.2 + pow(riseT, 1.45) * 4.6;
+          vec3 pRise = vec3(riseX, riseY, (v - 0.5) * 1.6) + globNoise(vec3(riseX, riseY, v), t * 1.5) * (0.28 + rnd * 0.55);
+
+          // 7. FINAL REVEAL: Ring contracts smoothly into centered glowing halo around approved logo
+          float finA = u * 6.28318 + t * 0.55;
+          float contract = mix(2.35, 1.38, smoothstep(26.8, 28.4, t));
+          float finR = contract + pow(v, 1.8) * 1.55;
+          vec3 pFinal = vec3(cos(finA) * finR, sin(finA) * finR * 0.52, (rnd - 0.5) * 0.5);
+          if (role > 0.78) {
+            pFinal = vec3((u - 0.5) * 10.5, (v - 0.5) * 6.2, -1.8 - rnd * 3.0); // Starfield depth
+          }
+
+          // Blend seamlessly across stages
+          vec3 pos = pPain * uWPain + pSol * uWSol + pDisc * uWDisc + pDev * uWDev + pDemo * uWDemo + pRise * uWRise + pFinal * uWFinal;
+
+          // Deep starfield layer (role > 0.90) always spans full 3D space
+          if (role > 0.90) {
+            pos = mix(pos, vec3((u - 0.5) * 14.0, (v - 0.5) * 8.5, -2.5 - rnd * 4.0), 0.7);
+          }
+
+          // Apply 3D Camera Transform
+          vec3 viewPos = pos - uCamPos;
+          viewPos = rotZ(viewPos, uCamRot.z);
+          viewPos = rotY(viewPos, uCamRot.y);
+          viewPos = rotX(viewPos, uCamRot.x);
+
+          float fov = 2.4;
+          float zDepth = max(0.35, 5.2 + viewPos.z);
+          vec2 ndc = (viewPos.xy * fov) / (zDepth * vec2(uRes.x / uRes.y, 1.0));
+          gl_Position = vec4(ndc, 0.0, 1.0);
+
+          // Variable point size: massive billowing volumetric globs + sharp bright core embers
+          float isGiantPuff = step(0.76, rnd) * (1.0 - step(0.90, role));
+          float baseSize = isGiantPuff > 0.5 ? (24.0 + rnd * 52.0) : (2.2 + rnd * 5.2);
+          gl_PointSize = clamp(baseSize * (4.4 / zDepth), 1.6, 86.0);
+
+          // Color blending across ASCENDARY Palette
+          vec3 colSage = vec3(0.549, 0.663, 0.584);   // #8CA995
+          vec3 colIvory = vec3(0.969, 0.961, 0.937);  // #F7F5EF
+          vec3 colBrass = vec3(0.722, 0.545, 0.333);  // #B88B55
+          vec3 colSand = vec3(0.914, 0.875, 0.788);   // #E9DFC9
+          vec3 colEmerald = vec3(0.145, 0.380, 0.302);
+
+          float brassMix = smoothstep(0.65, 0.92, rnd) + uWRise * 0.38;
+          vec3 c = mix(colEmerald, colSage, v);
+          c = mix(c, colIvory, smoothstep(0.48, 0.95, v) * 0.78);
+          c = mix(c, colBrass, clamp(brassMix, 0.0, 0.92));
+          c = mix(c, colSand, uWFinal * 0.35);
+          vColor = c;
+
+          float puffFade = isGiantPuff > 0.5 ? 0.075 : mix(0.28, 0.72, 1.0 - v);
+          // Dim slightly in center during final logo hold so logo stays razor-sharp
+          float finalCenterDim = 1.0 - uWFinal * smoothstep(27.5, 28.6, t) * (1.0 - smoothstep(0.45, 1.35, length(ndc)));
+          vAlpha = puffFade * clamp(1.2 - zDepth * 0.08, 0.12, 1.0) * mix(0.65, 1.0, 1.0 - uWPain * 0.35) * finalCenterDim;
+        }
+      `;
+
+      const fsSource = `#version 300 es
+        precision highp float;
+        in vec3 vColor;
+        in float vAlpha;
+        out vec4 outColor;
+
+        void main() {
+          vec2 uv = gl_PointCoord * 2.0 - 1.0;
+          float r2 = dot(uv, uv);
+          if (r2 > 1.0) discard;
+          // Smooth radial Gaussian-like falloff for volumetric globs
+          float soft = exp(-r2 * 3.2);
+          outColor = vec4(vColor, vAlpha * soft);
+        }
+      `;
+
+      function compileShader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(s));
+        }
+        return s;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
+      gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(prog));
+      }
+      gl.useProgram(prog);
+
+      // Build deterministic particle buffers (28,000 particles)
+      const seedData = new Float32Array(PARTICLE_COUNT * 4);
+      const clusterData = new Float32Array(PARTICLE_COUNT * 4);
+      let rng = 42197;
+      const rand = () => {
+        rng = (rng * 16807) % 2147483647;
+        return (rng - 1) / 2147483646;
+      };
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const u = rand();
+        const v = rand();
+        const rnd = rand();
+        const role = i / PARTICLE_COUNT;
+        seedData[i * 4 + 0] = u;
+        seedData[i * 4 + 1] = v;
+        seedData[i * 4 + 2] = rnd;
+        seedData[i * 4 + 3] = role;
+
+        clusterData[i * 4 + 0] = i % 12;
+        clusterData[i * 4 + 1] = i % 4;
+        clusterData[i * 4 + 2] = Math.acos(1 - 2 * ((i + 0.5) / PARTICLE_COUNT));
+        clusterData[i * 4 + 3] = Math.PI * (1 + Math.sqrt(5)) * i;
+      }
+
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+
+      const buf1 = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf1);
+      gl.bufferData(gl.ARRAY_BUFFER, seedData, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+
+      const buf2 = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf2);
+      gl.bufferData(gl.ARRAY_BUFFER, clusterData, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1);
+      gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+      const uni = {
+        uTime: gl.getUniformLocation(prog, "uTime"),
+        uRes: gl.getUniformLocation(prog, "uRes"),
+        uWPain: gl.getUniformLocation(prog, "uWPain"),
+        uWSol: gl.getUniformLocation(prog, "uWSol"),
+        uWDisc: gl.getUniformLocation(prog, "uWDisc"),
+        uWDev: gl.getUniformLocation(prog, "uWDev"),
+        uWDemo: gl.getUniformLocation(prog, "uWDemo"),
+        uWRise: gl.getUniformLocation(prog, "uWRise"),
+        uWFinal: gl.getUniformLocation(prog, "uWFinal"),
+        uCamPos: gl.getUniformLocation(prog, "uCamPos"),
+        uCamRot: gl.getUniformLocation(prog, "uCamRot"),
+      };
+
+      // -------------------------------------------------------------
+      // 3. KINETIC DOM TYPOGRAPHY CONTROLLER
+      // -------------------------------------------------------------
+      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      const smooth = (e0, e1, x) => {
+        const t = clamp((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      };
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      function animateCue(id, t, start, end, opts = {}) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const fadeIn = opts.fadeIn ?? 0.45;
+        const fadeOut = opts.fadeOut ?? 0.4;
+        const enter = smooth(start, start + fadeIn, t);
+        const exit = 1 - smooth(end - fadeOut, end, t);
+        const vis = enter * exit;
+        if (vis <= 0.005) {
+          el.style.opacity = "0";
+          return;
+        }
+        const blurPx = (1 - enter) * 14 + (1 - exit) * 10;
+        const scale = lerp(opts.fromScale ?? 0.94, 1.0, enter) * lerp(1.0, opts.toScale ?? 1.03, 1 - exit);
+        const tx = opts.baseX ?? "";
+        const ty = lerp(opts.yShift ?? 24, 0, enter);
+        el.style.opacity = String(vis.toFixed(3));
+        el.style.filter = `blur(${blurPx.toFixed(2)}px)`;
+        el.style.transform = `${tx} translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+      }
+
+      window.renderFrame = function (frameIndex) {
+        const t = frameIndex / 30;
+
+        // Stage weights (smooth continuous overlaps — zero abrupt cuts)
+        const wPain = 1 - smooth(6.4, 7.6, t);
+        const wSol = smooth(6.4, 7.6, t) * (1 - smooth(10.5, 11.6, t));
+        const wDisc = smooth(10.5, 11.6, t) * (1 - smooth(13.6, 14.6, t));
+        const wDev = smooth(13.6, 14.6, t) * (1 - smooth(16.6, 17.6, t));
+        const wDemo = smooth(16.6, 17.6, t) * (1 - smooth(19.6, 20.6, t));
+        const wRise = smooth(19.6, 20.6, t) * (1 - smooth(24.0, 26.2, t));
+        const wFinal = smooth(24.0, 26.2, t);
+
+        // Normalize weights
+        const sumW = wPain + wSol + wDisc + wDev + wDemo + wRise + wFinal || 1;
+
+        // Dynamic Camera Path (push-in during Pain -> dramatic roll swoop into Solution -> continuous flow)
+        const camX = wDisc * -0.45 + wDev * 0.25 + wRise * 0.35;
+        const camY = wPain * -0.25 + wDemo * 0.15 + wRise * 0.35;
+        const camZ = lerp(1.2, -1.35, smooth(0, 7.0, t)) * wPain
+                   + (-0.45) * wSol
+                   + (-0.2) * wDisc
+                   + 0.35 * wDev
+                   + 0.45 * wDemo
+                   + lerp(0.2, -0.8, smooth(20.0, 23.5, t)) * wRise
+                   + lerp(-0.5, 1.15, smooth(24.5, 29.0, t)) * wFinal;
+
+        const pitch = wPain * 0.12 + wSol * 0.28 + wDev * 0.18 + wDemo * 0.12 - wRise * 0.18;
+        const yaw = Math.sin(t * 0.25) * 0.14 + wDisc * 0.24 + wDev * -0.25 + wDemo * (t - 17.0) * 0.18;
+        const roll = wSol * -0.18 + wDev * -0.10 + wRise * -0.15;
+
+        // Clear & Render 28,000 WebGL2 particles
+        gl.viewport(0, 0, 1920, 1080);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        gl.uniform1f(uni.uTime, t);
+        gl.uniform2f(uni.uRes, 1920, 1080);
+        gl.uniform1f(uni.uWPain, wPain / sumW);
+        gl.uniform1f(uni.uWSol, wSol / sumW);
+        gl.uniform1f(uni.uWDisc, wDisc / sumW);
+        gl.uniform1f(uni.uWDev, wDev / sumW);
+        gl.uniform1f(uni.uWDemo, wDemo / sumW);
+        gl.uniform1f(uni.uWRise, wRise / sumW);
+        gl.uniform1f(uni.uWFinal, wFinal / sumW);
+        gl.uniform3f(uni.uCamPos, camX, camY, camZ);
+        gl.uniform3f(uni.uCamRot, pitch, yaw, roll);
+
+        gl.bindVertexArray(vao);
+        gl.drawArrays(gl.POINTS, 0, PARTICLE_COUNT);
+
+        // Background color glow evolution across acts
+        const stageWrap = document.getElementById("stage-wrap");
+        if (t < 7.0) {
+          stageWrap.style.background = "radial-gradient(circle at 50% 62%, #13382C 0%, #0A2019 56%, #05110D 100%)";
+        } else if (t < 22.5) {
+          stageWrap.style.background = "radial-gradient(circle at 58% 46%, #1B4E3E 0%, #102E26 62%, #071612 100%)";
+        } else {
+          stageWrap.style.background = "radial-gradient(circle at 50% 48%, #215B4A 0%, #13382D 54%, #091E18 100%)";
+        }
+
+        // Kinetic DOM Typography Choreography
+        animateCue("s1-learn", t, 0.3, 1.85, { yShift: 36 });
+        animateCue("s1-practise", t, 1.55, 3.05, { yShift: -28 });
+        animateCue("s1-try", t, 2.75, 4.15, { baseX: "translate(-50%, -50%)", fromScale: 0.88, yShift: 0 });
+        animateCue("s1-question", t, 3.95, 7.05, { baseX: "translate(-50%, -50%)", fromScale: 0.92, yShift: 18 });
+
+        animateCue("s2-better", t, 7.1, 9.0, { baseX: "translate(-50%, -50%)", fromScale: 0.92 });
+        animateCue("s2-meet", t, 8.85, 11.1, { baseX: "translate(-50%, -50%)", fromScale: 0.9 });
+        const wm = document.getElementById("s2-wordmark");
+        if (wm && t >= 8.8 && t <= 11.2) {
+          const lp = smooth(8.9, 10.2, t);
+          wm.style.letterSpacing = `${lerp(0.24, 0.04, lp).toFixed(3)}em`;
+        }
+
+        animateCue("s3-discover", t, 11.05, 14.05, { yShift: 28 });
+        animateCue("s4-develop", t, 14.05, 17.05, { yShift: 28 });
+
+        // Animate 4 floating perspective track chips during DEVELOP (14–17s)
+        const trkLayer = document.getElementById("s4-tracks");
+        const trkVis = smooth(14.05, 14.55, t) * (1 - smooth(16.55, 17.05, t));
+        trkLayer.style.opacity = String(trkVis.toFixed(3));
+        if (trkVis > 0.01) {
+          const coords = [
+            { x: 180, y: 290 },
+            { x: 340, y: 455 },
+            { x: 520, y: 620 },
+            { x: 700, y: 785 },
+          ];
+          coords.forEach((c, idx) => {
+            const chip = document.getElementById(`trk-${idx}`);
+            const stag = smooth(14.1 + idx * 0.12, 14.6 + idx * 0.12, t);
+            const driftX = (1 - stag) * -90 + Math.sin(t * 2 + idx) * 14;
+            chip.style.left = `${c.x + driftX}px`;
+            chip.style.top = `${c.y}px`;
+            chip.style.opacity = String(stag.toFixed(3));
+          });
+        }
+
+        animateCue("s5-demonstrate", t, 17.05, 20.05, { baseX: "translateX(-50%)", yShift: 32 });
+        animateCue("s6-rise", t, 20.05, 23.05, { yShift: 44 });
+
+        animateCue("s7-dont", t, 23.05, 25.55, { baseX: "translate(-50%, -50%)", fromScale: 0.94 });
+        animateCue("s7-capable", t, 25.35, 27.65, { baseX: "translate(-50%, -50%)", fromScale: 0.9 });
+
+        // Final Approved Logo Reveal (27.5-30.0s)
+        const logoWrap = document.getElementById("final-logo-wrap");
+        const lVis = smooth(27.5, 28.35, t);
+        logoWrap.style.opacity = String(lVis.toFixed(3));
+        if (lVis > 0.005) {
+          const blurL = (1 - lVis) * 14;
+          const scL = lerp(0.92, 1.0, lVis);
+          logoWrap.style.filter = `blur(${blurL.toFixed(2)}px)`;
+          logoWrap.style.transform = `scale(${scL.toFixed(4)})`;
+        }
+      };
+    </script>
+  </body>
+</html>

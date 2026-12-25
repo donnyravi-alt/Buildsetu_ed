@@ -4,34 +4,38 @@ Concise persistent project context for AI coding agents and human contributors.
 
 ## Project Identity & Stage
 - **Repository / Project:** BuildSetu (`https://github.com/donnyravi-alt/Buildsetu_ed`)
-- **Confirmed Product:** SkillBridge AI
-- **Current Stage:** Phase 2 / 2.1 Complete (Architecture Planning & Research Quality Audit) — **Pre-Implementation / Pilot Validation**
-- **Current Branch:** `docs/product-architecture` (uncommitted planning & research docs; `main` is at `d34b9cb`)
+- **Official Product & Brand:** **ASCENDARY** *(rebranded from SkillBridge AI on 2026-12-24; philosophy: `DISCOVER → DEVELOP → DEMONSTRATE → RISE`)*
+- **Current Phase:** `FRONTEND DEVELOPMENT`
+- **Current Milestone:** `ASCENDARY LANDING PAGE — SCROLL-DRIVEN VIDEO INTEGRATED (STAGE 2)`
+- **Current Task:** `BROWSER VERIFICATION & FINAL SIGN-OFF`
+- **Current Branch:** `feature/frontend` (branched from `main` at `6ab7f5c`, `12` commits on `main`)
 
 ## Approved Decisions
 - **Target Audience & Initial Skills:** CSE/IT college students; Python, DSA, DBMS, SQL.
-- **Product Workflow:** `1. Diagnose → 2. Learn → 3. Verify → 4. Match → 5. Improve`.
+- **Product Workflow:** `1. Diagnose → 2. Learn → 3. Verify → 4. Match → 5. Improve` (public-facing brand philosophy: `DISCOVER → DEVELOP → DEMONSTRATE → RISE`).
 - **MVP Scope:** Student profiles, AI assessment, gap analysis, personalized learning, practical coding verification, internship matching (Phase B after verification trust), and readiness dashboard.
-- **Tech Stack (`ADR-0002` — Accepted 2026-12-24):** React + Vite + TypeScript (`frontend/`), FastAPI + Python (`backend/`), PostgreSQL (`database/` + `FOR UPDATE SKIP LOCKED` pilot job queue), Managed Containers + Dedicated pull-based Sandbox VM (`infrastructure/`).
+- **Tech Stack (`ADR-0002` — Accepted 2026-12-24):** React + Vite + TypeScript (`frontend/`), Tailwind CSS, React Router, TanStack Query, React Hook Form, Zod, Lucide React; FastAPI + Python (`backend/`); PostgreSQL (`database/` + `FOR UPDATE SKIP LOCKED` pilot job queue); Managed Containers + Dedicated pull-based Sandbox VM (`infrastructure/`).
 - **Architecture:** Strict 5-domain separation (`frontend/`, `backend/`, `ai-ml/`, `database/`, `infrastructure/`) and 5-subcomponent `ai-ml/` separation (`models/`, `datasets/`, `training/`, `inference/`, `evaluation/`) per `ADR-0001`.
 - **Phase A AI/ML Simplification:** Deterministic rubric engine for `Diagnose` gap calculation; optional AI `/v1/feedback` hints only (never overrides deterministic grades).
-- **Antigravity Discovery:** Active rules/skills live in `.agents/rules/` and `.agents/skills/` alongside root `AGENTS.md` (`.antigravity/` is placeholder-only).
+- **Two-Stage Video Approval Workflow:**
+  - **Stage 1:** Produce standalone 55s 16:9 abstract cinematic intro video (`ascendary-intro.mp4`, `ascendary-intro-poster.webp`, production source files) for human review.
+  - **Stage 2:** Integrate into `LandingPage.tsx` / `HeroSection.tsx` **only after explicit user approval** of the standalone video.
 
-## Completed Phases
+## Completed Milestones
 - **Phase 0–1 (Merged in PR #1, `d34b9cb`):** Initial scaffold, `.agents/` discovery setup, `.gitignore` security hardening, `docs/development/agent-cooperation.md`.
-- **Phase 2 & 2.1 (Current `docs/product-architecture`):** Requirements (`docs/requirements/`), system/AI-ML/security/infra/DB/API architecture (`docs/architecture/`), ADRs (`docs/architecture/decisions/`), roadmap (`docs/development/implementation-roadmap.md`), and audited market/competitor/user research (`docs/research/`).
+- **Phase 2–3 Blueprint (Merged in PR #2, `6ab7f5c`):** Requirements (`docs/requirements/`), system/AI-ML/security/infra/DB/API architecture (`docs/architecture/`), ADRs (`ADR-0001`, `ADR-0002`), research (`docs/research/`), audits, commit policy, and Phase 3 technical blueprint.
+- **Frontend Foundation (`feature/frontend`, uncommitted):** React + Vite + TypeScript + Tailwind setup, ASCENDARY design tokens (`#153D32`, `#102E26`, `#E9DFC9`, `#F7F5EF`, `#8CA995`, `#252C28`, `#B88B55`, `#68746D`, `#E4E5DD`), `AscendaryLogo`, landing page (Hero + Canvas 2D `IntelligenceNetwork`, Challenge, Method, Domains, CTA, Footer, mobile nav), `DashboardShell` placeholder, and Vitest suite (`4/4` passing). Desktop visual direction approved by user via manual screenshots.
 
-## Pending Decisions (Do Not Implement Until Approved)
-- **Go / No-Go Gate:** Phase 2.1 audit (`docs/research/research-quality-audit.md`) recommends a **2-week validation pilot (`n = 30–50`) + neutral interviews/survey** before full MVP engineering build.
-- **Brand Validation:** "SkillBridge" has existing collisions (`skillbridgeai.io`, `skillsbridge.ai`, `skillbridge.net`, US DoD SkillBridge); naming decision pending.
+## Pending Tasks & Scope Restrictions
+- **Pending:** Stage 1 standalone video production → human review → Stage 2 video integration (only after approval) → mobile viewport verification → transparent SVG logo assets (`ascendary-mark.svg`, `ascendary-logo.svg`) → M3 `database/` & M4 `backend/`.
+- **Active Scope Restrictions (Until Video Is Approved):** Do not integrate video prematurely, do not modify `LandingPage.tsx`/`HeroSection.tsx` for video, do not start dashboard development, do not modify backend/database/AI-ML, and do not commit, push, or change branches.
+- **Go / No-Go Gate:** Phase 2.1 audit (`docs/research/research-quality-audit.md`) recommends a 2-week validation pilot (`n = 30–50`) + neutral interviews/survey before full MVP engineering build.
 
 ## Technical Constraints & Known Issues
-- **Lifecycle Commit Target:** BuildSetu targets **300+ meaningful Conventional Commits** over its complete development lifecycle (quality and working software take priority over count; no artificial/inflated commits; no history rewrites; existing uncommitted docs count only once actually committed; tracked in `docs/development/commit-ledger.md`).
-- No application code or dependency manifests exist yet (`frontend/`, `backend/`, `ai-ml/`, `database/`, `infrastructure/`, `tests/` contain only `README.md` and `.gitkeep`).
-- Do not commit secrets, `.env`, raw datasets, or model weights (`.gitignore` enforced).
-- Local tool availability: Antigravity + Roo Code (`rooveterinaryinc.roo-cline-3.54.0`) installed; GSD, Ralph Loop, and CodeRabbit CLI not installed locally.
+- **Lifecycle Commit Target:** BuildSetu targets **300+ meaningful Conventional Commits** (`commit-ledger.md`). Uncommitted work counts only once committed.
+- **Logo Assets:** Only `frontend/public/assets/brand/ascendary-logo-reference.jpg` exists; transparent SVG exports (`ascendary-mark.svg`, `ascendary-logo.svg`) are not yet added.
+- **Browser Testing:** Automated Chrome DevTools MCP previously failed (`DevToolsActivePort` missing); mobile viewports (`390px`, `360px`, `768px`, `1024px`) are not yet verified in automated browser testing.
+- **Local Tools:** Antigravity + Roo Code (`rooveterinaryinc.roo-cline-3.54.0`) installed; GSD, Ralph Loop, and CodeRabbit CLI not installed locally.
 
-## Next Actions
-1. Review and commit/PR `docs/product-architecture` into `main` (when approved by user).
-2. Execute `docs/research/user-research-plan.md` (interviews, `n >= 150` survey, 2-week pilot).
-3. Approve tech stack (`ADR-0002`) and update this file before starting Milestone M3 (`database/`).
+## Next Action
+Wait for user instruction to begin **Stage 1: Standalone Cinematic Introduction Video Production** (without modifying landing page components).

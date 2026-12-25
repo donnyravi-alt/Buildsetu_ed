@@ -1,6 +1,6 @@
-# SkillBridge AI (BuildSetu) — Product Requirements
+# ASCENDARY (BuildSetu) — Product Requirements
 
-> **Status:** Approved Core Scope (Phase 2 Correction Pass) — Stack & Commercial Decisions Marked `TBD`  
+> **Status:** Approved Core Scope — Official Brand Updated to **ASCENDARY** *(supersedes SkillBridge AI; brand philosophy: `DISCOVER → DEVELOP → DEMONSTRATE → RISE`)*  
 > **Source Basis:** `AGENTS.md`, `MEMORY.md`, `docs/project/PROJECT_CONTEXT.md`, `docs/research/mvp-differentiation.md`
 
 ---
@@ -8,7 +8,8 @@
 ## 1. Product Vision & Problem Statement
 
 - **Repository / Project:** BuildSetu
-- **Product Name:** SkillBridge AI
+- **Product Name:** **ASCENDARY** *(formerly SkillBridge AI)*
+- **Brand Philosophy:** `DISCOVER → DEVELOP → DEMONSTRATE → RISE`
 - **Target Audience:** Indian CSE/IT college students (initially 2nd–4th year students preparing for technical internships).
 - **Initial Skill Scope:** **Python, DSA, DBMS, and SQL**.
 - **Problem Statement:** CSE/IT college students frequently rely on fragmented self-study tools (tutorials, DSA problem banks, and unverified internship portals) without knowing which specific subtopics cause them to fail online assessments (OAs) or how to prove practical coding/SQL readiness to recruiters. *(Note: Market demand remains a hypothesis pending the `docs/research/user-research-plan.md` pilot.)*

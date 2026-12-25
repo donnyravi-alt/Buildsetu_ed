@@ -1,6 +1,6 @@
-# SkillBridge AI (BuildSetu) — Functional Requirements & Scoring Policy
+# ASCENDARY (BuildSetu) — Functional Requirements & Scoring Policy
 
-> **Status:** Updated (Phase 2.2 Resolution — Deterministic Scoring & SQL Semantics Defined)
+> **Status:** Updated (**ASCENDARY**, *formerly SkillBridge AI* — Phase 2.2 Deterministic Scoring & SQL Semantics Defined)
 
 ---
 
