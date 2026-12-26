@@ -20,8 +20,10 @@ export interface ProfileFormProps {
 }
 
 /**
- * Modular Personal, Academic, and Professional profile form with explicit
- * read/edit separation, client validation, and honest save boundary disclosure.
+ * Modular Personal, Academic, and Professional profile form.
+ * Uses clean semantic <section> headings inside a single hairline-divided panel
+ * (resolving the native <fieldset><legend> top-border overlap) with consistent
+ * control heights and accessible Light/Dark semantic tokens.
  */
 export function ProfileForm({
   draft,
@@ -36,15 +38,19 @@ export function ProfileForm({
   onSubmit,
 }: ProfileFormProps) {
   const inputClass =
-    "mt-1 h-9 w-full rounded-md border border-border bg-white/90 px-3 text-xs text-graphite placeholder:text-muted/75 focus-visible:border-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/25 disabled:bg-ivory/70 disabled:text-graphite/80";
+    "mt-1.5 h-10 w-full rounded-md border border-line bg-input px-3 text-sm text-ink-body placeholder:text-ink-muted/75 transition-colors focus-visible:border-focus-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/25 disabled:cursor-default disabled:bg-canvas disabled:text-ink-secondary";
+
+  const textareaClass =
+    "mt-1.5 w-full rounded-md border border-line bg-input p-3 text-sm text-ink-body placeholder:text-ink-muted/75 transition-colors focus-visible:border-focus-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/25 disabled:cursor-default disabled:bg-canvas disabled:text-ink-secondary";
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-sand/25 px-4 py-3">
-        <div className="text-xs text-forest-deep">
+    <form onSubmit={onSubmit} noValidate className="space-y-5">
+      {/* Compact edit action bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-subtle px-4 py-3">
+        <div className="text-xs text-ink-body">
           {editing ? (
             hasUnsavedChanges ? (
-              <span role="status" className="font-medium">
+              <span role="status" className="font-medium text-status-warning-fg">
                 Unsaved changes in preview buffer (not persisted permanently).
               </span>
             ) : (
@@ -52,7 +58,8 @@ export function ProfileForm({
             )
           ) : (
             <span>
-              Select <strong>Edit profile</strong> to inspect or test field validation.
+              Select <strong className="text-ink-primary">Edit profile</strong>{" "}
+              to inspect or test field validation.
             </span>
           )}
         </div>
@@ -62,7 +69,7 @@ export function ProfileForm({
             <button
               type="button"
               onClick={onStartEdit}
-              className="inline-flex h-8 items-center rounded-md bg-forest px-3.5 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-8 items-center rounded-md bg-action-bg px-3.5 text-xs font-medium text-action-fg transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               Edit profile
             </button>
@@ -72,14 +79,14 @@ export function ProfileForm({
                 type="button"
                 onClick={onCancelEdit}
                 disabled={saving}
-                className="inline-flex h-8 items-center rounded-md border border-border bg-white/90 px-3 text-xs font-medium text-graphite transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-body transition-colors hover:border-line-strong hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex h-8 items-center rounded-md bg-forest px-3.5 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center rounded-md bg-action-bg px-3.5 text-xs font-medium text-action-fg transition-colors hover:bg-action-hover disabled:bg-action-disabled-bg disabled:text-action-disabled-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 {saving ? "Saving…" : "Save changes"}
               </button>
@@ -88,39 +95,57 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* Personal Information */}
-      <fieldset className="space-y-4 rounded-lg border border-border bg-white/85 p-5">
-        <legend className="px-1 font-display text-sm font-semibold text-forest">
-          Personal information
-        </legend>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="prof-full-name" className="block text-xs font-medium text-forest-deep">
-              Full name
-            </label>
-            <input
-              id="prof-full-name"
-              type="text"
-              value={draft.fullName}
-              disabled={!editing}
-              placeholder="Not set"
-              onChange={(e) => onChange("fullName", e.target.value)}
-              aria-invalid={Boolean(errors.fullName)}
-              className={inputClass}
-            />
-            {errors.fullName && (
-              <p role="alert" className="mt-1 text-xs text-brass">
-                {errors.fullName}
-              </p>
-            )}
+      {/* Unified hairline-divided profile form container */}
+      <div className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-panel shadow-ws-sm">
+        {/* Personal Information */}
+        <section
+          aria-labelledby="prof-sec-personal"
+          className="space-y-4 p-5 sm:p-6"
+        >
+          <div className="space-y-0.5">
+            <h2
+              id="prof-sec-personal"
+              className="font-display text-base font-semibold text-ink-primary"
+            >
+              Personal information
+            </h2>
+            <p className="text-xs text-ink-muted">
+              Core identity fields linked with your authentication session.
+            </p>
           </div>
 
-          <div>
-            <label htmlFor="prof-email" className="block text-xs font-medium text-forest-deep">
-              Account email (from authentication session)
-            </label>
-            <div className="relative">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="prof-full-name"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Full name
+              </label>
+              <input
+                id="prof-full-name"
+                type="text"
+                value={draft.fullName}
+                disabled={!editing}
+                placeholder="Not set"
+                onChange={(e) => onChange("fullName", e.target.value)}
+                aria-invalid={Boolean(errors.fullName)}
+                className={inputClass}
+              />
+              {errors.fullName && (
+                <p role="alert" className="mt-1 text-xs text-status-error-fg">
+                  {errors.fullName}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="prof-email"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Account email (from authentication session)
+              </label>
               <input
                 id="prof-email"
                 type="email"
@@ -130,321 +155,395 @@ export function ProfileForm({
                 placeholder="No authenticated email"
                 className={inputClass}
               />
-            </div>
-            <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted">
-              {draft.email ? (
-                draft.emailVerified ? (
-                  <>
-                    <CheckCircle2 size={12} aria-hidden="true" className="text-sage" />
-                    <span>Verified session email</span>
-                  </>
+              <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-ink-muted">
+                {draft.email ? (
+                  draft.emailVerified ? (
+                    <>
+                      <CheckCircle2
+                        size={13}
+                        aria-hidden="true"
+                        className="text-status-success-fg"
+                      />
+                      <span>Verified session email</span>
+                    </>
+                  ) : (
+                    <>
+                      <Clock
+                        size={13}
+                        aria-hidden="true"
+                        className="text-status-warning-fg"
+                      />
+                      <span>Pending email verification</span>
+                    </>
+                  )
                 ) : (
-                  <>
-                    <Clock size={12} aria-hidden="true" className="text-brass" />
-                    <span>Pending email verification</span>
-                  </>
-                )
-              ) : (
-                <span>Unauthenticated preview — no email recorded</span>
-              )}
-            </p>
-          </div>
-
-          <div>
-            <label htmlFor="prof-phone" className="block text-xs font-medium text-forest-deep">
-              Phone number (optional)
-            </label>
-            <input
-              id="prof-phone"
-              type="tel"
-              value={draft.phone}
-              disabled={!editing}
-              placeholder="Not provided"
-              onChange={(e) => onChange("phone", e.target.value)}
-              aria-invalid={Boolean(errors.phone)}
-              className={inputClass}
-            />
-            {errors.phone && (
-              <p role="alert" className="mt-1 text-xs text-brass">
-                {errors.phone}
+                  <span>Unauthenticated preview — no email recorded</span>
+                )}
               </p>
-            )}
-          </div>
+            </div>
 
-          <div>
-            <label htmlFor="prof-location" className="block text-xs font-medium text-forest-deep">
-              Location (city / state)
-            </label>
-            <input
-              id="prof-location"
-              type="text"
-              value={draft.location}
-              disabled={!editing}
-              placeholder="Not provided"
-              onChange={(e) => onChange("location", e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          <div className="sm:col-span-2">
-            <label htmlFor="prof-avatar" className="block text-xs font-medium text-forest-deep">
-              Profile image URL (optional)
-            </label>
-            <input
-              id="prof-avatar"
-              type="url"
-              value={draft.avatarUrl}
-              disabled={!editing}
-              placeholder="https://example.com/avatar.png"
-              onChange={(e) => onChange("avatarUrl", e.target.value)}
-              aria-invalid={Boolean(errors.avatarUrl)}
-              className={inputClass}
-            />
-            {errors.avatarUrl && (
-              <p role="alert" className="mt-1 text-xs text-brass">
-                {errors.avatarUrl}
-              </p>
-            )}
-          </div>
-
-          <div className="sm:col-span-2">
-            <label htmlFor="prof-bio" className="block text-xs font-medium text-forest-deep">
-              Short introduction
-            </label>
-            <textarea
-              id="prof-bio"
-              rows={3}
-              value={draft.bio}
-              disabled={!editing}
-              placeholder="Share your learning goals and technical focus."
-              onChange={(e) => onChange("bio", e.target.value)}
-              className="mt-1 w-full rounded-md border border-border bg-white/90 p-3 text-xs text-graphite placeholder:text-muted/75 focus-visible:border-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/25 disabled:bg-ivory/70 disabled:text-graphite/80"
-            />
-          </div>
-        </div>
-      </fieldset>
-
-      {/* Academic Information */}
-      <fieldset className="space-y-4 rounded-lg border border-border bg-white/85 p-5">
-        <legend className="px-1 font-display text-sm font-semibold text-forest">
-          Academic information
-        </legend>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="prof-institution" className="block text-xs font-medium text-forest-deep">
-              Institution / College
-            </label>
-            <input
-              id="prof-institution"
-              type="text"
-              value={draft.institution}
-              disabled={!editing}
-              placeholder="Not recorded"
-              onChange={(e) => onChange("institution", e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="prof-degree" className="block text-xs font-medium text-forest-deep">
-              Degree / Programme
-            </label>
-            <input
-              id="prof-degree"
-              type="text"
-              value={draft.degree}
-              disabled={!editing}
-              placeholder="e.g. B.Tech / B.E. / MCA"
-              onChange={(e) => onChange("degree", e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="prof-branch" className="block text-xs font-medium text-forest-deep">
-              Branch / Specialisation
-            </label>
-            <input
-              id="prof-branch"
-              type="text"
-              value={draft.branch}
-              disabled={!editing}
-              placeholder="e.g. Computer Science & Engineering"
-              onChange={(e) => onChange("branch", e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="prof-grad-year" className="block text-xs font-medium text-forest-deep">
-                Graduation year
+              <label
+                htmlFor="prof-phone"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Phone number (optional)
               </label>
               <input
-                id="prof-grad-year"
-                type="text"
-                inputMode="numeric"
-                value={draft.graduationYear}
+                id="prof-phone"
+                type="tel"
+                value={draft.phone}
                 disabled={!editing}
-                placeholder="e.g. 2027"
-                onChange={(e) => onChange("graduationYear", e.target.value)}
-                aria-invalid={Boolean(errors.graduationYear)}
+                placeholder="Not provided"
+                onChange={(e) => onChange("phone", e.target.value)}
+                aria-invalid={Boolean(errors.phone)}
                 className={inputClass}
               />
-              {errors.graduationYear && (
-                <p role="alert" className="mt-1 text-xs text-brass">
-                  {errors.graduationYear}
+              {errors.phone && (
+                <p role="alert" className="mt-1 text-xs text-status-error-fg">
+                  {errors.phone}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="prof-acad-year" className="block text-xs font-medium text-forest-deep">
-                Academic year
+              <label
+                htmlFor="prof-location"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Location (city / state)
               </label>
               <input
-                id="prof-acad-year"
+                id="prof-location"
                 type="text"
-                value={draft.currentAcademicYear}
+                value={draft.location}
                 disabled={!editing}
-                placeholder="e.g. 3rd Year"
-                onChange={(e) => onChange("currentAcademicYear", e.target.value)}
+                placeholder="Not provided"
+                onChange={(e) => onChange("location", e.target.value)}
                 className={inputClass}
               />
             </div>
+
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="prof-avatar"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Profile image URL (optional)
+              </label>
+              <input
+                id="prof-avatar"
+                type="url"
+                value={draft.avatarUrl}
+                disabled={!editing}
+                placeholder="https://example.com/avatar.png"
+                onChange={(e) => onChange("avatarUrl", e.target.value)}
+                aria-invalid={Boolean(errors.avatarUrl)}
+                className={inputClass}
+              />
+              {errors.avatarUrl && (
+                <p role="alert" className="mt-1 text-xs text-status-error-fg">
+                  {errors.avatarUrl}
+                </p>
+              )}
+            </div>
+
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="prof-bio"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Short introduction
+              </label>
+              <textarea
+                id="prof-bio"
+                rows={3}
+                value={draft.bio}
+                disabled={!editing}
+                placeholder="Share your learning goals and technical focus."
+                onChange={(e) => onChange("bio", e.target.value)}
+                className={textareaClass}
+              />
+            </div>
           </div>
-        </div>
-      </fieldset>
+        </section>
 
-      {/* Professional & Domain Interests */}
-      <fieldset className="space-y-4 rounded-lg border border-border bg-white/85 p-5">
-        <legend className="px-1 font-display text-sm font-semibold text-forest">
-          Professional & domain focus
-        </legend>
+        {/* Academic Information */}
+        <section
+          aria-labelledby="prof-sec-academic"
+          className="space-y-4 p-5 sm:p-6"
+        >
+          <div className="space-y-0.5">
+            <h2
+              id="prof-sec-academic"
+              className="font-display text-base font-semibold text-ink-primary"
+            >
+              Academic information
+            </h2>
+            <p className="text-xs text-ink-muted">
+              Institution, degree programme, and expected graduation cohort.
+            </p>
+          </div>
 
-        <div className="space-y-2">
-          <span className="block text-xs font-medium text-forest-deep">
-            Preferred MVP domains
-          </span>
-          <div className="flex flex-wrap gap-2">
-            {MVP_DOMAIN_OPTIONS.map((domain) => {
-              const checked = draft.preferredDomains.includes(domain);
-              return (
-                <button
-                  key={domain}
-                  type="button"
-                  disabled={!editing}
-                  aria-pressed={checked}
-                  onClick={() => onToggleDomain(domain)}
-                  className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors disabled:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-                    checked
-                      ? "border-forest bg-forest text-ivory"
-                      : "border-border bg-ivory text-graphite hover:border-forest"
-                  }`}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="prof-institution"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Institution / College
+              </label>
+              <input
+                id="prof-institution"
+                type="text"
+                value={draft.institution}
+                disabled={!editing}
+                placeholder="Not recorded"
+                onChange={(e) => onChange("institution", e.target.value)}
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="prof-degree"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Degree / Programme
+              </label>
+              <input
+                id="prof-degree"
+                type="text"
+                value={draft.degree}
+                disabled={!editing}
+                placeholder="e.g. B.Tech / B.E. / MCA"
+                onChange={(e) => onChange("degree", e.target.value)}
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="prof-branch"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Branch / Specialisation
+              </label>
+              <input
+                id="prof-branch"
+                type="text"
+                value={draft.branch}
+                disabled={!editing}
+                placeholder="e.g. Computer Science & Engineering"
+                onChange={(e) => onChange("branch", e.target.value)}
+                className={inputClass}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  htmlFor="prof-grad-year"
+                  className="block text-xs font-medium text-ink-primary"
                 >
-                  {domain}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  Graduation year
+                </label>
+                <input
+                  id="prof-grad-year"
+                  type="text"
+                  inputMode="numeric"
+                  value={draft.graduationYear}
+                  disabled={!editing}
+                  placeholder="e.g. 2027"
+                  onChange={(e) => onChange("graduationYear", e.target.value)}
+                  aria-invalid={Boolean(errors.graduationYear)}
+                  className={inputClass}
+                />
+                {errors.graduationYear && (
+                  <p role="alert" className="mt-1 text-xs text-status-error-fg">
+                    {errors.graduationYear}
+                  </p>
+                )}
+              </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="prof-career" className="block text-xs font-medium text-forest-deep">
-              Career interests
-            </label>
-            <input
-              id="prof-career"
-              type="text"
-              value={draft.careerInterests}
-              disabled={!editing}
-              placeholder="e.g. Backend Engineering, Data Systems"
-              onChange={(e) => onChange("careerInterests", e.target.value)}
-              className={inputClass}
-            />
+              <div>
+                <label
+                  htmlFor="prof-acad-year"
+                  className="block text-xs font-medium text-ink-primary"
+                >
+                  Academic year
+                </label>
+                <input
+                  id="prof-acad-year"
+                  type="text"
+                  value={draft.currentAcademicYear}
+                  disabled={!editing}
+                  placeholder="e.g. 3rd Year"
+                  onChange={(e) =>
+                    onChange("currentAcademicYear", e.target.value)
+                  }
+                  className={inputClass}
+                />
+              </div>
+            </div>
           </div>
+        </section>
 
-          <div>
-            <label htmlFor="prof-areas" className="block text-xs font-medium text-forest-deep">
-              Areas of interest
-            </label>
-            <input
-              id="prof-areas"
-              type="text"
-              value={draft.areasOfInterest}
-              disabled={!editing}
-              placeholder="e.g. Algorithms, Query Optimization"
-              onChange={(e) => onChange("areasOfInterest", e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="prof-portfolio" className="block text-xs font-medium text-forest-deep">
-              Portfolio URL
-            </label>
-            <input
-              id="prof-portfolio"
-              type="url"
-              value={draft.portfolioUrl}
-              disabled={!editing}
-              placeholder="https://portfolio.example.com"
-              onChange={(e) => onChange("portfolioUrl", e.target.value)}
-              aria-invalid={Boolean(errors.portfolioUrl)}
-              className={inputClass}
-            />
-            {errors.portfolioUrl && (
-              <p role="alert" className="mt-1 text-xs text-brass">
-                {errors.portfolioUrl}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor="prof-github" className="block text-xs font-medium text-forest-deep">
-              GitHub URL
-            </label>
-            <input
-              id="prof-github"
-              type="url"
-              value={draft.githubUrl}
-              disabled={!editing}
-              placeholder="https://github.com/username"
-              onChange={(e) => onChange("githubUrl", e.target.value)}
-              aria-invalid={Boolean(errors.githubUrl)}
-              className={inputClass}
-            />
-            {errors.githubUrl && (
-              <p role="alert" className="mt-1 text-xs text-brass">
-                {errors.githubUrl}
-              </p>
-            )}
+        {/* Professional & Domain Focus */}
+        <section
+          aria-labelledby="prof-sec-professional"
+          className="space-y-4 p-5 sm:p-6"
+        >
+          <div className="space-y-0.5">
+            <h2
+              id="prof-sec-professional"
+              className="font-display text-base font-semibold text-ink-primary"
+            >
+              Professional & domain focus
+            </h2>
+            <p className="text-xs text-ink-muted">
+              Preferred technical domains and optional portfolio links.
+            </p>
           </div>
 
-          <div className="sm:col-span-2">
-            <label htmlFor="prof-linkedin" className="block text-xs font-medium text-forest-deep">
-              LinkedIn URL
-            </label>
-            <input
-              id="prof-linkedin"
-              type="url"
-              value={draft.linkedinUrl}
-              disabled={!editing}
-              placeholder="https://www.linkedin.com/in/username"
-              onChange={(e) => onChange("linkedinUrl", e.target.value)}
-              aria-invalid={Boolean(errors.linkedinUrl)}
-              className={inputClass}
-            />
-            {errors.linkedinUrl && (
-              <p role="alert" className="mt-1 text-xs text-brass">
-                {errors.linkedinUrl}
-              </p>
-            )}
+          <div className="space-y-2">
+            <span className="block text-xs font-medium text-ink-primary">
+              Preferred MVP domains
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {MVP_DOMAIN_OPTIONS.map((domain) => {
+                const checked = draft.preferredDomains.includes(domain);
+                return (
+                  <button
+                    key={domain}
+                    type="button"
+                    disabled={!editing}
+                    aria-pressed={checked}
+                    onClick={() => onToggleDomain(domain)}
+                    className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors disabled:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
+                      checked
+                        ? "border-action-bg bg-action-bg text-action-fg"
+                        : "border-line bg-canvas text-ink-body hover:border-line-strong hover:text-ink-primary"
+                    }`}
+                  >
+                    {domain}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </fieldset>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="prof-career"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Career interests
+              </label>
+              <input
+                id="prof-career"
+                type="text"
+                value={draft.careerInterests}
+                disabled={!editing}
+                placeholder="e.g. Backend Engineering, Data Systems"
+                onChange={(e) => onChange("careerInterests", e.target.value)}
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="prof-areas"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Areas of interest
+              </label>
+              <input
+                id="prof-areas"
+                type="text"
+                value={draft.areasOfInterest}
+                disabled={!editing}
+                placeholder="e.g. Algorithms, Query Optimization"
+                onChange={(e) => onChange("areasOfInterest", e.target.value)}
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="prof-portfolio"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                Portfolio URL
+              </label>
+              <input
+                id="prof-portfolio"
+                type="url"
+                value={draft.portfolioUrl}
+                disabled={!editing}
+                placeholder="https://portfolio.example.com"
+                onChange={(e) => onChange("portfolioUrl", e.target.value)}
+                aria-invalid={Boolean(errors.portfolioUrl)}
+                className={inputClass}
+              />
+              {errors.portfolioUrl && (
+                <p role="alert" className="mt-1 text-xs text-status-error-fg">
+                  {errors.portfolioUrl}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="prof-github"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                GitHub URL
+              </label>
+              <input
+                id="prof-github"
+                type="url"
+                value={draft.githubUrl}
+                disabled={!editing}
+                placeholder="https://github.com/username"
+                onChange={(e) => onChange("githubUrl", e.target.value)}
+                aria-invalid={Boolean(errors.githubUrl)}
+                className={inputClass}
+              />
+              {errors.githubUrl && (
+                <p role="alert" className="mt-1 text-xs text-status-error-fg">
+                  {errors.githubUrl}
+                </p>
+              )}
+            </div>
+
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="prof-linkedin"
+                className="block text-xs font-medium text-ink-primary"
+              >
+                LinkedIn URL
+              </label>
+              <input
+                id="prof-linkedin"
+                type="url"
+                value={draft.linkedinUrl}
+                disabled={!editing}
+                placeholder="https://www.linkedin.com/in/username"
+                onChange={(e) => onChange("linkedinUrl", e.target.value)}
+                aria-invalid={Boolean(errors.linkedinUrl)}
+                className={inputClass}
+              />
+              {errors.linkedinUrl && (
+                <p role="alert" className="mt-1 text-xs text-status-error-fg">
+                  {errors.linkedinUrl}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      </div>
     </form>
   );
 }

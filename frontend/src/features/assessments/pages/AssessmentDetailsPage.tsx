@@ -57,7 +57,7 @@ export function AssessmentDetailsPage() {
         actions={
           <Link
             to="/assessments"
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             <span>Back to Assessments</span>
@@ -70,14 +70,14 @@ export function AssessmentDetailsPage() {
         aria-label="Assessment availability and launch action"
         className={`flex flex-col justify-between gap-4 rounded-lg border p-5 sm:flex-row sm:items-center ${
           assessment.availability === "available"
-            ? "border-forest/25 bg-sand/30"
+            ? "border-status-info-border bg-status-info-bg"
             : assessment.availability === "completed"
-              ? "border-sage/50 bg-sage/15"
-              : "border-border bg-ivory"
+              ? "border-status-info-border bg-status-info-bg"
+              : "border-line bg-canvas"
         }`}
       >
         <div className="max-w-2xl space-y-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-forest-deep">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-primary">
             {assessment.availability === "available"
               ? "Preview flow available · no backend attempt created"
               : assessment.availability === "upcoming"
@@ -86,7 +86,7 @@ export function AssessmentDetailsPage() {
                   ? "Completed assessment"
                   : "Currently unavailable"}
           </p>
-          <p className="text-xs leading-relaxed text-graphite/90">
+          <p className="text-xs leading-relaxed text-ink-body">
             {assessment.availability === "available"
               ? "Opening the workspace previews the problem statements, code editor buffer, and sample test cases. It does not start a backend attempt or persist any submission."
               : assessment.availability === "upcoming"
@@ -103,7 +103,7 @@ export function AssessmentDetailsPage() {
           {canOpenWorkspace && (
             <Link
               to={`/assessments/${assessment.id}/workspace`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               <span>Open Workspace (Preview)</span>
               <ArrowRight size={14} aria-hidden="true" />
@@ -111,7 +111,7 @@ export function AssessmentDetailsPage() {
           )}
           <Link
             to={`/assessments/${assessment.id}/results`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-white/85 px-4 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-panel px-4 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <BarChart3 size={14} aria-hidden="true" />
             <span>View Results</span>
@@ -120,30 +120,30 @@ export function AssessmentDetailsPage() {
       </section>
 
       {/* Key metadata strip */}
-      <dl className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-        <div className="bg-white/85 p-4">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+      <dl className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="bg-panel p-4">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
             Estimated duration
           </dt>
-          <dd className="mt-1 font-display text-base font-semibold text-forest">
+          <dd className="mt-1 font-display text-base font-semibold text-ink-primary">
             {assessment.estimatedMinutes !== null
               ? `${assessment.estimatedMinutes} min`
               : "TBD"}
           </dd>
         </div>
-        <div className="bg-white/85 p-4">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+        <div className="bg-panel p-4">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
             Tasks / questions
           </dt>
-          <dd className="mt-1 font-display text-base font-semibold text-forest">
+          <dd className="mt-1 font-display text-base font-semibold text-ink-primary">
             {assessment.questionCount}
           </dd>
         </div>
-        <div className="bg-white/85 p-4">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+        <div className="bg-panel p-4">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
             Supported languages
           </dt>
-          <dd className="mt-1 text-sm font-medium text-graphite">
+          <dd className="mt-1 text-sm font-medium text-ink-body">
             {assessment.supportedLanguages.length > 0
               ? assessment.supportedLanguages
                   .map(getAssessmentLanguageLabel)
@@ -151,34 +151,34 @@ export function AssessmentDetailsPage() {
               : "Conceptual (no code)"}
           </dd>
         </div>
-        <div className="bg-white/85 p-4">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+        <div className="bg-panel p-4">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
             Difficulty
           </dt>
-          <dd className="mt-1 text-sm font-medium capitalize text-graphite">
+          <dd className="mt-1 text-sm font-medium capitalize text-ink-body">
             {assessment.difficulty}
           </dd>
         </div>
       </dl>
 
       {/* Instructions, objectives, rules, resources */}
-      <div className="rounded-lg border border-border bg-white/85 p-6">
+      <div className="rounded-lg border border-line bg-panel p-6">
         <AssessmentInstructions assessment={assessment} />
       </div>
 
       {/* Documented backend dependency disclosure */}
       <section
         aria-label="Backend integration dependencies"
-        className="rounded-lg border border-border bg-ivory/80 p-4 text-xs text-muted"
+        className="rounded-lg border border-line bg-canvas p-4 text-xs text-ink-muted"
       >
-        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-forest-deep">
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-primary">
           Documented backend contracts (not yet connected)
         </p>
         <ul className="mt-2 flex flex-wrap gap-2 font-mono text-[11px]">
           {assessment.backendDependencies.map((endpoint) => (
             <li
               key={endpoint}
-              className="rounded border border-border bg-white/80 px-2 py-0.5 text-graphite/85"
+              className="rounded border border-line bg-panel px-2 py-0.5 text-ink-body"
             >
               {endpoint}
             </li>

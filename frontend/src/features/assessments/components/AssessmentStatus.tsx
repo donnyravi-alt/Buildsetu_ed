@@ -5,10 +5,10 @@ import type {
 } from "../../../types/assessment";
 
 const AVAILABILITY_STYLES: Record<AssessmentAvailability, string> = {
-  available: "border-forest/25 bg-forest/10 text-forest",
-  upcoming: "border-brass/40 bg-sand/60 text-forest-deep",
-  completed: "border-sage/50 bg-sage/20 text-forest-deep",
-  unavailable: "border-border bg-ivory text-muted",
+  available: "border-line-strong bg-status-success-bg text-ink-primary",
+  upcoming: "border-status-warning-border bg-subtle text-ink-primary",
+  completed: "border-sage/50 bg-sage/20 text-ink-primary",
+  unavailable: "border-line bg-canvas text-ink-muted",
 };
 
 const AVAILABILITY_LABELS: Record<AssessmentAvailability, string> = {
@@ -53,25 +53,25 @@ export function AssessmentStatus({
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <span
-        className={`inline-flex items-center rounded border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] ${AVAILABILITY_STYLES[availability]}`}
+        className={`inline-flex items-center rounded border px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] ${AVAILABILITY_STYLES[availability]}`}
       >
         {AVAILABILITY_LABELS[availability]}
       </span>
 
       {status && status !== availability && (
-        <span className="inline-flex items-center rounded border border-border bg-white/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-graphite/80">
+        <span className="inline-flex items-center rounded border border-line bg-panel px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-body">
           {STATUS_LABELS[status]}
         </span>
       )}
 
       {difficulty && (
-        <span className="inline-flex items-center rounded border border-border bg-ivory px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+        <span className="inline-flex items-center rounded border border-line bg-canvas px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
           {DIFFICULTY_LABELS[difficulty]}
         </span>
       )}
 
       {isIllustrative && (
-        <span className="inline-flex items-center rounded border border-brass/35 bg-sand/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-forest-deep">
+        <span className="inline-flex items-center rounded border border-status-warning-border bg-subtle px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-primary">
           Illustrative
         </span>
       )}

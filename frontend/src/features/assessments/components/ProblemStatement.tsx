@@ -8,30 +8,34 @@ export interface ProblemStatementProps {
 }
 
 /**
- * Renders an assessment problem statement: prompt, prose/code/table blocks,
- * input/output formats, constraints, examples with explanations, and Learning links.
- * Reuses CodeBlock from the Learning Workspace for read-only snippets.
+ * Renders an assessment problem statement using semantic workspace tokens.
+ * Reuses CodeBlock from Learning Workspace for read-only code snippets.
  */
 export function ProblemStatement({ problem }: ProblemStatementProps) {
   return (
-    <article className="space-y-5 rounded-lg border border-border bg-white/85 p-5">
-      <header className="space-y-1.5 border-b border-border pb-4">
-        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-          Problem {problem.order} · {problem.type === "sql" ? "SQL Query" : problem.type === "mcq" ? "Conceptual" : "Coding"}
+    <article className="space-y-5 rounded-lg border border-line bg-panel p-5 shadow-ws-sm">
+      <header className="space-y-1.5 border-b border-line pb-4">
+        <p className="font-mono text-[11px] uppercase tracking-[0.11em] text-ink-muted">
+          Problem {problem.order} ·{" "}
+          {problem.type === "sql"
+            ? "SQL Query"
+            : problem.type === "mcq"
+              ? "Conceptual"
+              : "Coding"}
         </p>
-        <h2 className="font-display text-xl font-semibold text-forest">
+        <h2 className="font-display text-xl font-semibold text-ink-primary">
           {problem.title}
         </h2>
       </header>
 
-      <p className="text-sm leading-relaxed text-graphite">
+      <p className="text-sm leading-relaxed text-ink-body">
         {renderInlineCode(problem.prompt)}
       </p>
 
       {problem.contentBlocks?.map((block, idx) => {
         if (block.type === "paragraph") {
           return (
-            <p key={idx} className="text-sm leading-relaxed text-graphite/90">
+            <p key={idx} className="text-sm leading-relaxed text-ink-body">
               {renderInlineCode(block.text)}
             </p>
           );
@@ -50,32 +54,32 @@ export function ProblemStatement({ problem }: ProblemStatementProps) {
         return (
           <figure key={idx} className="space-y-1.5">
             {block.caption && (
-              <figcaption className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+              <figcaption className="font-mono text-[11px] uppercase tracking-[0.09em] text-ink-muted">
                 {block.caption}
               </figcaption>
             )}
-            <div className="overflow-x-auto rounded-md border border-border">
+            <div className="overflow-x-auto rounded-md border border-line">
               <table className="w-full border-collapse text-left text-xs">
-                <thead className="bg-sand/40 text-forest-deep">
+                <thead className="bg-subtle text-ink-primary">
                   <tr>
                     {block.headers.map((header) => (
                       <th
                         key={header}
                         scope="col"
-                        className="border-b border-border px-3 py-2 font-mono text-[11px] font-medium"
+                        className="border-b border-line px-3 py-2 font-mono text-[11px] font-medium"
                       >
                         {header}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/70 bg-ivory/60">
+                <tbody className="divide-y divide-line bg-canvas/70">
                   {block.rows.map((row, rowIdx) => (
                     <tr key={rowIdx}>
                       {row.map((cell, cellIdx) => (
                         <td
                           key={cellIdx}
-                          className="px-3 py-2 font-mono text-[11px] text-graphite"
+                          className="px-3 py-2 font-mono text-[11px] text-ink-body"
                         >
                           {cell}
                         </td>
@@ -89,30 +93,30 @@ export function ProblemStatement({ problem }: ProblemStatementProps) {
         );
       })}
 
-      <div className="grid gap-4 border-t border-border/80 pt-4 sm:grid-cols-2">
+      <div className="grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
         <section className="space-y-1">
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
             Input format
           </h3>
-          <p className="text-xs leading-relaxed text-graphite/90">
+          <p className="text-xs leading-relaxed text-ink-body">
             {renderInlineCode(problem.inputFormat)}
           </p>
         </section>
         <section className="space-y-1">
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
             Output format
           </h3>
-          <p className="text-xs leading-relaxed text-graphite/90">
+          <p className="text-xs leading-relaxed text-ink-body">
             {renderInlineCode(problem.outputFormat)}
           </p>
         </section>
       </div>
 
-      <section className="space-y-2 border-t border-border/80 pt-4">
-        <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+      <section className="space-y-2 border-t border-line pt-4">
+        <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
           Constraints
         </h3>
-        <ul className="list-disc space-y-1 pl-5 font-mono text-xs text-graphite/90">
+        <ul className="list-disc space-y-1 pl-5 font-mono text-xs text-ink-body">
           {problem.constraints.map((constraint, idx) => (
             <li key={idx}>{renderInlineCode(constraint)}</li>
           ))}
@@ -120,35 +124,37 @@ export function ProblemStatement({ problem }: ProblemStatementProps) {
       </section>
 
       {problem.examples.length > 0 && (
-        <section className="space-y-3 border-t border-border/80 pt-4">
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+        <section className="space-y-3 border-t border-line pt-4">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
             Examples
           </h3>
           {problem.examples.map((example) => (
             <div
               key={example.id}
-              className="space-y-2 rounded-md border border-border bg-ivory/80 p-3.5"
+              className="space-y-2 rounded-md border border-line bg-canvas p-3.5"
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-forest">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-primary">
                 {example.label}
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium text-muted">Input</p>
-                  <pre className="mt-1 overflow-x-auto rounded border border-border bg-white/80 p-2 font-mono text-[12px] text-graphite">
+                  <p className="text-[11px] font-medium text-ink-muted">Input</p>
+                  <pre className="mt-1 overflow-x-auto rounded border border-line bg-panel p-2 font-mono text-xs text-ink-body">
                     {example.input}
                   </pre>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium text-muted">Output</p>
-                  <pre className="mt-1 overflow-x-auto rounded border border-border bg-white/80 p-2 font-mono text-[12px] text-graphite">
+                  <p className="text-[11px] font-medium text-ink-muted">Output</p>
+                  <pre className="mt-1 overflow-x-auto rounded border border-line bg-panel p-2 font-mono text-xs text-ink-body">
                     {example.output}
                   </pre>
                 </div>
               </div>
               {example.explanation && (
-                <p className="text-xs leading-relaxed text-graphite/85">
-                  <span className="font-medium text-forest-deep">Explanation: </span>
+                <p className="text-xs leading-relaxed text-ink-secondary">
+                  <span className="font-medium text-ink-primary">
+                    Explanation:{" "}
+                  </span>
                   {example.explanation}
                 </p>
               )}
@@ -158,12 +164,12 @@ export function ProblemStatement({ problem }: ProblemStatementProps) {
       )}
 
       {problem.learningLinks.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3 border-t border-border/80 pt-3">
+        <div className="flex flex-wrap items-center gap-3 border-t border-line pt-3">
           {problem.learningLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="text-xs font-medium text-forest underline decoration-border underline-offset-4 transition-colors hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="text-xs font-medium text-ink-primary underline decoration-line underline-offset-4 transition-colors hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               {link.label}
             </Link>

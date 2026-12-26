@@ -61,7 +61,7 @@ export function RoadmapPage({ snapshotOverride, onRetry }: RoadmapPageProps) {
           title="Roadmap"
           description="Follow ASCENDARY’s four-stage development sequence—Discover, Develop, Demonstrate, and Rise—connecting skill gaps cleanly to focused study and verification."
           badge={
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
               {snapshot.currentStageId
                 ? `Current stage: ${snapshot.currentStageId.toUpperCase()} (demo)`
                 : "Current stage: Not yet determined"}
@@ -71,20 +71,20 @@ export function RoadmapPage({ snapshotOverride, onRetry }: RoadmapPageProps) {
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 to="/dashboard"
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <ArrowLeft size={13} aria-hidden="true" />
                 <span>Dashboard</span>
               </Link>
               <Link
                 to="/learning"
-                className="inline-flex h-8 items-center rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Learning
               </Link>
               <Link
                 to="/intelligence"
-                className="inline-flex h-8 items-center rounded-md bg-forest px-3 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center rounded-md bg-action-bg px-3 text-xs font-medium text-action-fg transition-colors hover:bg-action-bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Intelligence
               </Link>
@@ -94,7 +94,7 @@ export function RoadmapPage({ snapshotOverride, onRetry }: RoadmapPageProps) {
 
         <div
           role="note"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-brass/35 bg-sand/30 px-4 py-2.5 text-xs leading-relaxed text-forest-deep"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-status-warning-border bg-status-warning-bg px-4 py-2.5 text-xs leading-relaxed text-ink-primary"
         >
           <div>
             {snapshot.isIllustrative ? (
@@ -118,7 +118,7 @@ export function RoadmapPage({ snapshotOverride, onRetry }: RoadmapPageProps) {
               type="button"
               onClick={() => setDemoMode((prev) => !prev)}
               aria-pressed={demoMode}
-              className="inline-flex h-7 shrink-0 items-center rounded border border-forest/30 bg-white/85 px-2.5 font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-8 shrink-0 items-center rounded-md border border-line-strong bg-panel px-3 font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               {demoMode ? "Return to honest state" : "Preview illustrative example"}
             </button>
@@ -145,7 +145,7 @@ export function RoadmapPage({ snapshotOverride, onRetry }: RoadmapPageProps) {
           action={
             <Link
               to="/intelligence"
-              className="inline-flex h-9 items-center rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-9 items-center rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               Open Skill Intelligence
             </Link>
@@ -179,7 +179,7 @@ export function RoadmapPage({ snapshotOverride, onRetry }: RoadmapPageProps) {
                   <button
                     type="button"
                     onClick={() => setSelectedStage("all")}
-                    className="inline-flex h-8 items-center rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest"
+                    className="inline-flex h-8 items-center rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary"
                   >
                     Show all stages
                   </button>
@@ -196,21 +196,21 @@ export function RoadmapPage({ snapshotOverride, onRetry }: RoadmapPageProps) {
                           type="button"
                           aria-pressed={selected}
                           onClick={() => setSelectedMilestoneId(ms.id)}
-                          className={`flex w-full items-start justify-between gap-3 rounded-lg border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                          className={`flex w-full items-start justify-between gap-3 rounded-lg border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                             selected
-                              ? "border-forest bg-sand/35"
-                              : "border-border bg-white/85 hover:border-forest/45"
+                              ? "border-focus-ring bg-subtle"
+                              : "border-line bg-panel hover:border-line-strong"
                           }`}
                         >
                           <div className="min-w-0 space-y-1">
-                            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+                            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
                               0{ms.order} · {ms.domainLabel}
                             </p>
-                            <p className="font-display text-sm font-semibold text-forest">
+                            <p className="font-display text-sm font-semibold text-ink-primary">
                               {ms.title}
                             </p>
                           </div>
-                          <span className="shrink-0 rounded border border-border bg-ivory px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
+                          <span className="shrink-0 rounded border border-line bg-canvas px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
                             {STATUS_BADGES[ms.status]}
                           </span>
                         </button>
@@ -230,20 +230,20 @@ export function RoadmapPage({ snapshotOverride, onRetry }: RoadmapPageProps) {
 
           <nav
             aria-label="Roadmap connected navigation"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-ivory/80 p-4 text-xs"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-canvas p-4 text-xs"
           >
-            <span className="text-muted">Continue across connected modules:</span>
+            <span className="text-ink-muted">Continue across connected modules:</span>
             <div className="flex flex-wrap gap-3">
-              <Link to="/learning" className="font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass">
+              <Link to="/learning" className="font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring">
                 Learning Workspace
               </Link>
-              <Link to="/assessments" className="font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass">
+              <Link to="/assessments" className="font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring">
                 Assessments
               </Link>
-              <Link to="/intelligence" className="font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass">
+              <Link to="/intelligence" className="font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring">
                 Skill Intelligence
               </Link>
-              <Link to="/progress" className="font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass">
+              <Link to="/progress" className="font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring">
                 Progress
               </Link>
             </div>

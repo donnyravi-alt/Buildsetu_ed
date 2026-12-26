@@ -53,7 +53,7 @@ export function ActivityTimelineSection({
               onChange={(e) =>
                 setEventType(e.target.value as "all" | ActivityEventType)
               }
-              className="h-9 rounded-md border border-border bg-white/85 px-3 text-xs text-graphite focus-visible:border-brass focus-visible:outline-none"
+              className="h-9 rounded-md border border-line bg-panel px-3 text-xs text-ink-body focus-visible:border-focus-ring focus-visible:outline-none"
             >
               <option value="all">All event types</option>
               <option value="lesson_completed">Lesson completed</option>
@@ -69,7 +69,7 @@ export function ActivityTimelineSection({
               onChange={(e) =>
                 setDateRange(e.target.value as "all" | "7d" | "30d")
               }
-              className="h-9 rounded-md border border-border bg-white/85 px-3 text-xs text-graphite focus-visible:border-brass focus-visible:outline-none"
+              className="h-9 rounded-md border border-line bg-panel px-3 text-xs text-ink-body focus-visible:border-focus-ring focus-visible:outline-none"
             >
               <option value="all">All dates</option>
               <option value="7d">Last 7 days</option>
@@ -82,7 +82,7 @@ export function ActivityTimelineSection({
               onChange={(e) =>
                 setCategory(e.target.value as "all" | ActivityCategoryFilter)
               }
-              className="h-9 rounded-md border border-border bg-white/85 px-3 text-xs text-graphite focus-visible:border-brass focus-visible:outline-none"
+              className="h-9 rounded-md border border-line bg-panel px-3 text-xs text-ink-body focus-visible:border-focus-ring focus-visible:outline-none"
             >
               <option value="all">All domains</option>
               <option value="Python">Python</option>
@@ -105,32 +105,32 @@ export function ActivityTimelineSection({
                     setDateRange("all");
                     setCategory("all");
                   }}
-                  className="inline-flex h-8 items-center rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest"
+                  className="inline-flex h-8 items-center rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary"
                 >
                   Clear filters
                 </button>
               }
             />
           ) : (
-            <ol className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-white/85">
+            <ol className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-panel">
               {filtered.map((ev) => (
                 <li
                   key={ev.id}
                   className="flex flex-col justify-between gap-2 p-4 sm:flex-row sm:items-center"
                 >
                   <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                       <span>{ev.category}</span>
                       <span>·</span>
                       <span>{ev.occurredAt}</span>
                     </div>
-                    <p className="text-sm font-medium text-forest">{ev.title}</p>
-                    <p className="text-xs text-graphite/85">{ev.detail}</p>
+                    <p className="text-sm font-medium text-ink-primary">{ev.title}</p>
+                    <p className="text-xs text-ink-body">{ev.detail}</p>
                   </div>
                   {ev.to && (
                     <Link
                       to={ev.to}
-                      className="shrink-0 text-xs font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass"
+                      className="shrink-0 text-xs font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring"
                     >
                       Open
                     </Link>

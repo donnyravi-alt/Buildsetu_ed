@@ -15,35 +15,34 @@ const KIND_LABELS: Record<DashboardNextStep["kind"], string> = {
 
 /**
  * Prominent Recommended Next Step / Continue Learning panel.
- * Displays an honest onboarding empty state until backend recommendations or
- * active learning state exist—never fabricates AI suggestions or progress.
+ * Carries the primary visual weight of the dashboard without fabricating AI recommendations.
  */
 export function NextStepSection({ nextStep }: NextStepSectionProps) {
   if (nextStep) {
     return (
       <section
         aria-labelledby="asc-next-step-heading"
-        className="flex flex-col justify-between bg-white/85 p-6 lg:col-span-8"
+        className="flex flex-col justify-between bg-panel p-6 lg:col-span-8 lg:p-7"
       >
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-brass">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-accent">
             {KIND_LABELS[nextStep.kind]}
           </p>
           <h2
             id="asc-next-step-heading"
-            className="mt-2 font-display text-xl font-semibold tracking-[-0.015em] text-forest"
+            className="mt-2 font-display text-xl font-semibold tracking-[-0.018em] text-ink-primary"
           >
             {nextStep.title}
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-graphite/85">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-body">
             {nextStep.description}
           </p>
         </div>
 
-        <div className="mt-6 border-t border-border pt-4">
+        <div className="mt-6 border-t border-line pt-4">
           <Link
             to={nextStep.to}
-            className="inline-flex h-9 items-center gap-2 rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-9 items-center gap-2 rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <span>{nextStep.actionLabel}</span>
             <ArrowRight size={14} aria-hidden="true" />
@@ -56,67 +55,67 @@ export function NextStepSection({ nextStep }: NextStepSectionProps) {
   return (
     <section
       aria-labelledby="asc-next-step-heading"
-      className="flex flex-col justify-between bg-white/85 p-6 lg:col-span-8"
+      className="flex flex-col justify-between bg-panel p-6 lg:col-span-8 lg:p-7"
     >
       <div>
-        <div className="flex items-center gap-2 text-brass">
+        <div className="flex items-center gap-2 text-ink-accent">
           <Compass size={15} strokeWidth={1.8} aria-hidden="true" />
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em]">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em]">
             Continue Learning · Next Step
           </p>
         </div>
         <h2
           id="asc-next-step-heading"
-          className="mt-2.5 font-display text-xl font-semibold tracking-[-0.018em] text-forest"
+          className="mt-2.5 font-display text-xl font-semibold tracking-[-0.018em] text-ink-primary"
         >
           Your personalized next step will appear here
         </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-graphite/85">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-body">
           Once learning sessions and diagnostics are active, this space will
           direct you to continue a module, resume topic practice, review a
           diagnosed skill gap, or start your next assessment. No recommendations
           are active yet.
         </p>
 
-        <ol className="mt-5 grid gap-3 border-t border-border pt-4 text-xs text-muted sm:grid-cols-3">
+        <ol className="mt-5 grid gap-4 border-t border-line pt-4 text-xs text-ink-muted sm:grid-cols-3">
           <li>
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-forest">
-              Step 1 · Baseline
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-primary">
+              01 · Baseline
             </span>
-            <p className="mt-0.5 leading-relaxed">
+            <p className="mt-1 leading-relaxed text-ink-secondary">
               Take an initial assessment across Python, DSA, DBMS, or SQL.
             </p>
           </li>
           <li>
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-forest">
-              Step 2 · Focus
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-primary">
+              02 · Focus
             </span>
-            <p className="mt-0.5 leading-relaxed">
+            <p className="mt-1 leading-relaxed text-ink-secondary">
               Work through targeted lessons mapped to diagnosed weak topics.
             </p>
           </li>
           <li>
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-forest">
-              Step 3 · Verify
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-primary">
+              03 · Verify
             </span>
-            <p className="mt-0.5 leading-relaxed">
+            <p className="mt-1 leading-relaxed text-ink-secondary">
               Confirm improvement with deterministic coding and SQL checks.
             </p>
           </li>
         </ol>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-4">
+      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-4">
         <Link
           to="/assessments"
-          className="inline-flex h-9 items-center gap-2 rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="inline-flex h-9 items-center gap-2 rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           <span>Go to Assessments</span>
           <ArrowRight size={14} aria-hidden="true" />
         </Link>
         <Link
           to="/learning"
-          className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-ivory px-4 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-action-secondary px-4 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-action-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           <span>Browse Learning</span>
         </Link>

@@ -120,7 +120,7 @@ export function AssessmentOverviewPage({
           title="Assessments"
           description="Verify practical ability across Python, Data Structures & Algorithms, DBMS, and SQL through structured problem statements, sample checks, and deterministic evaluation workflows."
           badge={
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
               Illustrative preview · backend pending
             </span>
           }
@@ -128,14 +128,14 @@ export function AssessmentOverviewPage({
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 to="/dashboard"
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <ArrowLeft size={13} aria-hidden="true" />
                 <span>Dashboard</span>
               </Link>
               <Link
                 to="/learning"
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <BookOpen size={13} aria-hidden="true" />
                 <span>Learning Workspace</span>
@@ -146,7 +146,7 @@ export function AssessmentOverviewPage({
 
         <div
           role="note"
-          className="rounded-md border border-brass/35 bg-sand/30 px-4 py-2.5 text-xs leading-relaxed text-forest-deep"
+          className="rounded-md border border-status-warning-border bg-status-warning-bg px-4 py-2.5 text-xs leading-relaxed text-ink-primary"
         >
           <strong>Illustrative sample data:</strong> Assessments shown below are
           isolated frontend preview fixtures demonstrating discovery, problem
@@ -174,7 +174,7 @@ export function AssessmentOverviewPage({
           action={
             <Link
               to="/learning"
-              className="inline-flex h-9 items-center rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-9 items-center rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               Browse Learning Workspace
             </Link>
@@ -205,7 +205,7 @@ export function AssessmentOverviewPage({
             {!hasAvailableAssessments && (
               <div
                 role="note"
-                className="rounded-md border border-border bg-ivory px-4 py-3 text-xs text-muted"
+                className="rounded-md border border-line bg-canvas px-4 py-3 text-xs text-ink-muted"
               >
                 No assessments are currently open for live workspace preview.
                 Upcoming and backend-dependent entries remain inspectable via
@@ -242,7 +242,7 @@ export function AssessmentOverviewPage({
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="inline-flex h-8 items-center rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="inline-flex h-8 items-center rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     Clear filters
                   </button>

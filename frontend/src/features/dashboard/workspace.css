@@ -1,9 +1,7 @@
 /* Scoped workspace shell styles — isolated from landing (/) and auth screens. */
 
 .asc-ws-frame {
-  /* Derived strictly from existing tokens.css values (no foreign color palette). */
-  --asc-ws-canvas: color-mix(in srgb, var(--asc-sand) 32%, var(--asc-ivory));
-  background-color: var(--asc-ws-canvas);
+  background-color: var(--asc-surface-frame);
 }
 
 .asc-ws-sidebar {

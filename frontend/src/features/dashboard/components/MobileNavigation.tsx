@@ -33,7 +33,7 @@ function MobileNavGroup({
     <div className="space-y-1.5" role="group" aria-labelledby={headingId}>
       <p
         id={headingId}
-        className="px-3 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-sage/85"
+        className="px-3 pb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-nav-muted"
       >
         {heading}
       </p>
@@ -48,15 +48,15 @@ function MobileNavGroup({
                 to={item.path}
                 onClick={onSelectRoute}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex h-10 items-center gap-3 rounded-md border px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brass ${
+                className={`relative flex h-10 items-center gap-3 rounded-md border px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring ${
                   active
-                    ? "border-brass/35 bg-forest text-ivory"
-                    : "border-transparent text-ivory/85 hover:bg-forest/70 hover:text-ivory"
+                    ? "border-nav-accent/35 bg-sidebar-active text-nav-text"
+                    : "border-transparent text-nav-text/85 hover:bg-sidebar-active/70 hover:text-nav-text"
                 }`}
               >
                 {active && (
                   <span
-                    className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-brass"
+                    className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-nav-accent"
                     aria-hidden="true"
                   />
                 )}
@@ -64,7 +64,7 @@ function MobileNavGroup({
                   size={18}
                   strokeWidth={1.8}
                   aria-hidden="true"
-                  className={active ? "text-brass" : "text-sage"}
+                  className={active ? "text-nav-accent" : "text-nav-muted"}
                 />
                 <span>{item.label}</span>
               </Link>
@@ -145,7 +145,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
     <div className="fixed inset-0 z-50 lg:hidden">
       <div
         onClick={handleDismiss}
-        className="asc-ws-backdrop absolute inset-0 bg-forest-deep/55 opacity-100"
+        className="asc-ws-backdrop absolute inset-0 bg-frame/75 opacity-100 backdrop-blur-[2px]"
       />
 
       <div
@@ -154,14 +154,14 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Workspace navigation"
-        className="asc-ws-drawer relative flex h-full w-[min(290px,84vw)] translate-x-0 flex-col border-r border-forest bg-forest-deep text-ivory"
+        className="asc-ws-drawer relative flex h-full w-[min(290px,84vw)] translate-x-0 flex-col border-r border-nav-border/15 bg-sidebar text-nav-text shadow-ws-md"
       >
-        <div className="flex h-14 shrink-0 items-center justify-between border-b border-ivory/12 px-4">
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-nav-border/12 px-4">
           <Link
             to="/dashboard"
             onClick={handleSelectRoute}
             aria-label="ASCENDARY Dashboard"
-            className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass"
+            className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring"
           >
             <AscendaryLogo variant="wordmark" tone="light" size="sm" />
           </Link>
@@ -170,7 +170,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
             type="button"
             onClick={handleDismiss}
             aria-label="Close navigation menu"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-ivory/15 text-ivory/85 transition-colors hover:border-ivory/35 hover:bg-forest hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-nav-border/15 text-nav-text/85 transition-colors hover:border-nav-border/35 hover:bg-sidebar-active hover:text-nav-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <X size={16} aria-hidden="true" />
           </button>
@@ -187,7 +187,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
             pathname={pathname}
             onSelectRoute={handleSelectRoute}
           />
-          <div className="mt-6 border-t border-ivory/10 pt-4">
+          <div className="mt-6 border-t border-nav-border/10 pt-4">
             <MobileNavGroup
               heading="Account"
               headingId="asc-mobile-account-heading"
@@ -198,14 +198,14 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
           </div>
         </nav>
 
-        <div className="shrink-0 border-t border-ivory/12 p-3">
+        <div className="shrink-0 border-t border-nav-border/12 p-3">
           <Link
             to="/"
             onClick={handleSelectRoute}
-            className="flex h-9 items-center justify-between rounded-md px-3 text-xs font-medium text-ivory/80 transition-colors hover:bg-forest/70 hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brass"
+            className="flex h-9 items-center justify-between rounded-md px-3 text-xs font-medium text-nav-text/80 transition-colors hover:bg-sidebar-active/70 hover:text-nav-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring"
           >
             <span>Back to website</span>
-            <ArrowUpRight size={14} aria-hidden="true" className="text-sage" />
+            <ArrowUpRight size={14} aria-hidden="true" className="text-nav-muted" />
           </Link>
         </div>
       </div>

@@ -17,7 +17,7 @@ export interface AppShellProps {
 
 /**
  * Framed authenticated application shell for Milestones 3–8.
- * Seats the forest-green Sidebar and ivory workspace container inside a subtle
+ * Seats the forest-green Sidebar and themed workspace container inside a subtle
  * outer frame so both panels read as deliberate, bounded architectural surfaces.
  */
 export function AppShell({
@@ -47,10 +47,10 @@ export function AppShell({
   }, []);
 
   return (
-    <div className="asc-ws-frame min-h-screen text-graphite lg:flex lg:gap-3 lg:p-3">
+    <div className="asc-ws-frame min-h-screen text-ink-body lg:flex lg:gap-3 lg:p-3">
       <a
         href="#main-content"
-        className="asc-ws-skip-link rounded-md border border-brass bg-forest-deep px-4 py-2 text-xs font-medium text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-brass"
+        className="asc-ws-skip-link rounded-md border border-focus-ring bg-sidebar px-4 py-2 text-xs font-medium text-nav-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring"
       >
         Skip to main content
       </a>
@@ -68,7 +68,7 @@ export function AppShell({
       )}
 
       {/* Distinct contained main workspace panel */}
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col bg-ivory lg:min-h-[calc(100vh-1.5rem)] lg:rounded-lg lg:border lg:border-border">
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col bg-canvas shadow-ws-sm lg:min-h-[calc(100vh-1.5rem)] lg:rounded-[10px] lg:border lg:border-line">
         <Topbar
           ref={menuButtonRef}
           currentRoute={currentRoute}
@@ -79,7 +79,7 @@ export function AppShell({
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex-1 focus:outline-none"
+          className="asc-ws-main flex-1 focus:outline-none"
         >
           <PageContainer width={containerWidth}>{children}</PageContainer>
         </main>

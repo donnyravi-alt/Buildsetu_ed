@@ -5,9 +5,9 @@ Concise persistent project context for AI coding agents and human contributors.
 ## Project Identity & Stage
 - **Repository / Project:** BuildSetu (`https://github.com/donnyravi-alt/Buildsetu_ed`)
 - **Official Product & Brand:** **ASCENDARY** *(rebranded from SkillBridge AI on 2026-12-24; philosophy: `DISCOVER → DEVELOP → DEMONSTRATE → RISE`)*
-- **Current Phase:** `FRONTEND DEVELOPMENT`
-- **Current Milestone:** `MILESTONES 1–4 IMPLEMENTED — MILESTONE 4 (STUDENT DASHBOARD) AWAITING OWNER VISUAL APPROVAL`
-- **Current Branch:** `feature/frontend` (HEAD `4f6b189`, branched from `main` at `6ab7f5c`)
+- **Current Phase:** `FRONTEND COMPLETE (PHASE 2 VISUAL REFINEMENT & QA COMPLETE — READY FOR BACKEND INTEGRATION)`
+- **Current Milestone:** `MILESTONES M1–M9 + PHASE 2 STAGES 1–6 COMPLETE — BACKEND IMPLEMENTATION NOT STARTED`
+- **Current Branch:** `feature/frontend` (baseline checkpoint `6158443e8a1c565dbe2651f0d857e5163b581ec0`, branched from `main` at `6ab7f5c`)
 
 ## Approved Decisions
 - **Target Audience & Initial Skills:** CSE/IT college students; Python, DSA, DBMS, SQL.
@@ -16,20 +16,16 @@ Concise persistent project context for AI coding agents and human contributors.
 - **Tech Stack (`ADR-0002` — Accepted 2026-12-24):** React + Vite + TypeScript (`frontend/`), Tailwind CSS, React Router, TanStack Query, React Hook Form, Zod, Lucide React; FastAPI + Python (`backend/`); PostgreSQL (`database/` + `FOR UPDATE SKIP LOCKED` pilot job queue); Managed Containers + Dedicated pull-based Sandbox VM (`infrastructure/`).
 - **Architecture:** Strict 5-domain separation (`frontend/`, `backend/`, `ai-ml/`, `database/`, `infrastructure/`) and 5-subcomponent `ai-ml/` separation (`models/`, `datasets/`, `training/`, `inference/`, `evaluation/`) per `ADR-0001`.
 - **Phase A AI/ML Simplification:** Deterministic rubric engine for `Diagnose` gap calculation; optional AI `/v1/feedback` hints only (never overrides deterministic grades).
-- **Theme Policy:** Light-first ivory workspace (`#F7F5EF`) with forest-green shell (`#102E26` / `#153D32`). Dark/light mode toggle remains deferred until after Milestone 9.
+- **Theme Policy:** Light-first workspace (`#F7F5EF`) with forest-green shell (`#102E26` / `#153D32`) plus app-wide Light / Dark / System theme support via RGB CSS custom properties (`tokens.css`) and root `ThemeProvider` (`ascendary-theme` preference key). Auth pages preserve ASCENDARY’s deep-forest visual atmosphere across themes.
 
 ## Implemented vs. Planned Status
 - **Implemented (Frontend on `feature/frontend`):**
   - **Committed (`4f6b189`):** Frozen ASCENDARY landing page (`/`), scroll-driven sticky cinematic intro video & web assets, design tokens, `AscendaryLogo`, and rebranding.
-  - **Milestone 1 (Uncommitted docs):** `docs/frontend/{FRONTEND_AUDIT_REPORT,MASTER_FRONTEND_CONTROL,WORKFLOW_EXECUTION_PROTOCOL}.md`.
-  - **Milestone 2 (Uncommitted):** Authentication UI (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`), `/early-access` Sign In / Sign Up bridge, memory-only `AuthContext`, `ProtectedRoute`, `authService.ts` contract adapter, Zod schemas + custom `zodResolver.ts`, single-brand auth layout, `vite-env.d.ts`, and `AuthFlow.test.tsx` (`12` tests).
-  - **Milestone 3 (Uncommitted):** Framed `AppShell`, collapsible forest-green `Sidebar`, aligned `56px` `Topbar`, focus-trapped `MobileNavigation` drawer, single-source-of-truth `navigation.ts` (`7` primary + `2` account routes), reusable `components/ui/workspace/` primitives, `ModuleFoundationPage.tsx`, and `DashboardFoundation.test.tsx` (`7` tests).
-  - **Milestone 4 (Uncommitted — Awaiting Owner Visual Approval):** `StudentDashboardPage.tsx` replacing `DashboardFoundationPage.tsx`, 8 modular components under `components/student/`, `types/dashboard.ts`, `services/dashboardService.ts` (honest empty defaults; zero fabricated metrics), `STUDENT_DASHBOARD_IMPLEMENTATION.md`, and `StudentDashboard.test.tsx` (`6` tests).
-  - **Temporary Dev-Only Preview (Uncommitted — Remove Before Backend Auth Integration):** `frontend/src/features/dev-preview/` + `frontend/tests/DevPreview.test.tsx` (`4` tests), double-gated by `import.meta.env.DEV === true && import.meta.env.VITE_DEV_PREVIEW === "true"`, tree-shaken out of production `dist/`.
-  - **Current Verified Checks:** `typecheck` PASS, `lint` PASS, Vitest **`37/37` across `5` files**, production `build` PASS (`0` preview strings/chunks).
-- **Planned / Not Implemented:**
-  - Frontend Milestones 5–9: Learning Workspace (`/learning`), Assessment Workspace (`/assessments`), Skill Intelligence Centre (`/intelligence`), Supporting Pages (`/profile`, `/settings`, `/progress`, `/achievements`, `/roadmap`), and final full-app QA.
-  - `backend/` (FastAPI auth/session/OAuth, readiness/diagnostics/submissions/gaps/recommendations/profile APIs), `database/` (PostgreSQL schema & migrations), `ai-ml/` (models, datasets, training, inference, evaluation), and `infrastructure/` (sandbox VM execution).
+  - **Milestones M1–M9 (Committed in `6158443`):** Complete Student Dashboard (`M4`), Learning Workspace (`M5`), Assessment Workspace & Coding Editor (`M6`), Skill Intelligence Centre (`M7`), Supporting Pages (`/roadmap`, `/progress`, `/achievements`, `/profile`, `/settings`) (`M8`), route-level lazy code splitting & `RouteNotFound` (`M9`), plus temporary double-gated `features/dev-preview/`.
+  - **Phase 2 Visual Refinement & Release Readiness (Stages 1–6):** Semantic Light/Dark/System RGB design tokens (`tokens.css`, `tailwind.config.js`), root `ThemeProvider` + anti-FOUC `index.html` script + `ThemeToggle`, `40/40` WCAG 2.1 AA contrast verification, refined Principal (`Stage 3`) and Supporting (`Stage 4`) pages with temporary CSS compatibility bridge removed, `h-8` (`32px`) / `11px` floor consistency (`Stage 5`), semantic `<h1>` on all nested fallback/not-found routes (`Stage 6`), and Stage 1–6 docs (`VISUAL_REFINEMENT_AUDIT.md`, `VISUAL_REFINEMENT_STAGE_2..5_REPORT.md`, `FRONTEND_COMPLETION_REPORT.md`, `BACKEND_INTEGRATION_HANDOVER.md`, `FINAL_GIT_REVIEW.md`).
+  - **Current Verified Checks:** `typecheck` PASS (`0` errors), `lint` PASS (`0` errors/warnings), Vitest **`90/90` across `11` files**, production `build` PASS (`1,789` modules, `0` preview strings/chunks), and `33/33` routes verified in headless Edge QA (`0` overflows, `0` console errors).
+- **Planned / Not Started:**
+  - `backend/` (FastAPI auth/session/CSRF/OAuth, profile, readiness, diagnostics/submissions, gaps/recommendations APIs), `database/` (PostgreSQL schema & migrations), `ai-ml/` (models, datasets, training, inference, evaluation), and `infrastructure/` (pull-based sandbox VM execution). Implementation has not started.
 
 ## Completed Prior Milestones
 - **Phase 0–1 (Merged in PR #1, `d34b9cb`):** Initial scaffold, `.agents/` discovery setup, `.gitignore` security hardening, `docs/development/agent-cooperation.md`.
@@ -42,4 +38,4 @@ Concise persistent project context for AI coding agents and human contributors.
 - **Hygiene:** `.gitignore` now excludes `*.tsbuildinfo` so incremental TypeScript build caches stay uncommitted.
 
 ## Next Action
-Owner review of the approved pre-commit cleanup and updated commit sequence; wait for explicit authorization before staging, committing, pushing, or starting **Milestone 5 — Learning Workspace**.
+Phase 2 Stages 1–6 consolidated commit on `feature/frontend` per owner authorization; await explicit push approval before pushing to GitHub or starting backend implementation.

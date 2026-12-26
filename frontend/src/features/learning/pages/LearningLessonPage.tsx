@@ -72,7 +72,7 @@ export function LearningLessonPage() {
         />
         <Link
           to={navLinks.moduleTo}
-          className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-forest transition-colors hover:text-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-ink-primary transition-colors hover:text-ink-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           <ArrowLeft size={13} aria-hidden="true" />
           <span>Return to module</span>
@@ -82,35 +82,35 @@ export function LearningLessonPage() {
       <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_248px]">
         {/* Focused reading column */}
         <article className="min-w-0 max-w-[72ch] space-y-8">
-          <header className="border-b border-border pb-6">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.13em] text-brass">
+          <header className="border-b border-line pb-6">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.13em] text-ink-accent">
               <span>
                 {domain.shortName} · Lesson {String(lesson.order).padStart(2, "0")}
               </span>
               {lesson.estimatedMinutes !== null && (
-                <span className="inline-flex items-center gap-1 text-muted">
+                <span className="inline-flex items-center gap-1 text-ink-muted">
                   <Clock size={11} aria-hidden="true" />
                   {lesson.estimatedMinutes} min read
                 </span>
               )}
             </div>
 
-            <h1 className="mt-2 font-display text-[1.75rem] font-bold leading-[1.2] tracking-[-0.024em] text-forest sm:text-[2.1rem]">
+            <h1 className="mt-2 font-display text-[1.75rem] font-bold leading-[1.2] tracking-[-0.024em] text-ink-primary sm:text-[2.1rem]">
               {lesson.title}
             </h1>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
+            <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">
               {lesson.summary}
             </p>
 
             {lesson.isIllustrative && (
               <p
                 role="note"
-                className="mt-4 flex items-start gap-2 rounded-md border border-border bg-sand/30 px-3 py-2 text-xs leading-relaxed text-graphite/85"
+                className="mt-4 flex items-start gap-2 rounded-md border border-line bg-subtle px-3 py-2 text-xs leading-relaxed text-ink-body"
               >
                 <Info
                   size={14}
                   aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-brass"
+                  className="mt-0.5 shrink-0 text-ink-accent"
                 />
                 <span>
                   <strong>Illustrative layout sample:</strong> Authoritative
@@ -122,11 +122,11 @@ export function LearningLessonPage() {
           </header>
 
           {/* Compact mobile/tablet lesson outline */}
-          <details className="rounded-lg border border-border bg-white/75 p-4 xl:hidden">
-            <summary className="cursor-pointer font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass">
+          <details className="rounded-lg border border-line bg-panel p-4 xl:hidden">
+            <summary className="cursor-pointer font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
               Lessons in {mod.title} ({moduleLessons.length})
             </summary>
-            <ol className="mt-3 space-y-1.5 border-t border-border pt-3 text-sm">
+            <ol className="mt-3 space-y-1.5 border-t border-line pt-3 text-sm">
               {moduleLessons.map((item) => {
                 const isCurrent = item.id === lesson.id;
                 return (
@@ -136,8 +136,8 @@ export function LearningLessonPage() {
                       aria-current={isCurrent ? "page" : undefined}
                       className={`block rounded px-2 py-1.5 ${
                         isCurrent
-                          ? "bg-sand/45 font-medium text-forest"
-                          : "text-muted hover:text-forest"
+                          ? "bg-subtle font-medium text-ink-primary"
+                          : "text-ink-muted hover:text-ink-primary"
                       }`}
                     >
                       {String(item.order).padStart(2, "0")}. {item.title}
@@ -153,15 +153,15 @@ export function LearningLessonPage() {
           {/* Key concepts summary */}
           <section
             aria-labelledby="asc-key-concepts"
-            className="border-t border-border pt-6"
+            className="border-t border-line pt-6"
           >
             <h2
               id="asc-key-concepts"
-              className="font-display text-base font-semibold text-forest"
+              className="font-display text-base font-semibold text-ink-primary"
             >
               Key concepts
             </h2>
-            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-graphite/90">
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-body">
               {lesson.keyConcepts.map((concept) => (
                 <li key={concept} className="flex items-start gap-2.5">
                   <span
@@ -178,25 +178,25 @@ export function LearningLessonPage() {
           {lesson.relatedTopics.length > 0 && (
             <section
               aria-labelledby="asc-related-topics"
-              className="border-t border-border pt-6"
+              className="border-t border-line pt-6"
             >
               <h2
                 id="asc-related-topics"
-                className="font-display text-base font-semibold text-forest"
+                className="font-display text-base font-semibold text-ink-primary"
               >
                 Related topics
               </h2>
-              <ul className="mt-3 divide-y divide-border overflow-hidden rounded-lg border border-border bg-white/80">
+              <ul className="mt-3 divide-y divide-line overflow-hidden rounded-lg border border-line bg-panel">
                 {lesson.relatedTopics.map((topic) => (
                   <li key={topic.to}>
                     <Link
                       to={topic.to}
-                      className="flex flex-col gap-0.5 px-4 py-3 transition-colors hover:bg-sand/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brass"
+                      className="flex flex-col gap-0.5 px-4 py-3 transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring"
                     >
-                      <span className="text-sm font-medium text-forest">
+                      <span className="text-sm font-medium text-ink-primary">
                         {topic.label}
                       </span>
-                      <span className="text-xs text-muted">{topic.detail}</span>
+                      <span className="text-xs text-ink-muted">{topic.detail}</span>
                     </Link>
                   </li>
                 ))}
@@ -221,8 +221,8 @@ export function LearningLessonPage() {
             <LessonProgress status={null} label="Lesson status" />
 
             {sectionHeadings.length > 0 && (
-              <div className="border-t border-border pt-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+              <div className="border-t border-line pt-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.13em] text-ink-muted">
                   On this page
                 </p>
                 <ul className="mt-2.5 space-y-1.5 text-xs">
@@ -230,7 +230,7 @@ export function LearningLessonPage() {
                     <li key={heading.id}>
                       <a
                         href={`#${heading.id}`}
-                        className="block leading-relaxed text-graphite/80 transition-colors hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                        className="block leading-relaxed text-ink-body transition-colors hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                       >
                         {heading.text}
                       </a>
@@ -240,8 +240,8 @@ export function LearningLessonPage() {
               </div>
             )}
 
-            <div className="border-t border-border pt-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+            <div className="border-t border-line pt-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.13em] text-ink-muted">
                 Lessons in module
               </p>
               <ol className="mt-2.5 space-y-1">
@@ -252,10 +252,10 @@ export function LearningLessonPage() {
                       <Link
                         to={`/learning/${domain.id}/${mod.id}/${item.id}`}
                         aria-current={isCurrent ? "page" : undefined}
-                        className={`block rounded-md border-l-2 px-2.5 py-1.5 text-xs leading-snug transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                        className={`block rounded-md border-l-2 px-2.5 py-1.5 text-xs leading-snug transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                           isCurrent
-                            ? "border-brass bg-sand/35 font-medium text-forest"
-                            : "border-transparent text-muted hover:bg-sand/20 hover:text-forest"
+                            ? "border-brass bg-subtle font-medium text-ink-primary"
+                            : "border-transparent text-ink-muted hover:bg-subtle hover:text-ink-primary"
                         }`}
                       >
                         {String(item.order).padStart(2, "0")}. {item.title}

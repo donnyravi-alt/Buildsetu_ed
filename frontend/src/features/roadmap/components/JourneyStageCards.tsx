@@ -31,10 +31,10 @@ export function JourneyStageCards({
             type="button"
             aria-pressed={selectedStage === "all"}
             onClick={() => onSelectStage("all")}
-            className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+            className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
               selectedStage === "all"
-                ? "border-forest bg-forest text-ivory"
-                : "border-border bg-white/85 text-graphite hover:border-forest"
+                ? "border-action-bg bg-action-bg text-action-fg"
+                : "border-line bg-panel text-ink-body hover:border-line-strong"
             }`}
           >
             All stages
@@ -47,10 +47,10 @@ export function JourneyStageCards({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelectStage(stage.id)}
-                className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                   active
-                    ? "border-forest bg-forest text-ivory"
-                    : "border-border bg-white/85 text-graphite hover:border-forest"
+                    ? "border-action-bg bg-action-bg text-action-fg"
+                    : "border-line bg-panel text-ink-body hover:border-line-strong"
                 }`}
               >
                 0{stage.order} · {stage.title}
@@ -68,16 +68,16 @@ export function JourneyStageCards({
               key={stage.id}
               className={`flex flex-col justify-between rounded-lg border p-5 transition-colors ${
                 isSelected || stage.isCurrent
-                  ? "border-forest/45 bg-sand/25"
-                  : "border-border bg-white/85"
+                  ? "border-line-strong bg-subtle"
+                  : "border-line bg-panel"
               }`}
             >
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-accent">
                     Stage 0{stage.order}
                   </p>
-                  <span className="inline-flex items-center rounded border border-border bg-ivory px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                  <span className="inline-flex items-center rounded border border-line bg-canvas px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                     {stage.isCurrent
                       ? "Current stage (demo)"
                       : stage.completionLabel ?? "Not started"}
@@ -85,34 +85,34 @@ export function JourneyStageCards({
                 </div>
 
                 <div>
-                  <h3 className="font-display text-base font-semibold text-forest">
+                  <h3 className="font-display text-base font-semibold text-ink-primary">
                     {stage.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-graphite/85">
+                  <p className="mt-1 text-sm leading-relaxed text-ink-body">
                     {stage.description}
                   </p>
                 </div>
 
-                <ul className="list-disc space-y-1 pl-4 text-xs text-muted">
+                <ul className="list-disc space-y-1 pl-4 text-xs text-ink-muted">
                   {stage.objectives.map((obj, idx) => (
                     <li key={idx}>{obj}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-4 space-y-2 border-t border-border/75 pt-3">
+              <div className="mt-4 space-y-2 border-t border-line pt-3">
                 <div className="flex flex-wrap gap-2">
                   {stage.relevantModules.map((mod) => (
                     <Link
                       key={mod.to}
                       to={mod.to}
-                      className="text-xs font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="text-xs font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                       {mod.label}
                     </Link>
                   ))}
                 </div>
-                <p className="font-mono text-[10px] text-muted">
+                <p className="font-mono text-[11px] text-ink-muted">
                   {stage.milestoneIds.length}{" "}
                   {stage.milestoneIds.length === 1 ? "milestone" : "milestones"}
                 </p>

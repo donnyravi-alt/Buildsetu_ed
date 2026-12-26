@@ -1,7 +1,7 @@
 # BuildSetu — Project Commit Ledger
 
 > **Lifecycle Target:** `>= 400` meaningful, logically coherent Conventional Commits across the full development lifecycle.
-> **Current Actual Commit Count (`feature/frontend`):** `20` commits (+1 ledger commit = `21` total; `13` on `origin/feature/frontend` + `8` local unpublished commits).
+> **Current Actual Commit Count (`feature/frontend`):** `22` existing commits (`21` on `origin/feature/frontend` up to `3d89344` + `1` local checkpoint `6158443`), plus `1` consolidated Phase 2 commit (`feat(frontend): complete ASCENDARY frontend and visual refinement`) ready below.
 > **Policy:** Never reset or rewrite existing Git history; engineering quality and working software always take priority over commit count.
 
 ---
@@ -30,13 +30,14 @@
 | 18 | `e245df7` | `feature/frontend` | `chore(dev-preview): add temporary dev-only preview wrapper and wire app routes` | Temp Dev Preview + `App.tsx` | `typecheck` passed |
 | 19 | `4d5ec49` | `feature/frontend` | `test(frontend): add Milestone 2–4 auth, shell, and Student Dashboard tests` | Test Suites | `37/37` Vitest passed |
 | 20 | `dd9de25` | `feature/frontend` | `docs(frontend): add Milestone 1–4 governance, architecture, and state docs` | Docs & State Sync | `git diff --cached --check` passed |
-| 21 | *(this commit)* | `feature/frontend` | `docs(ledger): record Milestone 1–4 frontend commits` | Checkpoint | Verified |
+| 21 | `3d89344` | `feature/frontend` | `docs(ledger): record Milestone 1–4 frontend commits` | Checkpoint | Verified & pushed to `origin/feature/frontend` |
+| 22 | `6158443` | `feature/frontend` | `feat(frontend): complete ASCENDARY frontend milestones M1-M9` | Milestones M1–M9 | `typecheck`, `lint`, `85/85` Vitest, `build` passed *(local checkpoint)* |
 
 ---
 
-## 2. Pending Uncommitted Work
+## 2. Pending Consolidation Commit
 
-None on `feature/frontend` once this ledger update is committed. *(Local commits are ahead of `origin/feature/frontend`; push awaits owner approval.)*
+- `feat(frontend): complete ASCENDARY frontend and visual refinement` — Phase 2 Visual Refinement Stages 1–6, semantic Light/Dark/System theme system, nested Not-Found `<h1>` parity, `11/11` (`90/90`) Vitest suite, `33/33` route QA, `FRONTEND_COMPLETION_REPORT.md`, `BACKEND_INTEGRATION_HANDOVER.md`, `FINAL_GIT_REVIEW.md`, and docs sync *(local commit only; push awaits explicit owner approval; backend implementation has not started)*.
 
 ---
 

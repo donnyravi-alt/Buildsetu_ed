@@ -43,9 +43,9 @@ export interface AssessmentWorkspacePageProps {
 }
 
 /**
- * Split-pane interactive Assessment Workspace mounted at /assessments/:assessmentId/workspace.
- * Memory-only editor buffer (never persisted to localStorage/sessionStorage).
- * Never executes arbitrary submitted code in the browser.
+ * 5/7 split-pane Assessment Workspace mounted at /assessments/:assessmentId/workspace.
+ * Elevates the CodeEditor as the primary working surface while keeping problem statements,
+ * feedback, and test cases cleanly grouped and accessible on all viewports.
  */
 export function AssessmentWorkspacePage({
   executionConnected = IS_EXECUTION_BACKEND_CONNECTED,
@@ -194,24 +194,21 @@ export function AssessmentWorkspacePage({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <AssessmentBreadcrumb
         items={[
-          { label: "Assessments", to: "/assessments" },
           { label: assessment.title, to: `/assessments/${assessment.id}` },
           { label: "Workspace" },
         ]}
       />
 
-      {/* Assessment Workspace Header */}
-      <header className="flex flex-col gap-3 rounded-lg border border-border bg-white/85 p-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* Compact Workspace Header */}
+      <header className="flex flex-col gap-3 border-b border-line pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-xl font-semibold tracking-tight text-forest sm:text-2xl">
-              {assessment.title}
-            </h1>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <h1 className="font-display text-xl font-bold tracking-[-0.02em] text-ink-primary sm:text-[1.45rem]">
+            {assessment.title}
+          </h1>
+          <div className="flex flex-wrap items-center gap-2.5">
             <AssessmentStatus
               availability={assessment.availability}
               status={assessment.status}
@@ -219,7 +216,7 @@ export function AssessmentWorkspacePage({
               isIllustrative={assessment.isIllustrative}
             />
             {assessment.estimatedMinutes !== null && (
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted">
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted">
                 <Clock size={12} aria-hidden="true" />
                 <span>{assessment.estimatedMinutes} min target</span>
               </span>
@@ -232,7 +229,7 @@ export function AssessmentWorkspacePage({
             type="button"
             aria-expanded={showInstructions}
             onClick={() => setShowInstructions((prev) => !prev)}
-            className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <span>Instructions</span>
             {showInstructions ? (
@@ -243,14 +240,14 @@ export function AssessmentWorkspacePage({
           </button>
           <Link
             to={`/assessments/${assessment.id}`}
-            className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             <span>Details</span>
           </Link>
           <Link
             to={`/assessments/${assessment.id}/results`}
-            className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <BarChart3 size={13} aria-hidden="true" />
             <span>Results</span>
@@ -261,7 +258,7 @@ export function AssessmentWorkspacePage({
       {showInstructions && (
         <section
           aria-label="Assessment instructions"
-          className="rounded-lg border border-border bg-sand/25 p-5"
+          className="rounded-lg border border-line bg-subtle p-5"
         >
           <AssessmentInstructions assessment={assessment} compact />
         </section>
@@ -273,13 +270,38 @@ export function AssessmentWorkspacePage({
         onSelectProblem={setActiveProblemId}
       />
 
-      {/* Responsive split pane: problem statement | editor + test cases + feedback + submit */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        <div className="min-w-0 lg:col-span-6">
+      {/* Mobile/tablet quick jump anchors so editor stays one tap away */}
+      <nav
+        aria-label="Workspace section jump"
+        className="flex flex-wrap items-center gap-2 lg:hidden"
+      >
+        <a
+          href="#workspace-problem-panel"
+          className="inline-flex h-8 items-center rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary"
+        >
+          Problem
+        </a>
+        <a
+          href="#workspace-editor-panel"
+          className="inline-flex h-8 items-center rounded-md bg-action-bg px-3 text-xs font-medium text-action-fg"
+        >
+          Jump to Editor
+        </a>
+        <a
+          href="#workspace-tests-panel"
+          className="inline-flex h-8 items-center rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary"
+        >
+          Test Cases
+        </a>
+      </nav>
+
+      {/* Balanced 5/7 split pane: problem statement | primary code editor + controls + feedback + tests */}
+      <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
+        <div id="workspace-problem-panel" className="min-w-0 lg:col-span-5">
           <ProblemStatement problem={activeProblem} />
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4 lg:col-span-6">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
           <CodeEditor
             value={currentCode}
             onChange={handleCodeChange}
@@ -302,12 +324,17 @@ export function AssessmentWorkspacePage({
             isBusy={busy}
           />
 
-          <ExecutionFeedback feedback={feedback} />
-
-          <TestCasePanel
-            sampleTestCases={activeProblem.sampleTestCases}
-            hiddenTestCount={activeProblem.hiddenTestCount}
-          />
+          <div className="grid gap-4 xl:grid-cols-12">
+            <div className="min-w-0 xl:col-span-5">
+              <ExecutionFeedback feedback={feedback} />
+            </div>
+            <div id="workspace-tests-panel" className="min-w-0 xl:col-span-7">
+              <TestCasePanel
+                sampleTestCases={activeProblem.sampleTestCases}
+                hiddenTestCount={activeProblem.hiddenTestCount}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>

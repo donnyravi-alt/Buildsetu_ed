@@ -1,6 +1,7 @@
 import { ChevronRight, LogOut, Menu, User } from "lucide-react";
 import { forwardRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ThemeToggle } from "../../../components/ui/workspace";
 import { useOptionalAuth } from "../../auth/context/useAuth";
 import type { WorkspaceNavItem } from "../navigation";
 
@@ -18,9 +19,9 @@ function getUserInitials(fullName: string): string {
 }
 
 /**
- * Flush docked workspace topbar inside the contained ivory panel.
+ * Flush docked workspace topbar inside the contained workspace panel.
  * Matches Sidebar header height (h-14) for horizontal datum alignment.
- * Omits fake search, notifications, and activity indicators.
+ * Hosts the global Light / Dark / System ThemeToggle (replaces stale Foundation Preview label).
  */
 export const Topbar = forwardRef<HTMLButtonElement, TopbarProps>(
   function Topbar({ currentRoute, mobileNavOpen, onOpenMobileNav }, menuButtonRef) {
@@ -42,9 +43,9 @@ export const Topbar = forwardRef<HTMLButtonElement, TopbarProps>(
     };
 
     return (
-      <header className="sticky top-0 z-30 shrink-0 border-b border-border bg-ivory/95 backdrop-blur-sm lg:static lg:rounded-t-lg">
-        <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-3">
+      <header className="sticky top-0 z-30 shrink-0 border-b border-line bg-canvas/95 backdrop-blur-sm lg:static lg:rounded-t-[10px]">
+        <div className="flex h-14 items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               ref={menuButtonRef}
               type="button"
@@ -52,7 +53,7 @@ export const Topbar = forwardRef<HTMLButtonElement, TopbarProps>(
               aria-label="Open navigation menu"
               aria-expanded={mobileNavOpen}
               aria-controls="mobile-workspace-nav"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-white/80 text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass lg:hidden"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-panel text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring lg:hidden"
             >
               <Menu size={17} aria-hidden="true" />
             </button>
@@ -64,7 +65,7 @@ export const Topbar = forwardRef<HTMLButtonElement, TopbarProps>(
               {currentRoute.path === "/dashboard" ? (
                 <span
                   aria-current="page"
-                  className="truncate font-display text-sm font-semibold text-forest"
+                  className="truncate font-display text-sm font-semibold text-ink-primary"
                 >
                   Dashboard
                 </span>
@@ -72,18 +73,18 @@ export const Topbar = forwardRef<HTMLButtonElement, TopbarProps>(
                 <>
                   <Link
                     to="/dashboard"
-                    className="hidden shrink-0 text-muted transition-colors hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:inline"
+                    className="hidden shrink-0 text-ink-muted transition-colors hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:inline"
                   >
                     Dashboard
                   </Link>
                   <ChevronRight
                     size={14}
                     aria-hidden="true"
-                    className="hidden shrink-0 text-muted/70 sm:inline"
+                    className="hidden shrink-0 text-ink-muted/70 sm:inline"
                   />
                   <span
                     aria-current="page"
-                    className="truncate font-display text-sm font-semibold text-forest"
+                    className="truncate font-display text-sm font-semibold text-ink-primary"
                   >
                     {currentRoute.label}
                   </span>
@@ -92,22 +93,21 @@ export const Topbar = forwardRef<HTMLButtonElement, TopbarProps>(
             </nav>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted md:inline-flex">
-              Foundation Preview
-            </span>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <ThemeToggle variant="compact" />
+
             <span
-              className="hidden h-4 w-px bg-border md:inline-block"
+              className="hidden h-4 w-px bg-line sm:inline-block"
               aria-hidden="true"
             />
 
             <Link
               to="/profile"
               aria-label={auth?.user ? `Profile: ${auth.user.fullName}` : "Profile"}
-              className="inline-flex h-8 items-center gap-2 rounded-md border border-border bg-white/80 px-2 text-xs font-medium text-graphite transition-colors hover:border-forest hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:pr-2.5"
+              className="inline-flex h-8 items-center gap-2 rounded-md border border-line bg-panel px-2 text-xs font-medium text-ink-body transition-colors hover:border-line-strong hover:bg-subtle hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:pr-2.5"
             >
               <span
-                className="flex h-5 w-5 items-center justify-center rounded-full bg-forest font-mono text-[9px] font-medium text-ivory"
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-action-bg font-mono text-[11px] font-medium text-action-fg"
                 aria-hidden="true"
               >
                 {initials || <User size={12} />}
@@ -123,7 +123,7 @@ export const Topbar = forwardRef<HTMLButtonElement, TopbarProps>(
                 onClick={() => void handleSignOut()}
                 disabled={signingOut}
                 aria-label={signingOut ? "Signing out" : "Sign Out"}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-ivory px-2.5 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-2 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60 sm:px-2.5"
               >
                 <LogOut size={13} aria-hidden="true" />
                 <span className="hidden sm:inline">

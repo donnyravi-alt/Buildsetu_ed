@@ -11,7 +11,7 @@ export interface LessonContentProps {
  */
 export function LessonContent({ blocks }: LessonContentProps) {
   return (
-    <div className="space-y-4 text-[15px] leading-[1.75] text-graphite">
+    <div className="space-y-4 text-[15px] leading-[1.75] text-ink-body">
       {blocks.map((block, idx) => {
         switch (block.type) {
           case "paragraph":
@@ -22,7 +22,7 @@ export function LessonContent({ blocks }: LessonContentProps) {
               <h2
                 key={idx}
                 id={block.id}
-                className="pt-5 font-display text-xl font-semibold tracking-[-0.018em] text-forest"
+                className="pt-5 font-display text-xl font-semibold tracking-[-0.018em] text-ink-primary"
               >
                 {block.text}
               </h2>
@@ -30,7 +30,7 @@ export function LessonContent({ blocks }: LessonContentProps) {
               <h3
                 key={idx}
                 id={block.id}
-                className="pt-3 font-display text-base font-semibold text-forest"
+                className="pt-3 font-display text-base font-semibold text-ink-primary"
               >
                 {block.text}
               </h3>
@@ -43,7 +43,7 @@ export function LessonContent({ blocks }: LessonContentProps) {
                 key={idx}
                 className={`space-y-2 pl-5 ${
                   block.ordered ? "list-decimal" : "list-disc"
-                } marker:text-brass`}
+                } marker:text-ink-accent`}
               >
                 {block.items.map((item) => (
                   <li key={item} className="pl-1">
@@ -69,9 +69,9 @@ export function LessonContent({ blocks }: LessonContentProps) {
             return (
               <aside
                 key={idx}
-                className="my-5 rounded-r-md border-l-2 border-brass bg-sand/35 px-4 py-3.5 text-sm leading-relaxed text-graphite"
+                className="my-5 rounded-r-md border-l-2 border-brass bg-subtle px-4 py-3.5 text-sm leading-relaxed text-ink-body"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-forest">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-primary">
                   {block.label}
                 </p>
                 <p className="mt-1">{block.body}</p>
@@ -81,22 +81,22 @@ export function LessonContent({ blocks }: LessonContentProps) {
           case "table":
             return (
               <figure key={idx} className="my-6">
-                <div className="overflow-x-auto rounded-lg border border-border bg-white/80">
+                <div className="overflow-x-auto rounded-lg border border-line bg-panel">
                   <table className="w-full min-w-[440px] border-collapse text-left text-sm">
-                    <thead className="border-b border-border bg-sand/30">
+                    <thead className="border-b border-line bg-subtle">
                       <tr>
                         {block.headers.map((header) => (
                           <th
                             key={header}
                             scope="col"
-                            className="px-4 py-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-forest"
+                            className="px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-primary"
                           >
                             {header}
                           </th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-border">
+                    <tbody className="divide-y divide-line">
                       {block.rows.map((row, rowIdx) => (
                         <tr key={rowIdx}>
                           {row.map((cell, cellIdx) => (
@@ -104,8 +104,8 @@ export function LessonContent({ blocks }: LessonContentProps) {
                               key={cellIdx}
                               className={`px-4 py-2.5 leading-relaxed ${
                                 cellIdx === 0
-                                  ? "font-medium text-forest"
-                                  : "text-graphite/90"
+                                  ? "font-medium text-ink-primary"
+                                  : "text-ink-body"
                               }`}
                             >
                               {cell}
@@ -117,7 +117,7 @@ export function LessonContent({ blocks }: LessonContentProps) {
                   </table>
                 </div>
                 {block.caption && (
-                  <figcaption className="mt-2 text-xs text-muted">
+                  <figcaption className="mt-2 text-xs text-ink-muted">
                     {block.caption}
                   </figcaption>
                 )}
@@ -128,22 +128,22 @@ export function LessonContent({ blocks }: LessonContentProps) {
             return (
               <figure key={idx} className="my-6">
                 <ol
-                  className={`grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 ${
+                  className={`grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 ${
                     block.steps.length === 4 ? "xl:grid-cols-4" : "xl:grid-cols-3"
                   }`}
                 >
                   {block.steps.map((step) => (
-                    <li key={step.title} className="bg-white/85 p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-brass">
+                    <li key={step.title} className="bg-panel p-4">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-accent">
                         {step.title}
                       </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-graphite/90">
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-body">
                         {step.detail}
                       </p>
                     </li>
                   ))}
                 </ol>
-                <figcaption className="mt-2 text-xs text-muted">
+                <figcaption className="mt-2 text-xs text-ink-muted">
                   {block.caption}
                 </figcaption>
               </figure>

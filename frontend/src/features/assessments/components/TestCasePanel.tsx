@@ -9,8 +9,7 @@ export interface TestCasePanelProps {
 
 /**
  * Displays public sample test cases with tabs and expand/collapse controls.
- * Hidden test cases are strictly separated and represented by count metadata only —
- * hidden inputs and expected outputs are never sent to or stored in the client.
+ * Hidden test cases remain strictly separated by count metadata only.
  */
 export function TestCasePanel({
   sampleTestCases,
@@ -27,19 +26,17 @@ export function TestCasePanel({
   return (
     <section
       aria-label="Test cases"
-      className="rounded-lg border border-border bg-white/85"
+      className="rounded-lg border border-line bg-panel"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
-        <div>
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-            Sample test cases ({sampleTestCases.length})
-          </h3>
-        </div>
+      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
+        <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+          Sample test cases ({sampleTestCases.length})
+        </h3>
         <button
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded((prev) => !prev)}
-          className="inline-flex h-7 items-center gap-1 rounded border border-border bg-ivory px-2 text-[11px] font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="inline-flex h-8 items-center gap-1 rounded border border-line bg-canvas px-2.5 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           {expanded ? (
             <>
@@ -58,7 +55,7 @@ export function TestCasePanel({
       {expanded && (
         <div className="space-y-4 p-4">
           {sampleTestCases.length === 0 ? (
-            <p className="text-xs text-muted">
+            <p className="text-xs text-ink-muted">
               No public sample test cases are defined for this task.
             </p>
           ) : (
@@ -77,10 +74,10 @@ export function TestCasePanel({
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setSelectedId(tc.id)}
-                      className={`inline-flex h-7 items-center rounded border px-2.5 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                      className={`inline-flex h-8 items-center rounded border px-2.5 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                         selected
-                          ? "border-forest bg-forest text-ivory"
-                          : "border-border bg-ivory text-graphite hover:border-forest hover:text-forest"
+                          ? "border-action-bg bg-action-bg text-action-fg"
+                          : "border-line bg-canvas text-ink-body hover:border-line-strong hover:text-ink-primary"
                       }`}
                     >
                       {tc.label}
@@ -93,29 +90,29 @@ export function TestCasePanel({
                 <div role="tabpanel" className="space-y-3">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="min-w-0">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                         Input
                       </p>
-                      <pre className="mt-1 overflow-x-auto rounded border border-border bg-ivory p-2.5 font-mono text-[12px] text-graphite">
+                      <pre className="mt-1 overflow-x-auto rounded border border-line bg-canvas p-2.5 font-mono text-xs text-ink-body">
                         {activeCase.input}
                       </pre>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                         Expected output
                       </p>
-                      <pre className="mt-1 overflow-x-auto rounded border border-border bg-ivory p-2.5 font-mono text-[12px] text-graphite">
+                      <pre className="mt-1 overflow-x-auto rounded border border-line bg-canvas p-2.5 font-mono text-xs text-ink-body">
                         {activeCase.expectedOutput}
                       </pre>
                     </div>
                   </div>
                   {activeCase.explanation && (
-                    <p className="text-xs leading-relaxed text-graphite/85">
-                      <span className="font-medium text-forest-deep">Note: </span>
+                    <p className="text-xs leading-relaxed text-ink-secondary">
+                      <span className="font-medium text-ink-primary">Note: </span>
                       {activeCase.explanation}
                     </p>
                   )}
-                  <p className="font-mono text-[10px] text-muted">
+                  <p className="font-mono text-[11px] text-ink-muted">
                     Not executed — sandbox runner backend not connected yet.
                   </p>
                 </div>
@@ -124,17 +121,17 @@ export function TestCasePanel({
           )}
 
           {/* Strict sample vs hidden separation */}
-          <div className="flex items-start gap-2.5 rounded-md border border-border bg-sand/30 p-3">
+          <div className="flex items-start gap-2.5 rounded-md border border-line bg-subtle p-3">
             <Lock
               size={14}
               aria-hidden="true"
-              className="mt-0.5 shrink-0 text-forest-deep"
+              className="mt-0.5 shrink-0 text-ink-primary"
             />
             <div className="space-y-0.5 text-xs">
-              <p className="font-medium text-forest-deep">
+              <p className="font-medium text-ink-primary">
                 Hidden test cases ({hiddenTestCount})
               </p>
-              <p className="leading-relaxed text-graphite/85">
+              <p className="leading-relaxed text-ink-secondary">
                 Hidden evaluation cases run strictly inside the isolated
                 server-side sandbox and are never exposed in client-side data or
                 browser responses.

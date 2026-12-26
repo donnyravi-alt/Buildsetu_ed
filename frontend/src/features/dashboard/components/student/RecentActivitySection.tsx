@@ -16,50 +16,49 @@ const ACTIVITY_TYPE_LABELS: Record<RecentActivityItem["type"], string> = {
 
 /**
  * Recent Learning Activity panel.
- * Supports future modules, practice topics, completed lessons, and assessment attempts.
  * Shows an honest empty state until real backend records exist.
  */
 export function RecentActivitySection({ items }: RecentActivitySectionProps) {
   return (
     <section
       aria-labelledby="asc-recent-activity-heading"
-      className="bg-white/80 p-6 lg:col-span-7"
+      className="bg-panel p-6 lg:col-span-7"
     >
-      <div className="mb-4 border-b border-border pb-3">
+      <div className="mb-4 border-b border-line pb-3">
         <h2
           id="asc-recent-activity-heading"
-          className="font-display text-base font-semibold tracking-[-0.012em] text-forest"
+          className="font-display text-base font-semibold tracking-[-0.012em] text-ink-primary"
         >
           Recent learning activity
         </h2>
       </div>
 
       {items.length > 0 ? (
-        <ul className="divide-y divide-border">
+        <ul className="divide-y divide-line">
           {items.map((item) => (
             <li
               key={item.id}
               className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0"
             >
               <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-[0.11em] text-brass">
+                <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-accent">
                   {ACTIVITY_TYPE_LABELS[item.type]}
                 </p>
                 {item.to ? (
                   <Link
                     to={item.to}
-                    className="mt-0.5 block text-sm font-medium text-forest transition-colors hover:text-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="mt-0.5 block text-sm font-medium text-ink-primary transition-colors hover:text-ink-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     {item.title}
                   </Link>
                 ) : (
-                  <p className="mt-0.5 text-sm font-medium text-forest">
+                  <p className="mt-0.5 text-sm font-medium text-ink-primary">
                     {item.title}
                   </p>
                 )}
-                <p className="mt-0.5 text-xs text-muted">{item.context}</p>
+                <p className="mt-0.5 text-xs text-ink-muted">{item.context}</p>
               </div>
-              <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+              <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
                 {item.timestampLabel}
               </span>
             </li>

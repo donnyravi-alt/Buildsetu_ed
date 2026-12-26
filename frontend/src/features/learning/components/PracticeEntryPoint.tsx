@@ -25,11 +25,11 @@ export function PracticeEntryPoint({
 
   return (
     <section aria-label={heading} className="space-y-3">
-      <h2 className="font-display text-base font-semibold text-forest">
+      <h2 className="font-display text-base font-semibold text-ink-primary">
         {heading}
       </h2>
       <div
-        className={`grid gap-px overflow-hidden rounded-lg border border-border bg-border ${
+        className={`grid gap-px overflow-hidden rounded-lg border border-line bg-line ${
           references.length > 1 ? "sm:grid-cols-2" : "grid-cols-1"
         }`}
       >
@@ -37,24 +37,24 @@ export function PracticeEntryPoint({
           <Link
             key={ref.id}
             to={ref.to}
-            className="group flex flex-col justify-between bg-sand/25 p-5 transition-colors hover:bg-sand/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brass"
+            className="group flex flex-col justify-between bg-subtle p-5 transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring"
           >
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-accent">
                 {KIND_LABELS[ref.kind]}
               </p>
-              <p className="mt-1.5 font-display text-[15px] font-semibold text-forest">
+              <p className="mt-1.5 font-display text-[15px] font-semibold text-ink-primary">
                 {ref.label}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-graphite/85">
+              <p className="mt-1 text-xs leading-relaxed text-ink-body">
                 {ref.description}
               </p>
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-              <span className="font-mono text-[10px] text-muted">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+              <span className="font-mono text-[11px] text-ink-muted">
                 {ref.boundaryNote}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-forest transition-colors group-hover:text-brass">
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-primary transition-colors group-hover:text-ink-accent">
                 <span>Open</span>
                 <ArrowRight size={13} aria-hidden="true" />
               </span>

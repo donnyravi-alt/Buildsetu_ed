@@ -44,14 +44,14 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 to="/dashboard"
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <ArrowLeft size={13} aria-hidden="true" />
                 <span>Dashboard</span>
               </Link>
               <Link
                 to="/roadmap"
-                className="inline-flex h-8 items-center rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Roadmap
               </Link>
@@ -61,7 +61,7 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
 
         <div
           role="note"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-brass/35 bg-sand/30 px-4 py-2.5 text-xs leading-relaxed text-forest-deep"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-status-warning-border bg-status-warning-bg px-4 py-2.5 text-xs leading-relaxed text-ink-primary"
         >
           <div>
             {snapshot.isIllustrative ? (
@@ -81,7 +81,7 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
               type="button"
               onClick={() => setDemoMode((prev) => !prev)}
               aria-pressed={demoMode}
-              className="inline-flex h-7 shrink-0 items-center rounded border border-forest/30 bg-white/85 px-2.5 font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-8 shrink-0 items-center rounded-md border border-line-strong bg-panel px-3 font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               {demoMode ? "Return to honest state" : "Preview illustrative example"}
             </button>
@@ -110,39 +110,39 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
           {/* Progress Overview Summary Strip */}
           <section
             aria-label="Progress summary"
-            className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
+            className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
           >
-            <div className="bg-white/85 p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <div className="bg-panel p-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Overall status
               </p>
-              <p className="mt-1.5 text-sm font-semibold text-forest">
+              <p className="mt-1.5 text-sm font-semibold text-ink-primary">
                 {snapshot.overallSummaryLabel ?? "No recorded activity"}
               </p>
             </div>
-            <div className="bg-white/85 p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <div className="bg-panel p-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Skill evidence
               </p>
-              <p className="mt-1.5 text-sm font-semibold text-forest">
+              <p className="mt-1.5 text-sm font-semibold text-ink-primary">
                 {snapshot.skillProgress.verifiedCount !== null
                   ? `${snapshot.skillProgress.verifiedCount} updated (demo)`
                   : "0 verified"}
               </p>
             </div>
-            <div className="bg-white/85 p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <div className="bg-panel p-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Assessment attempts
               </p>
-              <p className="mt-1.5 text-sm font-semibold text-forest">
+              <p className="mt-1.5 text-sm font-semibold text-ink-primary">
                 {snapshot.assessmentHistory.length}
               </p>
             </div>
-            <div className="bg-white/85 p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <div className="bg-panel p-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Milestones
               </p>
-              <p className="mt-1.5 text-sm font-semibold text-forest">
+              <p className="mt-1.5 text-sm font-semibold text-ink-primary">
                 {snapshot.milestonesCompletedLabel}
               </p>
             </div>
@@ -162,7 +162,7 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
                 action={
                   <Link
                     to="/learning"
-                    className="inline-flex h-8 items-center rounded-md bg-forest px-3 text-xs font-medium text-ivory"
+                    className="inline-flex h-8 items-center rounded-md bg-action-bg px-3 text-xs font-medium text-action-fg"
                   >
                     Open Learning Workspace
                   </Link>
@@ -173,18 +173,18 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
                 {snapshot.learningProgress.map((item) => (
                   <article
                     key={item.domain}
-                    className="flex flex-col justify-between rounded-lg border border-border bg-white/85 p-4"
+                    className="flex flex-col justify-between rounded-lg border border-line bg-panel p-4"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-display text-base font-semibold text-forest">
+                        <h3 className="font-display text-base font-semibold text-ink-primary">
                           {item.domain}
                         </h3>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                           {item.statusLabel}
                         </span>
                       </div>
-                      <p className="font-mono text-xs text-graphite/85">
+                      <p className="font-mono text-xs text-ink-body">
                         Modules:{" "}
                         {item.modulesCompleted !== null
                           ? `${item.modulesCompleted} / ${item.modulesTotal}`
@@ -195,10 +195,10 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
                           : `— / ${item.lessonsTotal}`}
                       </p>
                     </div>
-                    <div className="mt-3 border-t border-border/75 pt-2.5">
+                    <div className="mt-3 border-t border-line pt-2.5">
                       <Link
                         to={item.continueTo}
-                        className="text-xs font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass"
+                        className="text-xs font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring"
                       >
                         Continue in {item.domain}
                       </Link>
@@ -212,24 +212,24 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
           {/* Skill Development */}
           <section
             aria-label="Skill development progress"
-            className="space-y-3 rounded-lg border border-border bg-white/85 p-5"
+            className="space-y-3 rounded-lg border border-line bg-panel p-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-base font-semibold text-forest">
+              <h2 className="font-display text-base font-semibold text-ink-primary">
                 Skill development
               </h2>
               <Link
                 to="/intelligence"
-                className="text-xs font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass"
+                className="text-xs font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring"
               >
                 Open Skill Intelligence
               </Link>
             </div>
-            <p className="text-xs text-muted">
+            <p className="text-xs text-ink-muted">
               {snapshot.skillProgress.summaryLabel}
             </p>
             {snapshot.skillProgress.recentChanges.length > 0 && (
-              <ul className="list-disc space-y-1 pl-5 text-xs text-graphite/90">
+              <ul className="list-disc space-y-1 pl-5 text-xs text-ink-body">
                 {snapshot.skillProgress.recentChanges.map((change, idx) => (
                   <li key={idx}>{change}</li>
                 ))}
@@ -251,43 +251,43 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
                 action={
                   <Link
                     to="/assessments"
-                    className="inline-flex h-8 items-center rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest hover:border-forest"
+                    className="inline-flex h-8 items-center rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary hover:border-line-strong"
                   >
                     Open Assessments
                   </Link>
                 }
               />
             ) : (
-              <div className="overflow-x-auto rounded-lg border border-border bg-white/85">
+              <div className="overflow-x-auto rounded-lg border border-line bg-panel">
                 <table className="w-full border-collapse text-left text-xs">
-                  <thead className="bg-sand/35 text-forest-deep">
+                  <thead className="bg-subtle text-ink-primary">
                     <tr>
-                      <th scope="col" className="border-b border-border px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.08em]">
+                      <th scope="col" className="border-b border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em]">
                         Assessment
                       </th>
-                      <th scope="col" className="border-b border-border px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.08em]">
+                      <th scope="col" className="border-b border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em]">
                         Attempt date
                       </th>
-                      <th scope="col" className="border-b border-border px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.08em]">
+                      <th scope="col" className="border-b border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em]">
                         Status
                       </th>
-                      <th scope="col" className="border-b border-border px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.08em]">
+                      <th scope="col" className="border-b border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em]">
                         Score
                       </th>
-                      <th scope="col" className="border-b border-border px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.08em]">
+                      <th scope="col" className="border-b border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em]">
                         Results
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border/70">
+                  <tbody className="divide-y divide-line">
                     {snapshot.assessmentHistory.map((row) => (
                       <tr key={row.id}>
-                        <td className="px-4 py-3 font-medium text-forest">
+                        <td className="px-4 py-3 font-medium text-ink-primary">
                           {row.assessmentTitle}
                         </td>
-                        <td className="px-4 py-3 text-muted">{row.attemptDate}</td>
-                        <td className="px-4 py-3 text-graphite">{row.evaluationStatus}</td>
-                        <td className="px-4 py-3 font-mono text-graphite">
+                        <td className="px-4 py-3 text-ink-muted">{row.attemptDate}</td>
+                        <td className="px-4 py-3 text-ink-body">{row.evaluationStatus}</td>
+                        <td className="px-4 py-3 font-mono text-ink-body">
                           {row.score !== null && row.maxScore !== null
                             ? `${row.score} / ${row.maxScore}`
                             : "—"}
@@ -295,7 +295,7 @@ export function ProgressPage({ snapshotOverride, onRetry }: ProgressPageProps) {
                         <td className="px-4 py-3">
                           <Link
                             to={row.resultsTo}
-                            className="font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass"
+                            className="font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring"
                           >
                             View results
                           </Link>

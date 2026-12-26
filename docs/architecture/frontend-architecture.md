@@ -1,7 +1,7 @@
 # ASCENDARY (BuildSetu) — Frontend Architecture
 
-> **Status:** Active Implementation — **React + Vite + TypeScript** approved in `ADR-0002` (superseded historical `SkillBridge AI` / `TBD` evaluation retained below for reference)
-> **Last Updated:** 2026-12-25 (Milestones 1–4 implemented; Milestone 4 awaiting owner visual approval)
+> **Status:** Complete (Frontend Milestones M1–M9 + Phase 2 Visual Refinement Stages 1–6) — **React + Vite + TypeScript** approved in `ADR-0002`, ready for backend integration *(backend implementation has not started)*.
+> **Last Updated:** 2026-12-26 (Phase 2 Stages 1–6 complete; see [FRONTEND_COMPLETION_REPORT.md](../frontend/FRONTEND_COMPLETION_REPORT.md) and [BACKEND_INTEGRATION_HANDOVER.md](../frontend/BACKEND_INTEGRATION_HANDOVER.md))
 
 ---
 
@@ -89,7 +89,7 @@ frontend/
 ### Layout Responsibilities
 - **`AppShell`:** Framed architectural shell (`asc-ws-frame` outer warm canvas derived from `--asc-sand` + `--asc-ivory` via `color-mix`, `lg:p-3 lg:gap-3`), seating the bounded deep-forest `Sidebar` panel alongside a bounded ivory workspace container (`lg:rounded-lg lg:border lg:border-border bg-ivory`) containing the docked `Topbar`, skip-to-main-content link, `<main id="main-content" tabIndex={-1}>`, and `PageContainer` (`default` | `wide` | `full` so Milestone 6 Assessments can use wider split-pane layouts without changing the shell).
 - **`Sidebar`:** Contained Deep Forest (`#102E26`) rail (`hidden lg:flex lg:rounded-lg lg:border lg:border-forest-deep lg:h-[calc(100vh-1.5rem)] lg:top-3`), `56px` (`h-14`) header aligned flush with `Topbar`, Primary group top-weighted, Account group bottom-docked above `Back to website` (`/`), uniform `40px` (`h-10`) rows, brass (`#B88B55`) active border/bar with `aria-current="page"`, and accessible collapse/expand (`248px` ↔ `68px`, `aria-expanded`).
-- **`Topbar`:** Docked `56px` (`h-14`) Ivory (`#F7F5EF/95`) header aligned to the exact `Sidebar` header datum, containing mobile trigger (`lg:hidden`), `<nav aria-label="Breadcrumb">`, `Foundation Preview` label, Profile link backed by real `useOptionalAuth()?.user` identity, and `Sign Out` delegating strictly to `AuthContext.signOut()` → `/login`. Fake search/notification badges are intentionally omitted.
+- **`Topbar`:** Docked `56px` (`h-14`) semantic panel header aligned to the exact `Sidebar` header datum, containing mobile trigger (`lg:hidden`), `<nav aria-label="Breadcrumb">`, interactive Light / Dark / System `<ThemeToggle variant="compact" />` (`app/theme/ThemeProvider.tsx`), Profile link backed by real `useOptionalAuth()?.user` identity, and `Sign Out` delegating strictly to `AuthContext.signOut()` → `/login`. Fake search/notification badges are intentionally omitted.
 - **Section Containment & Empty States:** Uses unified `#E4E5DD` hairline-divided strips (`gap-px bg-border`) rather than scattered floating cards, and calm left-aligned `EmptyState` (`variant="panel" | "embedded"`) to avoid double borders.
 - **Student Dashboard (`StudentDashboardPage`):** Composes 8 modular components answering where the student is, what to work on next, recent activity, skill domains (`Python`, `Data Structures & Algorithms`, `DBMS`, `SQL`), assessment snapshot, progress/milestones, and quick navigation. Defaults strictly to honest neutral empty states (`status: "empty"`, zero fabricated metrics).
 - **Authentication Branding Hierarchy:** `AuthLayout` renders `ASCENDARY` once in the top header; page cards start directly with page-specific `<h1>` headings (`Welcome back`, `Create your account`, `Reset your password`, `Set a new password`, `Verify your email`).
@@ -100,12 +100,12 @@ frontend/
 - Kept intentionally isolated so it can be deleted cleanly before backend authentication integration.
 
 ### Implemented Frontend vs. Planned Backend / Database / AI-ML
-- **Implemented (`frontend/`):** Public landing page (`/`), `/early-access` bridge, auth UI & client contract adapter, framed workspace shell, `/dashboard` Student Dashboard UI (honest empty defaults), sibling route foundation views, temporary dev-only preview, and `37/37` Vitest tests.
-- **Planned / Not Implemented:** FastAPI backend endpoints (`/api/v1/auth/*`, `/api/v1/readiness`, `/api/v1/learning/recommendations`, `/api/v1/diagnostics/*`, `/api/v1/submissions/*`, `/api/v1/gaps`, `/api/v1/profile`), PostgreSQL schemas/migrations, AI/ML models/inference services, sandboxed code execution VM, Learning Workspace (M5), Assessment Workspace (M6), Skill Intelligence Centre (M7), and Milestone 8–9 deliverables.
+- **Implemented (`frontend/`, Milestones M1–M9 + Phase 2 Stages 1–6 Complete):** Public landing page (`/`), `/early-access` bridge, auth UI & client contract adapter, framed workspace shell, Light / Dark / System semantic token theming (`ThemeProvider`, anti-FOUC `index.html`, `40/40` WCAG AA contrast), Student Dashboard (`/dashboard`), Learning Workspace (`/learning`), Assessment Workspace & Coding Editor (`/assessments`), Skill Intelligence Centre (`/intelligence`), Supporting Pages (`/roadmap`, `/progress`, `/achievements`, `/profile`, `/settings`), semantic `<h1>` nested fallbacks + global `RouteNotFound`, temporary dev-only preview, `11/11` (`90/90`) Vitest tests, `FRONTEND_COMPLETION_REPORT.md`, and `BACKEND_INTEGRATION_HANDOVER.md`.
+- **Planned / Not Started:** FastAPI backend endpoints (`/api/v1/auth/*`, `/api/v1/readiness`, `/api/v1/learning/recommendations`, `/api/v1/diagnostics/*`, `/api/v1/submissions/*`, `/api/v1/gaps`, `/api/v1/profile`), PostgreSQL schemas/migrations (`database/`), AI/ML models/inference services (`ai-ml/`), and sandboxed code execution VM (`infrastructure/`).
 
 ### Dependencies & Theme Scope
-- Zero new npm dependencies were added across Milestones 2–4 (reuses existing `react-router-dom`, `lucide-react`, `react-hook-form`, `zod`, Tailwind CSS, TypeScript, and Vitest).
-- Light-first workspace styling (`#F7F5EF` ivory canvas, `#102E26`/`#153D32` forest rail). Dark/light theme toggling remains deferred until after Milestone 9.
+- Zero new runtime npm dependencies were added across Milestones 2–9 and Phase 2 (reuses existing `react-router-dom`, `lucide-react`, `react-hook-form`, `zod`, Tailwind CSS, TypeScript, and Vitest).
+- Workspace supports Light (default), Dark, and live OS System modes via RGB semantic CSS custom properties (`tokens.css`) and `<ThemeProvider>`, while Auth routes retain ASCENDARY’s deep-forest surface across modes.
 
 ---
 

@@ -5,12 +5,13 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--asc-surface-canvas);
 }
 
 body {
   margin: 0;
-  background-color: var(--asc-ivory);
-  color: var(--asc-graphite);
+  background-color: var(--asc-surface-canvas);
+  color: var(--asc-text-body);
   font-family: var(--asc-font-sans);
   -webkit-font-smoothing: antialiased;
 }

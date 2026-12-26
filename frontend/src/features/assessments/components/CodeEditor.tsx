@@ -15,10 +15,9 @@ export interface CodeEditorProps {
 }
 
 /**
- * Reusable accessible code editor built strictly on native browser capabilities
- * and existing dependencies (zero large editor bundle added, zero browser eval).
- * Supports Tab / Shift+Tab indentation, copy, reset to starter code, clear,
- * line gutter, and horizontal scrolling for long lines.
+ * Primary accessible code editor surface built strictly on native browser capabilities.
+ * Uses semantic dark editor tokens in both Light and Dark modes for consistent contrast,
+ * generous editing height, Tab/Shift+Tab indentation, copy, reset, clear, and internal scrolling.
  */
 export function CodeEditor({
   value,
@@ -75,7 +74,6 @@ export function CodeEditor({
     const end = el.selectionEnd;
 
     if (event.shiftKey) {
-      // Unindent up to 4 spaces before cursor on current line
       const lineStart = value.lastIndexOf("\n", start - 1) + 1;
       const linePrefix = value.slice(lineStart, start);
       const spacesToRemove = linePrefix.match(/^ {1,4}/)?.[0].length ?? 0;
@@ -109,23 +107,24 @@ export function CodeEditor({
     return (
       <section
         aria-label="Code editor unavailable"
-        className="rounded-lg border border-border bg-ivory/90 p-5"
+        className="rounded-lg border border-line bg-panel p-5"
       >
-        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
           Code editor
         </p>
-        <p className="mt-2 text-sm text-graphite/85">{unavailableMessage}</p>
+        <p className="mt-2 text-sm text-ink-body">{unavailableMessage}</p>
       </section>
     );
   }
 
   return (
     <section
+      id="workspace-editor-panel"
       aria-label="Code editor"
-      className="flex flex-col overflow-hidden rounded-lg border border-forest-deep bg-forest-deep"
+      className="flex flex-col overflow-hidden rounded-lg border border-line-strong bg-editor shadow-ws-sm transition-colors focus-within:border-focus-ring"
     >
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ivory/10 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-nav-border/12 bg-sidebar-active/55 px-3 py-2">
         <LanguageSelector
           languages={supportedLanguages}
           selectedLanguage={language}
@@ -138,11 +137,15 @@ export function CodeEditor({
             type="button"
             onClick={() => void handleCopy()}
             aria-label={copied ? "Code copied" : "Copy code"}
-            className="inline-flex h-7 items-center gap-1 rounded border border-ivory/15 px-2 font-mono text-[10px] uppercase tracking-[0.06em] text-ivory/85 transition-colors hover:border-brass hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-nav-border/20 px-2.5 font-mono text-[11px] uppercase tracking-[0.05em] text-nav-text/90 transition-colors hover:border-focus-ring hover:text-nav-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             {copied ? (
               <>
-                <Check size={12} aria-hidden="true" className="text-sage" />
+                <Check
+                  size={12}
+                  aria-hidden="true"
+                  className="text-[var(--asc-code-string)]"
+                />
                 <span>Copied</span>
               </>
             ) : (
@@ -158,7 +161,7 @@ export function CodeEditor({
             onClick={handleReset}
             disabled={disabled || value === starterCode}
             aria-label="Reset code to starter template"
-            className="inline-flex h-7 items-center gap-1 rounded border border-ivory/15 px-2 font-mono text-[10px] uppercase tracking-[0.06em] text-ivory/85 transition-colors hover:border-brass hover:text-ivory disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-nav-border/20 px-2.5 font-mono text-[11px] uppercase tracking-[0.05em] text-nav-text/90 transition-colors hover:border-focus-ring hover:text-nav-text disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <RotateCcw size={12} aria-hidden="true" />
             <span>Reset</span>
@@ -169,7 +172,7 @@ export function CodeEditor({
             onClick={handleClear}
             disabled={disabled || value.length === 0}
             aria-label="Clear code editor"
-            className="inline-flex h-7 items-center gap-1 rounded border border-ivory/15 px-2 font-mono text-[10px] uppercase tracking-[0.06em] text-ivory/85 transition-colors hover:border-brass hover:text-ivory disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1.5 rounded border border-nav-border/20 px-2.5 font-mono text-[11px] uppercase tracking-[0.05em] text-nav-text/90 transition-colors hover:border-focus-ring hover:text-nav-text disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <Trash2 size={12} aria-hidden="true" />
             <span>Clear</span>
@@ -177,12 +180,12 @@ export function CodeEditor({
         </div>
       </div>
 
-      {/* Gutter + Native horizontal-scrollable textarea */}
-      <div className="relative flex min-h-[260px] w-full max-w-full overflow-hidden">
+      {/* Gutter + generous native horizontal-scrollable editing surface */}
+      <div className="relative flex min-h-[380px] w-full max-w-full overflow-hidden lg:min-h-[460px]">
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className="w-11 shrink-0 select-none overflow-hidden border-r border-ivory/10 bg-forest/40 py-3.5 pr-2.5 text-right font-mono text-[12px] leading-[1.65] text-sage/75"
+          className="w-11 shrink-0 select-none overflow-hidden border-r border-nav-border/10 bg-sidebar-active/35 py-4 pr-2.5 text-right font-mono text-[12.5px] leading-[1.68] text-nav-muted/85"
         >
           {Array.from({ length: lineCount }, (_, idx) => (
             <div key={idx}>{idx + 1}</div>
@@ -210,19 +213,19 @@ export function CodeEditor({
               ? "-- Editor is empty. Enter your read-only SELECT query here."
               : "# Editor is empty. Write your Python solution here."
           }
-          className="min-h-[260px] min-w-0 flex-1 resize-y overflow-auto whitespace-pre bg-transparent px-3.5 py-3.5 font-mono text-[13px] leading-[1.65] text-ivory placeholder:text-ivory/40 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+          className="min-h-[380px] min-w-0 flex-1 resize-y overflow-auto whitespace-pre bg-transparent px-4 py-4 font-mono text-[13.5px] leading-[1.68] text-nav-text placeholder:text-nav-muted/65 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 lg:min-h-[460px]"
         />
       </div>
 
       {/* Status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ivory/10 bg-forest/35 px-3 py-1.5 font-mono text-[10px] text-sand/85">
-        <span>
-          {lineCount} {lineCount === 1 ? "line" : "lines"} · {value.length} chars · Tab inserts 4 spaces
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-nav-border/12 bg-sidebar-active/45 px-3.5 py-2 font-mono text-[11px] text-[var(--asc-code-number)]">
+        <span className="tabular-nums">
+          {lineCount} {lineCount === 1 ? "line" : "lines"} · {value.length} chars · Tab = 4 spaces
         </span>
-        <span aria-live="polite">
+        <span aria-live="polite" className="text-nav-muted">
           {statusNote ??
             (value.trim().length === 0
-              ? "Empty buffer · not saved to browser storage"
+              ? "Empty buffer · memory only"
               : "Preview buffer only · not saved or executed")}
         </span>
       </div>

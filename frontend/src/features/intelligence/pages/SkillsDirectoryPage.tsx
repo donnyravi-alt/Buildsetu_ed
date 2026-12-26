@@ -81,7 +81,7 @@ export function SkillsDirectoryPage({
         actions={
           <Link
             to="/intelligence"
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             <span>Back to Overview</span>
@@ -100,10 +100,10 @@ export function SkillsDirectoryPage({
             type="button"
             aria-pressed={selectedCategory === "all"}
             onClick={() => setSelectedCategory("all")}
-            className={`inline-flex h-9 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+            className={`inline-flex h-9 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
               selectedCategory === "all"
-                ? "border-forest bg-forest text-ivory"
-                : "border-border bg-white/80 text-graphite hover:border-forest hover:text-forest"
+                ? "border-action-bg bg-action-bg text-action-fg"
+                : "border-line bg-panel text-ink-body hover:border-line-strong hover:text-ink-primary"
             }`}
           >
             All categories
@@ -117,10 +117,10 @@ export function SkillsDirectoryPage({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`inline-flex h-9 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                className={`inline-flex h-9 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                   active
-                    ? "border-forest bg-forest text-ivory"
-                    : "border-border bg-white/80 text-graphite hover:border-forest hover:text-forest"
+                    ? "border-action-bg bg-action-bg text-action-fg"
+                    : "border-line bg-panel text-ink-body hover:border-line-strong hover:text-ink-primary"
                 }`}
               >
                 {cat.label}
@@ -134,7 +134,7 @@ export function SkillsDirectoryPage({
             <Search
               size={14}
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 text-muted"
+              className="pointer-events-none absolute left-3 text-ink-muted"
             />
             <input
               type="search"
@@ -142,7 +142,7 @@ export function SkillsDirectoryPage({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search skills, domains, or competencies"
               aria-label="Search skills"
-              className="h-9 w-full rounded-md border border-border bg-white/85 pl-9 pr-3 text-xs text-graphite placeholder:text-muted/80 focus-visible:border-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/25"
+              className="h-9 w-full rounded-md border border-line bg-panel pl-9 pr-3 text-xs text-ink-body placeholder:text-ink-muted focus-visible:border-focus-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/25"
             />
           </label>
 
@@ -153,7 +153,7 @@ export function SkillsDirectoryPage({
                 setSelectedCategory("all");
                 setQuery("");
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               <X size={13} aria-hidden="true" />
               <span>Clear filters</span>
@@ -189,7 +189,7 @@ export function SkillsDirectoryPage({
                 setSelectedCategory("all");
                 setQuery("");
               }}
-              className="inline-flex h-8 items-center rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-8 items-center rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               Clear filters
             </button>

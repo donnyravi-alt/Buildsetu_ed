@@ -76,7 +76,7 @@ export function LearningOverviewPage({
         title="Learning"
         description="Explore structured modules across Python, Data Structures & Algorithms, DBMS, and SQL—and move cleanly from understanding a concept to practical verification."
         meta={
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
             Illustrative curriculum preview · Live progress pending backend
           </span>
         }
@@ -98,18 +98,18 @@ export function LearningOverviewPage({
           {/* Journey context & honest next learning action split */}
           <section
             aria-label="Learning journey and next action"
-            className="grid gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-12"
+            className="grid gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-12"
           >
-            <div className="bg-white/80 p-6 lg:col-span-7">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <div className="bg-panel p-6 lg:col-span-7">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
                 Recommended next step
               </p>
               {state.recommendedNextRef ? (
                 <>
-                  <h2 className="mt-2 font-display text-lg font-semibold text-forest">
+                  <h2 className="mt-2 font-display text-lg font-semibold text-ink-primary">
                     {state.recommendedNextRef.title}
                   </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-graphite/85">
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-body">
                     {state.recommendedNextRef.reason}
                   </p>
                   <Link
@@ -118,7 +118,7 @@ export function LearningOverviewPage({
                         ? `/learning/${state.recommendedNextRef.domainId}/${state.recommendedNextRef.moduleId}/${state.recommendedNextRef.lessonId}`
                         : `/learning/${state.recommendedNextRef.domainId}/${state.recommendedNextRef.moduleId}`
                     }
-                    className="mt-4 inline-flex h-9 items-center gap-2 rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="mt-4 inline-flex h-9 items-center gap-2 rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     <span>Open recommended topic</span>
                     <ArrowRight size={14} aria-hidden="true" />
@@ -126,10 +126,10 @@ export function LearningOverviewPage({
                 </>
               ) : (
                 <>
-                  <h2 className="mt-2 font-display text-lg font-semibold text-forest">
+                  <h2 className="mt-2 font-display text-lg font-semibold text-ink-primary">
                     No personalized recommendation active yet
                   </h2>
-                  <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-graphite/85">
+                  <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-ink-body">
                     Targeted recommendations will appear here once diagnostic
                     results identify specific weak topics. For now, browse any
                     domain below or open an illustrative sample lesson.
@@ -137,14 +137,14 @@ export function LearningOverviewPage({
                   <div className="mt-4 flex flex-wrap items-center gap-3">
                     <Link
                       to="/learning/python/py-foundations/control-flow-and-functions"
-                      className="inline-flex h-9 items-center gap-2 rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="inline-flex h-9 items-center gap-2 rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                       <span>Read sample Python lesson</span>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                     <Link
                       to="/dashboard"
-                      className="inline-flex h-9 items-center rounded-md border border-border bg-ivory px-4 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="inline-flex h-9 items-center rounded-md border border-line bg-canvas px-4 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                       Back to Dashboard
                     </Link>
@@ -153,61 +153,61 @@ export function LearningOverviewPage({
               )}
             </div>
 
-            <aside className="flex flex-col justify-between bg-sand/30 p-6 lg:col-span-5">
+            <aside className="flex flex-col justify-between bg-subtle p-6 lg:col-span-5">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
                   Journey Context
                 </p>
                 <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.1em]">
                   <li>
                     <Link
                       to="/intelligence"
-                      className="text-muted transition-colors hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="text-ink-muted transition-colors hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                       Discover
                     </Link>
                   </li>
-                  <li aria-hidden="true" className="text-muted/60">
+                  <li aria-hidden="true" className="text-ink-muted">
                     →
                   </li>
                   <li>
                     <span
                       aria-current="step"
-                      className="font-medium text-forest underline decoration-brass decoration-2 underline-offset-4"
+                      className="font-medium text-ink-primary underline decoration-brass decoration-2 underline-offset-4"
                     >
                       Develop
                     </span>
                   </li>
-                  <li aria-hidden="true" className="text-muted/60">
+                  <li aria-hidden="true" className="text-ink-muted">
                     →
                   </li>
                   <li>
                     <Link
                       to="/assessments"
-                      className="text-muted transition-colors hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="text-ink-muted transition-colors hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                       Demonstrate
                     </Link>
                   </li>
-                  <li aria-hidden="true" className="text-muted/60">
+                  <li aria-hidden="true" className="text-ink-muted">
                     →
                   </li>
                   <li>
                     <Link
                       to="/roadmap"
-                      className="text-muted transition-colors hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="text-ink-muted transition-colors hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                       Rise
                     </Link>
                   </li>
                 </ol>
-                <p className="mt-3 text-xs leading-relaxed text-graphite/85">
+                <p className="mt-3 text-xs leading-relaxed text-ink-body">
                   This workspace serves the <strong>Develop</strong> stage.
                   Diagnosed gaps from Skill Intelligence feed into modules here,
                   and practical checks verify learning inside Assessments.
                 </p>
               </div>
-              <p className="mt-4 border-t border-border pt-3 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+              <p className="mt-4 border-t border-line pt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
                 No student completion records stored
               </p>
             </aside>
@@ -243,10 +243,10 @@ export function LearningOverviewPage({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setSelectedDomain(option.id)}
-                      className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                      className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                         active
-                          ? "border-forest bg-forest text-ivory"
-                          : "border-border bg-white/80 text-graphite hover:border-forest hover:text-forest"
+                          ? "border-action-bg bg-action-bg text-action-fg"
+                          : "border-line bg-panel text-ink-body hover:border-line-strong hover:text-ink-primary"
                       }`}
                     >
                       {option.label}
@@ -259,7 +259,7 @@ export function LearningOverviewPage({
                 <Search
                   size={14}
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-3 text-muted"
+                  className="pointer-events-none absolute left-3 text-ink-muted"
                 />
                 <input
                   type="search"
@@ -267,7 +267,7 @@ export function LearningOverviewPage({
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter topics or modules"
                   aria-label="Filter topics or modules"
-                  className="h-9 w-full rounded-md border border-border bg-white/85 pl-9 pr-3 text-xs text-graphite placeholder:text-muted/80 focus-visible:border-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/25"
+                  className="h-9 w-full rounded-md border border-line bg-panel pl-9 pr-3 text-xs text-ink-body placeholder:text-ink-muted focus-visible:border-focus-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/25"
                 />
               </label>
             </div>
@@ -289,7 +289,7 @@ export function LearningOverviewPage({
                       setSelectedDomain("all");
                       setQuery("");
                     }}
-                    className="inline-flex h-8 items-center rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="inline-flex h-8 items-center rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     Clear filters
                   </button>

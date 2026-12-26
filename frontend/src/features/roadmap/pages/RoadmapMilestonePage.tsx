@@ -14,19 +14,24 @@ export function RoadmapMilestonePage() {
 
   if (!milestone) {
     return (
-      <EmptyState
-        icon={Compass}
-        title="Roadmap milestone not found"
-        description="The requested roadmap milestone identifier does not exist."
-        action={
-          <Link
-            to="/roadmap"
-            className="inline-flex h-9 items-center rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-          >
-            Return to Roadmap
-          </Link>
-        }
-      />
+      <div className="space-y-4">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-ink-primary">
+          Roadmap milestone not found
+        </h1>
+        <EmptyState
+          icon={Compass}
+          title="Unavailable roadmap milestone"
+          description="The requested roadmap milestone identifier does not exist."
+          action={
+            <Link
+              to="/roadmap"
+              className="inline-flex h-9 items-center rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+            >
+              Return to Roadmap
+            </Link>
+          }
+        />
+      </div>
     );
   }
 
@@ -39,7 +44,7 @@ export function RoadmapMilestonePage() {
         actions={
           <Link
             to="/roadmap"
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             <span>Back to Roadmap</span>

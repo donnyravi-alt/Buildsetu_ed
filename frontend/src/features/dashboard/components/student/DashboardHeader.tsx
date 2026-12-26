@@ -1,5 +1,3 @@
-import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import { PageHeader } from "../../../../components/ui/workspace";
 import { useOptionalAuth } from "../../../auth/context/useAuth";
 
@@ -28,8 +26,8 @@ function formatCurrentDate(): string {
 
 /**
  * Student Dashboard greeting header.
- * Uses authenticated fullName strictly when present; shows a neutral greeting in
- * unauthenticated / development preview contexts.
+ * Keeps a single concise H1 ("Student Dashboard") without duplicating CTA links
+ * that already live prominently in NextStepSection and AssessmentSnapshot below.
  */
 export function DashboardHeader({ title }: DashboardHeaderProps) {
   const auth = useOptionalAuth();
@@ -40,22 +38,13 @@ export function DashboardHeader({ title }: DashboardHeaderProps) {
     <PageHeader
       eyebrow={greeting}
       title={title}
-      description="Track where you are across Discover, Develop, Demonstrate, and Rise—and continue directly to your next step."
+      description="Track your progress across Discover, Develop, Demonstrate, and Rise—and continue directly to your next step."
       actions={
-        <div className="flex flex-wrap items-center gap-3 md:flex-col md:items-end md:gap-1.5">
-          {dateLabel && (
-            <p className="font-mono text-[11px] uppercase tracking-[0.11em] text-muted">
-              {dateLabel}
-            </p>
-          )}
-          <Link
-            to="/assessments"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-forest transition-colors hover:text-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-          >
-            <span>Explore assessments</span>
-            <ArrowRight size={13} aria-hidden="true" />
-          </Link>
-        </div>
+        dateLabel ? (
+          <p className="font-mono text-[11px] uppercase tracking-[0.11em] text-ink-muted">
+            {dateLabel}
+          </p>
+        ) : undefined
       }
     />
   );

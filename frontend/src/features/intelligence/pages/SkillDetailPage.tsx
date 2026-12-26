@@ -56,14 +56,14 @@ export function SkillDetailPage() {
         title={skill.name}
         description={skill.description}
         badge={
-          <span className="inline-flex items-center rounded border border-border bg-white/85 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+          <span className="inline-flex items-center rounded border border-line bg-panel px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
             {skill.competency.label}
           </span>
         }
         actions={
           <Link
             to="/intelligence/skills"
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             <span>Skills Directory</span>
@@ -74,14 +74,14 @@ export function SkillDetailPage() {
       {/* Current competency state band */}
       <section
         aria-label="Current competency state"
-        className="rounded-lg border border-border bg-sand/25 p-5"
+        className="rounded-lg border border-line bg-subtle p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
               Current competency state
             </p>
-            <p className="mt-1 font-display text-base font-semibold text-forest">
+            <p className="mt-1 font-display text-base font-semibold text-ink-primary">
               {skill.competency.label}
               {skill.competency.score !== null && skill.competency.maxScore !== null
                 ? ` (${skill.competency.score} / ${skill.competency.maxScore})`
@@ -90,12 +90,12 @@ export function SkillDetailPage() {
           </div>
           <Link
             to="/intelligence/gaps"
-            className="text-xs font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="text-xs font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             Inspect Skill Gap Analysis
           </Link>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-graphite/85">
+        <p className="mt-2 text-xs leading-relaxed text-ink-body">
           {skill.competency.evidenceSource ??
             "No backend diagnostic or practical assessment score has been recorded for this skill yet."}
         </p>
@@ -103,22 +103,22 @@ export function SkillDetailPage() {
 
       {/* Competencies & learning objectives */}
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="space-y-2.5 rounded-lg border border-border bg-white/85 p-5">
-          <h2 className="font-display text-base font-semibold text-forest">
+        <section className="space-y-2.5 rounded-lg border border-line bg-panel p-5">
+          <h2 className="font-display text-base font-semibold text-ink-primary">
             Associated competencies
           </h2>
-          <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-graphite/90">
+          <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-body">
             {skill.competencies.map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
           </ul>
         </section>
 
-        <section className="space-y-2.5 rounded-lg border border-border bg-white/85 p-5">
-          <h2 className="font-display text-base font-semibold text-forest">
+        <section className="space-y-2.5 rounded-lg border border-line bg-panel p-5">
+          <h2 className="font-display text-base font-semibold text-ink-primary">
             Learning objectives
           </h2>
-          <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-graphite/90">
+          <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-body">
             {skill.learningObjectives.map((obj, idx) => (
               <li key={idx}>{obj}</li>
             ))}
@@ -128,8 +128,8 @@ export function SkillDetailPage() {
 
       {/* Prerequisite & related skills navigation */}
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="space-y-3 rounded-lg border border-border bg-white/85 p-5">
-          <h2 className="font-display text-base font-semibold text-forest">
+        <section className="space-y-3 rounded-lg border border-line bg-panel p-5">
+          <h2 className="font-display text-base font-semibold text-ink-primary">
             Prerequisite skills
           </h2>
           {prerequisites.length > 0 ? (
@@ -138,7 +138,7 @@ export function SkillDetailPage() {
                 <li key={pre.id}>
                   <Link
                     to={`/intelligence/skills/${pre.id}`}
-                    className="flex items-center justify-between gap-2 rounded-md border border-border bg-ivory/75 px-3 py-2 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="flex items-center justify-between gap-2 rounded-md border border-line bg-canvas px-3 py-2 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     <span>Explore prerequisites: {pre.name}</span>
                     <ArrowRight size={13} aria-hidden="true" />
@@ -147,14 +147,14 @@ export function SkillDetailPage() {
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-muted">
+            <p className="text-xs text-ink-muted">
               Entry-level foundation skill — no prerequisite skills listed.
             </p>
           )}
         </section>
 
-        <section className="space-y-3 rounded-lg border border-border bg-white/85 p-5">
-          <h2 className="font-display text-base font-semibold text-forest">
+        <section className="space-y-3 rounded-lg border border-line bg-panel p-5">
+          <h2 className="font-display text-base font-semibold text-ink-primary">
             Related skills
           </h2>
           {relatedSkills.length > 0 ? (
@@ -163,7 +163,7 @@ export function SkillDetailPage() {
                 <li key={rel.id}>
                   <Link
                     to={`/intelligence/skills/${rel.id}`}
-                    className="flex items-center justify-between gap-2 rounded-md border border-border bg-ivory/75 px-3 py-2 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="flex items-center justify-between gap-2 rounded-md border border-line bg-canvas px-3 py-2 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     <span>{rel.name}</span>
                     <ArrowRight size={13} aria-hidden="true" />
@@ -172,15 +172,15 @@ export function SkillDetailPage() {
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-muted">No related skills linked.</p>
+            <p className="text-xs text-ink-muted">No related skills linked.</p>
           )}
         </section>
       </div>
 
       {/* Learning & Assessment cross-module handoffs */}
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="space-y-3 rounded-lg border border-border bg-white/85 p-5">
-          <div className="flex items-center gap-2 text-forest">
+        <section className="space-y-3 rounded-lg border border-line bg-panel p-5">
+          <div className="flex items-center gap-2 text-ink-primary">
             <BookOpen size={16} aria-hidden="true" />
             <h2 className="font-display text-base font-semibold">
               Learning Workspace links
@@ -190,22 +190,22 @@ export function SkillDetailPage() {
             {skill.learningLinks.map((link) => (
               <li
                 key={link.to}
-                className="rounded-md border border-border bg-ivory/70 p-3.5"
+                className="rounded-md border border-line bg-canvas p-3.5"
               >
                 <Link
                   to={link.to}
-                  className="text-xs font-semibold text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                  className="text-xs font-semibold text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 >
                   {link.label}
                 </Link>
-                <p className="mt-1 text-xs text-muted">{link.description}</p>
+                <p className="mt-1 text-xs text-ink-muted">{link.description}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="space-y-3 rounded-lg border border-border bg-white/85 p-5">
-          <div className="flex items-center gap-2 text-forest">
+        <section className="space-y-3 rounded-lg border border-line bg-panel p-5">
+          <div className="flex items-center gap-2 text-ink-primary">
             <Code2 size={16} aria-hidden="true" />
             <h2 className="font-display text-base font-semibold">
               Related Assessments
@@ -215,15 +215,15 @@ export function SkillDetailPage() {
             {skill.assessmentLinks.map((link) => (
               <li
                 key={link.to}
-                className="rounded-md border border-border bg-ivory/70 p-3.5"
+                className="rounded-md border border-line bg-canvas p-3.5"
               >
                 <Link
                   to={link.to}
-                  className="text-xs font-semibold text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                  className="text-xs font-semibold text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 >
                   {link.label}
                 </Link>
-                <p className="mt-1 text-xs text-muted">{link.description}</p>
+                <p className="mt-1 text-xs text-ink-muted">{link.description}</p>
               </li>
             ))}
           </ul>

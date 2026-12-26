@@ -14,13 +14,13 @@ export function ModuleOverview({ module, lessonCount }: ModuleOverviewProps) {
   return (
     <section
       aria-label="Module overview"
-      className="grid gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-12"
+      className="grid gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-12"
     >
-      <div className="bg-white/80 p-6 lg:col-span-8">
-        <h2 className="font-display text-base font-semibold text-forest">
+      <div className="bg-panel p-6 lg:col-span-8">
+        <h2 className="font-display text-base font-semibold text-ink-primary">
           Learning objectives
         </h2>
-        <ul className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-graphite/90">
+        <ul className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-ink-body">
           {module.objectives.map((objective) => (
             <li key={objective} className="flex items-start gap-2.5">
               <span
@@ -33,13 +33,13 @@ export function ModuleOverview({ module, lessonCount }: ModuleOverviewProps) {
         </ul>
       </div>
 
-      <aside className="flex flex-col justify-between bg-sand/30 p-6 lg:col-span-4">
+      <aside className="flex flex-col justify-between bg-subtle p-6 lg:col-span-4">
         <dl className="space-y-4">
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
               Availability
             </dt>
-            <dd className="mt-1 text-sm font-medium text-forest">
+            <dd className="mt-1 text-sm font-medium text-ink-primary">
               {module.availability === "available"
                 ? `${lessonCount} illustrative ${lessonCount === 1 ? "lesson" : "lessons"} ready`
                 : "Planned — lessons not yet published"}
@@ -48,11 +48,11 @@ export function ModuleOverview({ module, lessonCount }: ModuleOverviewProps) {
 
           {module.estimatedMinutes !== null && (
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Estimated reading time
               </dt>
-              <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-graphite">
-                <Clock size={14} aria-hidden="true" className="text-muted" />
+              <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-ink-body">
+                <Clock size={14} aria-hidden="true" className="text-ink-muted" />
                 <span>{module.estimatedMinutes} minutes</span>
               </dd>
             </div>
@@ -60,10 +60,10 @@ export function ModuleOverview({ module, lessonCount }: ModuleOverviewProps) {
 
           {module.prerequisites.length > 0 && (
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Prerequisites
               </dt>
-              <dd className="mt-1 space-y-1 text-xs leading-relaxed text-graphite/90">
+              <dd className="mt-1 space-y-1 text-xs leading-relaxed text-ink-body">
                 {module.prerequisites.map((prereq) => (
                   <p key={prereq}>{prereq}</p>
                 ))}

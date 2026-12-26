@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../src/app/App";
+import { ThemeProvider } from "../src/app/theme/ThemeProvider";
 import { AchievementsPage } from "../src/features/achievements/pages/AchievementsPage";
 import { DevPreviewShell } from "../src/features/dev-preview/DevPreviewShell";
 import { ProfilePage } from "../src/features/profile/pages/ProfilePage";
@@ -49,9 +50,11 @@ function createAuthenticatedStub(overrides: Partial<AuthService> = {}): AuthServ
 
 function renderWithAuth(initialEntry: string, overrides: Partial<AuthService> = {}) {
   return render(
-    <MemoryRouter initialEntries={[initialEntry]}>
-      <AppRoutes authService={createAuthenticatedStub(overrides)} />
-    </MemoryRouter>
+    <ThemeProvider initialPreference="light">
+      <MemoryRouter initialEntries={[initialEntry]}>
+        <AppRoutes authService={createAuthenticatedStub(overrides)} />
+      </MemoryRouter>
+    </ThemeProvider>
   );
 }
 
@@ -478,11 +481,17 @@ describe("Module 5 — Settings (/settings)", () => {
     const main = screen.getByRole("main");
     expect(within(main).getByText("kabir@example.edu")).toBeInTheDocument();
 
-    // Appearance tab
+    // Appearance tab — live global theme switching (no outdated deferred copy)
     fireEvent.click(within(main).getByRole("tab", { name: /^Appearance$/i }));
+    expect(within(main).getByText(/Active theme:/i)).toBeInTheDocument();
     expect(
-      within(main).getByText(/post-Milestone 9 visual refinement phase/i)
-    ).toBeInTheDocument();
+      within(main).queryByText(/post-Milestone 9 visual refinement phase/i)
+    ).not.toBeInTheDocument();
+    expect(within(main).queryByText(/#F7F5EF/)).not.toBeInTheDocument();
+    fireEvent.click(within(main).getByRole("radio", { name: /^Dark\s/i }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    fireEvent.click(within(main).getByRole("radio", { name: /^Light\s/i }));
+    expect(document.documentElement.dataset.theme).toBe("light");
 
     // Notifications tab -> toggle triggers unsaved state -> Save returns honest unavailable message
     fireEvent.click(within(main).getByRole("tab", { name: /^Notifications$/i }));

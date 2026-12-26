@@ -13,6 +13,7 @@ import { VerifyEmailPage } from "../features/auth/pages/VerifyEmailPage";
 import { DashboardShell } from "../features/dashboard/DashboardShell";
 import { PROTECTED_APP_PATHS } from "../features/dashboard/navigation";
 import type { AuthService } from "../types/auth";
+import { ThemeProvider } from "./theme/ThemeProvider";
 
 const queryClient = new QueryClient();
 
@@ -39,7 +40,7 @@ const DevPreviewShell =
 function RouteFallback() {
   return (
     <main
-      className="flex min-h-screen items-center justify-center bg-ivory text-sm text-muted"
+      className="flex min-h-screen items-center justify-center bg-canvas text-sm text-ink-muted"
       aria-busy="true"
     >
       Loading ASCENDARY…
@@ -49,13 +50,13 @@ function RouteFallback() {
 
 function RouteNotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ivory p-6 text-graphite">
+    <main className="flex min-h-screen items-center justify-center bg-canvas p-6 text-ink-body">
       <div className="w-full max-w-lg space-y-4">
         <header className="space-y-1">
-          <p className="font-mono text-[11px] uppercase tracking-[0.13em] text-brass">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-accent">
             ASCENDARY · 404
           </p>
-          <h1 className="font-display text-2xl font-bold text-forest">
+          <h1 className="font-display text-2xl font-bold text-ink-primary">
             Page not found
           </h1>
         </header>
@@ -67,13 +68,13 @@ function RouteNotFound() {
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 to="/"
-                className="inline-flex h-9 items-center rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-9 items-center rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Return to Home
               </Link>
               <Link
                 to="/dashboard"
-                className="inline-flex h-9 items-center rounded-md border border-border bg-white px-4 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-9 items-center rounded-md border border-line bg-panel px-4 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Open Dashboard
               </Link>
@@ -115,7 +116,7 @@ export function AppRoutes({ authService }: AppRoutesProps) {
           }
         />
 
-        {/* Authentication routes */}
+        {/* Authentication routes (deep-forest signature atmosphere preserved across modes) */}
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -160,10 +161,12 @@ export function AppRoutes({ authService }: AppRoutesProps) {
 
 export function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }

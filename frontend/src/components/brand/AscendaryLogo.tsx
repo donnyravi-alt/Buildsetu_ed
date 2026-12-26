@@ -33,8 +33,8 @@ export function AscendaryLogo({
     );
   }
 
-  const textColor = tone === "light" ? "text-[#F7F5EF]" : "text-[#153D32]";
-  const taglineColor = tone === "light" ? "text-[#B7CDB9]" : "text-[#68746D]";
+  const textColor = tone === "light" ? "text-ivory" : "text-forest";
+  const taglineColor = tone === "light" ? "text-sage" : "text-muted";
   const titleSize = size === "sm" ? "text-[15px]" : "text-[18px]";
 
   return (

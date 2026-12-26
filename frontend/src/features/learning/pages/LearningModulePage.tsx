@@ -82,7 +82,7 @@ export function LearningModulePage() {
           actions={
             <Link
               to={`/learning/${domain.id}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-white/80 px-3.5 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-panel px-3.5 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               <ArrowLeft size={14} aria-hidden="true" />
               <span>Back to {domain.shortName}</span>
@@ -106,41 +106,41 @@ export function LearningModulePage() {
         />
 
         {lessons.length > 0 ? (
-          <ol className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-white/80">
+          <ol className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-panel">
             {lessons.map((lesson) => {
               const lessonHref = `/learning/${domain.id}/${mod.id}/${lesson.id}`;
               return (
                 <li key={lesson.id}>
                   <Link
                     to={lessonHref}
-                    className="group flex flex-col gap-3 p-5 transition-colors hover:bg-sand/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brass sm:flex-row sm:items-center sm:justify-between"
+                    className="group flex flex-col gap-3 p-5 transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-accent">
                           Lesson {String(lesson.order).padStart(2, "0")}
                         </span>
                         {lesson.estimatedMinutes !== null && (
-                          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-muted">
+                          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted">
                             <Clock size={11} aria-hidden="true" />
                             {lesson.estimatedMinutes} min
                           </span>
                         )}
                         {lesson.isIllustrative && (
-                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                             Illustrative sample
                           </span>
                         )}
                       </div>
-                      <h3 className="mt-1 font-display text-[15px] font-semibold text-forest">
+                      <h3 className="mt-1 font-display text-[15px] font-semibold text-ink-primary">
                         {lesson.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-muted">
+                      <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                         {lesson.summary}
                       </p>
                     </div>
 
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-forest transition-colors group-hover:text-brass">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-ink-primary transition-colors group-hover:text-ink-accent">
                       <span>Open lesson</span>
                       <ArrowRight size={13} aria-hidden="true" />
                     </span>

@@ -31,16 +31,16 @@ export function AssessmentCategoryNavigation({
         type="button"
         aria-pressed={selectedCategory === "all"}
         onClick={() => onSelectCategory("all")}
-        className={`inline-flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+        className={`inline-flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
           selectedCategory === "all"
-            ? "border-forest bg-forest text-ivory"
-            : "border-border bg-white/80 text-graphite hover:border-forest hover:text-forest"
+            ? "border-action-bg bg-action-bg text-action-fg"
+            : "border-line bg-panel text-ink-body hover:border-line-strong hover:text-ink-primary"
         }`}
       >
         <span>All categories</span>
         <span
-          className={`font-mono text-[10px] ${
-            selectedCategory === "all" ? "text-sand" : "text-muted"
+          className={`font-mono text-[11px] ${
+            selectedCategory === "all" ? "text-sand" : "text-ink-muted"
           }`}
         >
           {totalCount}
@@ -57,15 +57,15 @@ export function AssessmentCategoryNavigation({
             aria-pressed={active}
             onClick={() => onSelectCategory(category.id)}
             title={category.description}
-            className={`inline-flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+            className={`inline-flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
               active
-                ? "border-forest bg-forest text-ivory"
-                : "border-border bg-white/80 text-graphite hover:border-forest hover:text-forest"
+                ? "border-action-bg bg-action-bg text-action-fg"
+                : "border-line bg-panel text-ink-body hover:border-line-strong hover:text-ink-primary"
             }`}
           >
             <span>{category.label}</span>
             <span
-              className={`font-mono text-[10px] ${active ? "text-sand" : "text-muted"}`}
+              className={`font-mono text-[11px] ${active ? "text-sand" : "text-ink-muted"}`}
             >
               {count}
             </span>

@@ -17,7 +17,7 @@ export function AssessmentBreadcrumb({ items }: AssessmentBreadcrumbProps) {
   return (
     <nav
       aria-label="Assessment breadcrumb"
-      className="flex flex-wrap items-center gap-1.5 text-xs text-muted"
+      className="flex flex-wrap items-center gap-1.5 text-xs text-ink-muted"
     >
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;
@@ -30,20 +30,20 @@ export function AssessmentBreadcrumb({ items }: AssessmentBreadcrumbProps) {
               <ChevronRight
                 size={12}
                 aria-hidden="true"
-                className="shrink-0 text-muted/70"
+                className="shrink-0 text-ink-muted"
               />
             )}
             {isLast || !item.to ? (
               <span
                 aria-current={isLast ? "page" : undefined}
-                className={`truncate ${isLast ? "font-medium text-forest" : ""}`}
+                className={`truncate ${isLast ? "font-medium text-ink-primary" : ""}`}
               >
                 {item.label}
               </span>
             ) : (
               <Link
                 to={item.to}
-                className="truncate transition-colors hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="truncate transition-colors hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 {item.label}
               </Link>

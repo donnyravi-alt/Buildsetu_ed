@@ -17,17 +17,17 @@ const STATUS_COPY: Record<LessonCompletionStatus, string> = {
  */
 export function LessonProgress({ status, label }: LessonProgressProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-ivory px-4 py-2.5 text-xs">
-      <span className="font-mono text-[10px] uppercase tracking-[0.11em] text-muted">
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-canvas px-4 py-2.5 text-xs">
+      <span className="font-mono text-[11px] uppercase tracking-[0.11em] text-ink-muted">
         {label ?? "Learning status"}
       </span>
       <span
-        className={`font-mono text-[10px] uppercase tracking-[0.1em] ${
+        className={`font-mono text-[11px] uppercase tracking-[0.1em] ${
           status === "completed"
-            ? "text-forest"
+            ? "text-ink-primary"
             : status === "in_progress"
-              ? "text-brass"
-              : "text-muted"
+              ? "text-ink-accent"
+              : "text-ink-muted"
         }`}
       >
         {status === null ? "Tracking pending backend" : STATUS_COPY[status]}

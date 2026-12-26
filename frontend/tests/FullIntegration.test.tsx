@@ -50,7 +50,7 @@ describe("Milestone 9 — Full End-to-End Frontend Integration", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: /ASCENDARY Student Readiness Workspace/i,
+        name: /^Student Dashboard$/i,
       })
     ).toBeInTheDocument();
     expect(screen.getByText(/Welcome back, Karan/i)).toBeInTheDocument();

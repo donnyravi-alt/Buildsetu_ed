@@ -132,7 +132,7 @@ describe("Authenticated Application Shell & Navigation", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: /ASCENDARY Student Readiness Workspace/i,
+        name: /^Student Dashboard$/i,
       })
     ).toBeInTheDocument();
 

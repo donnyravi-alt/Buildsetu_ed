@@ -11,7 +11,8 @@ export interface PageHeaderProps {
 
 /**
  * Editorial page header for authenticated workspace views.
- * Renders a single semantic h1 with consistent ASCENDARY typography and a crisp hairline divider.
+ * Uses semantic contrast-checked ink tokens (accessible bronze eyebrow on ivory,
+ * warm brass on dark) and a crisp hairline divider.
  */
 export function PageHeader({
   eyebrow,
@@ -23,24 +24,24 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <header
-      className={`flex flex-col gap-4 border-b border-border pb-5 md:flex-row md:items-end md:justify-between ${className}`}
+      className={`flex flex-col gap-4 border-b border-line pb-5 md:flex-row md:items-end md:justify-between ${className}`}
     >
       <div className="min-w-0 max-w-3xl">
         {(eyebrow || badge) && (
           <div className="flex flex-wrap items-center gap-3">
             {eyebrow && (
-              <p className="font-mono text-[11px] uppercase tracking-[0.13em] text-brass">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-accent">
                 {eyebrow}
               </p>
             )}
             {badge}
           </div>
         )}
-        <h1 className="mt-1.5 font-display text-[1.6rem] font-bold leading-[1.2] tracking-[-0.024em] text-forest sm:text-[1.85rem]">
+        <h1 className="mt-1.5 font-display text-[1.55rem] font-bold leading-[1.2] tracking-[-0.024em] text-ink-primary sm:text-[1.8rem]">
           {title}
         </h1>
         {description && (
-          <p className="mt-1.5 text-sm leading-relaxed text-muted">
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
             {description}
           </p>
         )}

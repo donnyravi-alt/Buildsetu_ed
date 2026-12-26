@@ -34,7 +34,7 @@ export function AssessmentFilters({
         <Search
           size={14}
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 text-muted"
+          className="pointer-events-none absolute left-3 text-ink-muted"
         />
         <input
           type="search"
@@ -42,12 +42,12 @@ export function AssessmentFilters({
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder="Search assessments, skills, or languages"
           aria-label="Search assessments"
-          className="h-9 w-full rounded-md border border-border bg-white/85 pl-9 pr-3 text-xs text-graphite placeholder:text-muted/80 focus-visible:border-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/25"
+          className="h-9 w-full rounded-md border border-line bg-panel pl-9 pr-3 text-xs text-ink-body placeholder:text-ink-muted focus-visible:border-focus-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/25"
         />
       </label>
 
       <div className="flex flex-wrap items-center gap-2">
-        <label className="inline-flex items-center gap-2 text-xs text-muted">
+        <label className="inline-flex items-center gap-2 text-xs text-ink-muted">
           <span className="sr-only">Filter by difficulty</span>
           <select
             aria-label="Filter by difficulty"
@@ -55,7 +55,7 @@ export function AssessmentFilters({
             onChange={(e) =>
               onDifficultyChange(e.target.value as "all" | AssessmentDifficulty)
             }
-            className="h-9 rounded-md border border-border bg-white/85 px-3 text-xs text-graphite focus-visible:border-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/25"
+            className="h-9 rounded-md border border-line bg-panel px-3 text-xs text-ink-body focus-visible:border-focus-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/25"
           >
             <option value="all">All difficulties</option>
             <option value="foundational">Foundational</option>
@@ -64,7 +64,7 @@ export function AssessmentFilters({
           </select>
         </label>
 
-        <label className="inline-flex items-center gap-2 text-xs text-muted">
+        <label className="inline-flex items-center gap-2 text-xs text-ink-muted">
           <span className="sr-only">Filter by availability</span>
           <select
             aria-label="Filter by availability"
@@ -72,7 +72,7 @@ export function AssessmentFilters({
             onChange={(e) =>
               onAvailabilityChange(e.target.value as "all" | AssessmentAvailability)
             }
-            className="h-9 rounded-md border border-border bg-white/85 px-3 text-xs text-graphite focus-visible:border-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass/25"
+            className="h-9 rounded-md border border-line bg-panel px-3 text-xs text-ink-body focus-visible:border-focus-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/25"
           >
             <option value="all">All availability</option>
             <option value="available">Available</option>
@@ -86,7 +86,7 @@ export function AssessmentFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <X size={13} aria-hidden="true" />
             <span>Clear filters</span>

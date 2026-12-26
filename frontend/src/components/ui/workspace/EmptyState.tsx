@@ -26,7 +26,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   const surfaceClasses =
     variant === "panel"
-      ? "rounded-lg border border-border bg-white/65 px-5 py-6 sm:px-6"
+      ? "rounded-lg border border-line bg-panel px-5 py-6 shadow-ws-sm sm:px-6"
       : "px-0 py-0";
 
   return (
@@ -36,21 +36,21 @@ export function EmptyState({
       <div className="flex items-start gap-3.5">
         {Icon && (
           <span
-            className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-ivory text-forest"
+            className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-canvas text-ink-primary"
             aria-hidden="true"
           >
             <Icon size={16} strokeWidth={1.75} />
           </span>
         )}
         <div className="min-w-0">
-          <h3 className="font-display text-[15px] font-semibold text-forest">
+          <h3 className="font-display text-[15px] font-semibold text-ink-primary">
             {title}
           </h3>
-          <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">
+          <p className="mt-1 max-w-xl text-sm leading-relaxed text-ink-muted">
             {description}
           </p>
           {note && (
-            <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.11em] text-muted">
+            <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
               {note}
             </p>
           )}

@@ -1,5 +1,9 @@
 :root {
-  /* Official ASCENDARY Palette */
+  /* =========================================================================
+   * 1. Official ASCENDARY Source Brand Palette (INVARIANT across themes)
+   *    Preserved verbatim so the frozen landing page (/) and deep-forest
+   *    auth pages remain unchanged in both Light and Dark modes.
+   * ========================================================================= */
   --asc-forest: #153d32;
   --asc-forest-deep: #102e26;
   --asc-sand: #e9dfc9;
@@ -11,8 +15,220 @@
   --asc-border: #e4e5dd;
   --asc-border-subtle: rgba(37, 44, 40, 0.13);
 
-  /* Typography */
+  /* =========================================================================
+   * 2. Typography Tokens
+   * ========================================================================= */
   --asc-font-display: "Manrope", system-ui, -apple-system, sans-serif;
   --asc-font-sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
   --asc-font-mono: "DM Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  --asc-text-eyebrow: 0.6875rem; /* 11px minimum metadata floor */
+  --asc-text-caption: 0.75rem;   /* 12px */
+  --asc-text-body: 0.875rem;     /* 14px */
+  --asc-text-subhead: 1rem;      /* 16px */
+  --asc-text-section: 1.125rem;  /* 18px */
+
+  /* =========================================================================
+   * 3. 4px / 8px Spacing & Control Dimension Scale
+   * ========================================================================= */
+  --asc-space-1: 0.25rem;  /* 4px */
+  --asc-space-2: 0.5rem;   /* 8px */
+  --asc-space-3: 0.75rem;  /* 12px */
+  --asc-space-4: 1rem;     /* 16px */
+  --asc-space-5: 1.25rem;  /* 20px */
+  --asc-space-6: 1.5rem;   /* 24px */
+  --asc-space-8: 2rem;     /* 32px */
+  --asc-space-10: 2.5rem;  /* 40px */
+  --asc-space-12: 3rem;    /* 48px */
+
+  --asc-control-sm: 2rem;     /* 32px */
+  --asc-control-md: 2.25rem;  /* 36px */
+  --asc-control-lg: 2.75rem;  /* 44px */
+  --asc-topbar-h: 3.5rem;     /* 56px */
+  --asc-sidebar-w: 15.5rem;   /* 248px */
+  --asc-sidebar-w-collapsed: 4.25rem; /* 68px */
+  --asc-radius-sm: 0.375rem;  /* 6px */
+  --asc-radius-md: 0.5rem;    /* 8px */
+  --asc-radius-lg: 0.625rem;  /* 10px */
+}
+
+/* ===========================================================================
+ * 4. Semantic Theme Tokens — LIGHT (default; derives strictly from brand tokens)
+ *    RGB triplets allow Tailwind opacity modifiers (e.g. bg-canvas/95).
+ * =========================================================================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --asc-rgb-surface-frame: 242 236 224;      /* #F2ECE0 soft sand-ivory outer frame */
+  --asc-rgb-surface-canvas: 247 245 239;     /* #F7F5EF ivory */
+  --asc-rgb-surface-panel: 255 254 251;      /* #FFFEFB soft warm white */
+  --asc-rgb-surface-subtle: 239 233 218;     /* #EFE9DA muted sand band */
+  --asc-rgb-surface-elevated: 255 255 255;   /* #FFFFFF popover / raised card */
+  --asc-rgb-surface-input: 255 254 251;      /* #FFFEFB form input background */
+  --asc-rgb-surface-editor: 16 46 38;        /* #102E26 forest-deep coding pane */
+
+  /* Navigation rail (signature forest-green shell) */
+  --asc-rgb-surface-sidebar: 16 46 38;       /* #102E26 */
+  --asc-rgb-surface-sidebar-active: 21 61 50;/* #153D32 */
+  --asc-rgb-nav-text: 247 245 239;           /* #F7F5EF */
+  --asc-rgb-nav-muted: 169 194 176;          /* #A9C2B0 (>= 6.8:1 on #102E26) */
+  --asc-rgb-nav-border: 247 245 239;         /* used at /12 */
+  --asc-rgb-nav-accent: 215 176 122;         /* #D7B07A visible brass rail cue */
+
+  /* Text hierarchy (WCAG AA >= 4.5:1 verified on canvas, panel, and subtle) */
+  --asc-rgb-text-primary: 21 61 50;          /* #153D32 forest */
+  --asc-rgb-text-body: 37 44 40;             /* #252C28 graphite */
+  --asc-rgb-text-secondary: 70 82 75;        /* #46524B */
+  --asc-rgb-text-muted: 85 97 90;            /* #55615A (deepened for AA on sand) */
+  --asc-rgb-text-accent: 126 88 40;          /* #7E5828 accessible bronze text */
+
+  /* Borders & dividers */
+  --asc-rgb-border-default: 228 229 221;     /* #E4E5DD */
+  --asc-rgb-border-strong: 196 201 190;      /* #C4C9BE */
+  --asc-divider-subtle: rgba(37, 44, 40, 0.12);
+
+  /* Actions & states */
+  --asc-rgb-action-primary-bg: 21 61 50;     /* #153D32 */
+  --asc-rgb-action-primary-fg: 247 245 239;  /* #F7F5EF */
+  --asc-rgb-action-primary-hover: 16 46 38;  /* #102E26 */
+  --asc-rgb-action-secondary-bg: 255 254 251;/* #FFFEFB */
+  --asc-rgb-action-secondary-hover: 239 233 218;/* #EFE9DA */
+  --asc-rgb-action-disabled-bg: 232 230 222; /* #E8E6DE */
+  --asc-rgb-action-disabled-fg: 104 116 109; /* #68746D */
+  --asc-rgb-focus-ring: 184 139 85;          /* #B88B55 brass */
+
+  /* Status tones (restrained brand-aligned hues, no neon) */
+  --asc-rgb-status-success-fg: 21 61 50;     /* #153D32 */
+  --asc-rgb-status-success-bg: 232 241 234;  /* #E8F1EA */
+  --asc-rgb-status-success-border: 140 169 149;/* #8CA995 */
+
+  --asc-rgb-status-warning-fg: 116 81 34;    /* #745122 */
+  --asc-rgb-status-warning-bg: 244 235 216;  /* #F4EBD8 */
+  --asc-rgb-status-warning-border: 184 139 85;/* #B88B55 */
+
+  --asc-rgb-status-error-fg: 142 50 40;      /* #8E3228 */
+  --asc-rgb-status-error-bg: 249 235 232;    /* #F9EBE8 */
+  --asc-rgb-status-error-border: 207 161 154;/* #CFA19A */
+
+  --asc-rgb-status-info-fg: 34 74 62;        /* #224A3E */
+  --asc-rgb-status-info-bg: 235 240 236;     /* #EBF0EC */
+  --asc-rgb-status-info-border: 162 184 169; /* #A2B8A9 */
+
+  /* Charts & code syntax */
+  --asc-chart-track: #e4e5dd;
+  --asc-chart-base: #e9dfc9;
+  --asc-chart-active: #153d32;
+  --asc-chart-target: #8ca995;
+  --asc-chart-accent: #b88b55;
+  --asc-chart-label: #55615a;
+  --asc-code-keyword: #e9c48a;
+  --asc-code-string: #a9c9b3;
+  --asc-code-comment: #8ca995;
+  --asc-code-number: #e9dfc9;
+
+  /* Elevation */
+  --asc-shadow-sm: 0 1px 2px rgba(16, 46, 38, 0.05);
+  --asc-shadow-md: 0 10px 26px -14px rgba(16, 46, 38, 0.16);
+  --asc-shadow-focus: 0 0 0 3px rgba(184, 139, 85, 0.28);
+
+  /* Resolved convenience vars for plain CSS */
+  --asc-surface-frame: rgb(var(--asc-rgb-surface-frame));
+  --asc-surface-canvas: rgb(var(--asc-rgb-surface-canvas));
+  --asc-surface-panel: rgb(var(--asc-rgb-surface-panel));
+  --asc-surface-subtle: rgb(var(--asc-rgb-surface-subtle));
+  --asc-surface-elevated: rgb(var(--asc-rgb-surface-elevated));
+  --asc-surface-input: rgb(var(--asc-rgb-surface-input));
+  --asc-surface-editor: rgb(var(--asc-rgb-surface-editor));
+  --asc-surface-sidebar: rgb(var(--asc-rgb-surface-sidebar));
+  --asc-surface-sidebar-active: rgb(var(--asc-rgb-surface-sidebar-active));
+  --asc-text-primary: rgb(var(--asc-rgb-text-primary));
+  --asc-text-body: rgb(var(--asc-rgb-text-body));
+  --asc-text-secondary: rgb(var(--asc-rgb-text-secondary));
+  --asc-text-muted: rgb(var(--asc-rgb-text-muted));
+  --asc-text-accent: rgb(var(--asc-rgb-text-accent));
+  --asc-border-default: rgb(var(--asc-rgb-border-default));
+  --asc-border-strong: rgb(var(--asc-rgb-border-strong));
+}
+
+/* ===========================================================================
+ * 5. Semantic Theme Tokens — DARK (deliberate deep-forest workspace palette)
+ *    Designed from brand tokens — NOT an automated colour inversion.
+ * =========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces (clear layered depth from frame -> canvas -> panel -> elevated) */
+  --asc-rgb-surface-frame: 7 16 13;          /* #07100D */
+  --asc-rgb-surface-canvas: 11 22 18;        /* #0B1612 */
+  --asc-rgb-surface-panel: 18 36 30;         /* #12241E */
+  --asc-rgb-surface-subtle: 22 43 36;        /* #162B24 */
+  --asc-rgb-surface-elevated: 26 50 41;      /* #1A3229 */
+  --asc-rgb-surface-input: 14 29 24;         /* #0E1D18 */
+  --asc-rgb-surface-editor: 9 19 16;         /* #091310 */
+
+  /* Navigation rail */
+  --asc-rgb-surface-sidebar: 14 30 25;       /* #0E1E19 */
+  --asc-rgb-surface-sidebar-active: 24 54 44;/* #18362C */
+  --asc-rgb-nav-text: 243 241 235;           /* #F3F1EB */
+  --asc-rgb-nav-muted: 162 185 171;          /* #A2B9AB */
+  --asc-rgb-nav-border: 233 223 201;         /* used at /12 */
+  --asc-rgb-nav-accent: 217 178 122;         /* #D9B27A */
+
+  /* Text hierarchy (WCAG AA >= 4.5:1 verified on #0B1612, #12241E, and #162B24) */
+  --asc-rgb-text-primary: 243 241 235;       /* #F3F1EB warm ivory */
+  --asc-rgb-text-body: 214 221 216;          /* #D6DDD8 */
+  --asc-rgb-text-secondary: 178 191 183;     /* #B2BFB7 */
+  --asc-rgb-text-muted: 148 165 156;         /* #94A59C */
+  --asc-rgb-text-accent: 217 178 122;        /* #D9B27A warm brass */
+
+  /* Borders & dividers */
+  --asc-rgb-border-default: 36 59 51;        /* #243B33 */
+  --asc-rgb-border-strong: 54 84 73;         /* #365449 */
+  --asc-divider-subtle: rgba(233, 223, 201, 0.12);
+
+  /* Actions & states (matches landing/auth sand CTA on dark forest) */
+  --asc-rgb-action-primary-bg: 233 223 201;  /* #E9DFC9 sand */
+  --asc-rgb-action-primary-fg: 16 46 38;     /* #102E26 forest-deep */
+  --asc-rgb-action-primary-hover: 242 232 212;/* #F2E8D4 */
+  --asc-rgb-action-secondary-bg: 22 43 36;   /* #162B24 */
+  --asc-rgb-action-secondary-hover: 30 58 48;/* #1E3A30 */
+  --asc-rgb-action-disabled-bg: 28 45 39;    /* #1C2D27 */
+  --asc-rgb-action-disabled-fg: 128 144 135; /* #809087 */
+  --asc-rgb-focus-ring: 217 178 122;         /* #D9B27A */
+
+  /* Status tones (restrained, accessible on dark surfaces) */
+  --asc-rgb-status-success-fg: 179 209 188;  /* #B3D1BC */
+  --asc-rgb-status-success-bg: 23 48 38;     /* #173026 */
+  --asc-rgb-status-success-border: 62 102 84;/* #3E6654 */
+
+  --asc-rgb-status-warning-fg: 232 195 138;  /* #E8C38A */
+  --asc-rgb-status-warning-bg: 42 34 21;     /* #2A2215 */
+  --asc-rgb-status-warning-border: 112 87 49;/* #705731 */
+
+  --asc-rgb-status-error-fg: 243 181 168;    /* #F3B5A8 */
+  --asc-rgb-status-error-bg: 52 27 24;       /* #341B18 */
+  --asc-rgb-status-error-border: 124 67 59;  /* #7C433B */
+
+  --asc-rgb-status-info-fg: 199 216 205;     /* #C7D8CD */
+  --asc-rgb-status-info-bg: 22 44 37;        /* #162C25 */
+  --asc-rgb-status-info-border: 58 91 79;    /* #3A5B4F */
+
+  /* Charts & code syntax */
+  --asc-chart-track: #1d312b;
+  --asc-chart-base: #2a453c;
+  --asc-chart-active: #8ca995;
+  --asc-chart-target: #d9b27a;
+  --asc-chart-accent: #e9dfc9;
+  --asc-chart-label: #94a59c;
+  --asc-code-keyword: #e9c48a;
+  --asc-code-string: #a9c9b3;
+  --asc-code-comment: #94a59c;
+  --asc-code-number: #e9dfc9;
+
+  /* Elevation */
+  --asc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --asc-shadow-md: 0 14px 32px -18px rgba(0, 0, 0, 0.55);
+  --asc-shadow-focus: 0 0 0 3px rgba(217, 178, 122, 0.3);
 }

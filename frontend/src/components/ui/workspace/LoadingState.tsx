@@ -20,16 +20,16 @@ export function LoadingState({
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className={`rounded-md border border-border bg-white/65 p-6 ${className}`}
+      className={`rounded-lg border border-line bg-panel p-6 ${className}`}
     >
-      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
         {label}
       </p>
       <div className="mt-5 space-y-3" aria-hidden="true">
         {Array.from({ length: safeRows }).map((_, index) => (
           <div
             key={index}
-            className="asc-ws-skeleton h-4 rounded bg-sand/70"
+            className="asc-ws-skeleton h-4 rounded bg-subtle"
             style={{ width: index === safeRows - 1 ? "64%" : "100%" }}
           />
         ))}

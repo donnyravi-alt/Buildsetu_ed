@@ -15,3 +15,6 @@ export type { LoadingStateProps } from "./LoadingState";
 
 export { ErrorState } from "./ErrorState";
 export type { ErrorStateProps } from "./ErrorState";
+
+export { ThemeToggle } from "./ThemeToggle";
+export type { ThemeToggleProps } from "./ThemeToggle";

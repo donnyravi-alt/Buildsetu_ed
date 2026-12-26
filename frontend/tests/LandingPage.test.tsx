@@ -159,7 +159,7 @@ describe("ASCENDARY DashboardShell", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /ASCENDARY Student Readiness Workspace/i,
+        name: /^Student Dashboard$/i,
       })
     ).toBeInTheDocument();
   });

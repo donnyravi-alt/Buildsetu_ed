@@ -58,7 +58,7 @@ export function LearningDomainPage() {
           actions={
             <Link
               to="/learning"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-white/80 px-3.5 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-panel px-3.5 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               <ArrowLeft size={14} aria-hidden="true" />
               <span>All domains</span>
@@ -70,13 +70,13 @@ export function LearningDomainPage() {
       {/* Domain objectives + honest status */}
       <section
         aria-label="Domain learning objectives"
-        className="grid gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-12"
+        className="grid gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-12"
       >
-        <div className="bg-white/80 p-6 lg:col-span-8">
-          <h2 className="font-display text-base font-semibold text-forest">
+        <div className="bg-panel p-6 lg:col-span-8">
+          <h2 className="font-display text-base font-semibold text-ink-primary">
             Learning objectives
           </h2>
-          <ul className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-graphite/90">
+          <ul className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-ink-body">
             {domain.objectives.map((objective) => (
               <li key={objective} className="flex items-start gap-2.5">
                 <span
@@ -88,15 +88,15 @@ export function LearningDomainPage() {
             ))}
           </ul>
         </div>
-        <div className="flex flex-col justify-between gap-4 bg-sand/30 p-6 lg:col-span-4">
+        <div className="flex flex-col justify-between gap-4 bg-subtle p-6 lg:col-span-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
               Modules in domain
             </p>
-            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-forest">
+            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-ink-primary">
               {domainModules.length}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-muted">
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
               Ordered from foundational concepts toward practical assessment
               readiness.
             </p>

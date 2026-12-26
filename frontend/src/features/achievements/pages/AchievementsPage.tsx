@@ -33,10 +33,10 @@ const STATUS_LABELS: Record<AchievementStatusKind, string> = {
 };
 
 const STATUS_STYLES: Record<AchievementStatusKind, string> = {
-  earned: "border-forest/30 bg-forest/10 text-forest",
-  in_progress: "border-brass/45 bg-sand/50 text-forest-deep",
-  locked: "border-border bg-ivory text-muted",
-  unavailable: "border-border bg-white text-muted",
+  earned: "border-status-success-border bg-status-success-bg text-status-success-fg",
+  in_progress: "border-status-warning-border bg-status-warning-bg text-status-warning-fg",
+  locked: "border-line bg-canvas text-ink-muted",
+  unavailable: "border-line bg-panel text-ink-muted",
 };
 
 /**
@@ -85,14 +85,14 @@ export function AchievementsPage({
           title="Achievements"
           description="Evidence-backed milestones and recognition unlocked strictly through passing deterministic checks and structured learning criteria."
           badge={
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
               {earnedCount} earned · {snapshot.achievements.length} criteria
             </span>
           }
           actions={
             <Link
               to="/dashboard"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               <ArrowLeft size={13} aria-hidden="true" />
               <span>Dashboard</span>
@@ -102,7 +102,7 @@ export function AchievementsPage({
 
         <div
           role="note"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-brass/35 bg-sand/30 px-4 py-2.5 text-xs leading-relaxed text-forest-deep"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-status-warning-border bg-status-warning-bg px-4 py-2.5 text-xs leading-relaxed text-ink-primary"
         >
           <div>
             {snapshot.isIllustrative ? (
@@ -123,7 +123,7 @@ export function AchievementsPage({
               type="button"
               onClick={() => setDemoMode((prev) => !prev)}
               aria-pressed={demoMode}
-              className="inline-flex h-7 shrink-0 items-center rounded border border-forest/30 bg-white/85 px-2.5 font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-8 shrink-0 items-center rounded-md border border-line-strong bg-panel px-3 font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               {demoMode ? "Return to honest state" : "Preview illustrative example"}
             </button>
@@ -175,10 +175,10 @@ export function AchievementsPage({
                   type="button"
                   aria-pressed={selectedCategory === "all"}
                   onClick={() => setSelectedCategory("all")}
-                  className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                  className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                     selectedCategory === "all"
-                      ? "border-forest bg-forest text-ivory"
-                      : "border-border bg-white/85 text-graphite hover:border-forest"
+                      ? "border-action-bg bg-action-bg text-action-fg"
+                      : "border-line bg-panel text-ink-body hover:border-line-strong"
                   }`}
                 >
                   All categories
@@ -191,10 +191,10 @@ export function AchievementsPage({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                      className={`inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                         active
-                          ? "border-forest bg-forest text-ivory"
-                          : "border-border bg-white/85 text-graphite hover:border-forest"
+                          ? "border-action-bg bg-action-bg text-action-fg"
+                          : "border-line bg-panel text-ink-body hover:border-line-strong"
                       }`}
                     >
                       {cat.label}
@@ -211,7 +211,7 @@ export function AchievementsPage({
                     e.target.value as "all" | AchievementStatusKind
                   )
                 }
-                className="h-9 rounded-md border border-border bg-white/85 px-3 text-xs text-graphite focus-visible:border-brass focus-visible:outline-none"
+                className="h-9 rounded-md border border-line bg-panel px-3 text-xs text-ink-body focus-visible:border-focus-ring focus-visible:outline-none"
               >
                 <option value="all">All statuses</option>
                 <option value="earned">Earned</option>
@@ -232,7 +232,7 @@ export function AchievementsPage({
                       setSelectedCategory("all");
                       setSelectedStatus("all");
                     }}
-                    className="inline-flex h-8 items-center rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest"
+                    className="inline-flex h-8 items-center rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary"
                   >
                     Clear filters
                   </button>
@@ -243,17 +243,17 @@ export function AchievementsPage({
                 {filtered.map((item) => (
                   <article
                     key={item.id}
-                    className="flex flex-col justify-between rounded-lg border border-border bg-white/85 p-5"
+                    className="flex flex-col justify-between rounded-lg border border-line bg-panel p-5"
                   >
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-start justify-between gap-2">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                           {snapshot.categories.find((c) => c.id === item.categoryId)
                             ?.label ?? item.categoryId}
                         </p>
                         <div className="flex items-center gap-1.5">
                           <span
-                            className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] ${STATUS_STYLES[item.status]}`}
+                            className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] ${STATUS_STYLES[item.status]}`}
                           >
                             {item.status === "locked" && (
                               <Lock size={10} aria-hidden="true" />
@@ -261,7 +261,7 @@ export function AchievementsPage({
                             <span>{STATUS_LABELS[item.status]}</span>
                           </span>
                           {item.isIllustrative && (
-                            <span className="rounded border border-brass/35 bg-sand/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-forest-deep">
+                            <span className="rounded border border-status-warning-border bg-subtle px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-primary">
                               Illustrative
                             </span>
                           )}
@@ -269,25 +269,25 @@ export function AchievementsPage({
                       </div>
 
                       <div>
-                        <h3 className="font-display text-base font-semibold text-forest">
+                        <h3 className="font-display text-base font-semibold text-ink-primary">
                           {item.title}
                         </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-graphite/85">
+                        <p className="mt-1 text-sm leading-relaxed text-ink-body">
                           {item.description}
                         </p>
                       </div>
 
-                      <div className="rounded border border-border/80 bg-ivory/75 p-3 text-xs">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                      <div className="rounded border border-line bg-canvas p-3 text-xs">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                           Requirement
                         </p>
-                        <p className="mt-1 leading-relaxed text-graphite">
+                        <p className="mt-1 leading-relaxed text-ink-body">
                           {item.requirement}
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/75 pt-3 text-xs text-muted">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-muted">
                       <span>{item.recognitionDetail}</span>
                       {item.awardDate && (
                         <span className="font-mono text-[11px]">

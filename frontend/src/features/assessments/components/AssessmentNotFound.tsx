@@ -19,18 +19,23 @@ export function AssessmentNotFound({
   backTo = "/assessments",
 }: AssessmentNotFoundProps) {
   return (
-    <EmptyState
-      icon={Code2}
-      title={title}
-      description={description}
-      action={
-        <Link
-          to={backTo}
-          className="inline-flex h-9 items-center justify-center rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-        >
-          {backLabel}
-        </Link>
-      }
-    />
+    <div className="space-y-4">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-ink-primary">
+        {title}
+      </h1>
+      <EmptyState
+        icon={Code2}
+        title="Unavailable assessment"
+        description={description}
+        action={
+          <Link
+            to={backTo}
+            className="inline-flex h-9 items-center justify-center rounded-md bg-action-bg px-4 text-xs font-medium text-action-fg transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+          >
+            {backLabel}
+          </Link>
+        }
+      />
+    </div>
   );
 }

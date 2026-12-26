@@ -19,8 +19,8 @@ export interface StudentDashboardPageProps {
 }
 
 /**
- * Milestone 4 — Student Dashboard mounted at /dashboard.
- * Defaults strictly to the honest empty state from dashboardService (no fabricated data).
+ * Student Dashboard mounted at /dashboard.
+ * Defaults strictly to honest empty states from dashboardService (no fabricated data).
  */
 export function StudentDashboardPage({
   route,
@@ -44,7 +44,7 @@ export function StudentDashboardPage({
         />
       ) : (
         <>
-          <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-12">
+          <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line shadow-ws-sm lg:grid-cols-12">
             <NextStepSection nextStep={state.data.nextStep} />
             <AssessmentSnapshot summary={state.data.assessmentSummary} />
           </div>
@@ -53,7 +53,7 @@ export function StudentDashboardPage({
 
           <SkillOverviewSection domains={state.data.skillDomains} />
 
-          <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-12">
+          <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line shadow-ws-sm lg:grid-cols-12">
             <RecentActivitySection items={state.data.recentActivity} />
             <ProgressMilestones milestones={state.data.milestones} />
           </div>

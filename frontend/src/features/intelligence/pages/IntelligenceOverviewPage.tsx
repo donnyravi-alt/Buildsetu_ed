@@ -5,7 +5,7 @@ import {
   Gauge,
   GitBranch,
   Layers,
-  Sparkles,
+  ListChecks,
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -52,7 +52,7 @@ const SECTION_LINKS = [
     to: "/intelligence/recommendations",
     title: "Recommendations",
     description: "Explore next study modules prioritized from diagnosed gaps.",
-    icon: Sparkles,
+    icon: ListChecks,
   },
 ] as const;
 
@@ -79,7 +79,7 @@ export function IntelligenceOverviewPage({
           title="Skill Intelligence"
           description="Understand which skills you have demonstrated, how concepts connect across Python, DSA, DBMS, and SQL, where evidence-backed gaps exist, and what to develop next."
           badge={
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
               {snapshot.profile.isIllustrative
                 ? "Illustrative demo overlay active"
                 : "Discover stage · Backend diagnosis pending"}
@@ -89,14 +89,14 @@ export function IntelligenceOverviewPage({
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 to="/dashboard"
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-white/85 px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-panel px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <ArrowLeft size={13} aria-hidden="true" />
                 <span>Dashboard</span>
               </Link>
               <Link
                 to="/intelligence/skills"
-                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-forest px-3 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-action-bg px-3 text-xs font-medium text-action-fg transition-colors hover:bg-action-bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <span>Skills Directory</span>
                 <ArrowRight size={13} aria-hidden="true" />
@@ -107,7 +107,7 @@ export function IntelligenceOverviewPage({
 
         <div
           role="note"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-brass/35 bg-sand/30 px-4 py-2.5 text-xs leading-relaxed text-forest-deep"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-status-warning-border bg-status-warning-bg px-4 py-2.5 text-xs leading-relaxed text-ink-primary"
         >
           <div>
             {snapshot.profile.isIllustrative ? (
@@ -131,7 +131,7 @@ export function IntelligenceOverviewPage({
               type="button"
               onClick={() => setDemoMode((prev) => !prev)}
               aria-pressed={demoMode}
-              className="inline-flex h-7 shrink-0 items-center rounded border border-forest/30 bg-white/85 px-2.5 font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex h-8 shrink-0 items-center rounded-md border border-line-strong bg-panel px-3 font-medium text-ink-primary transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               {demoMode
                 ? "Return to honest state"
@@ -162,21 +162,21 @@ export function IntelligenceOverviewPage({
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="group flex flex-col justify-between rounded-lg border border-border bg-white/85 p-4 transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                  className="group flex flex-col justify-between rounded-lg border border-line bg-panel p-4 transition-colors hover:border-line-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 text-forest">
+                    <div className="flex items-center justify-between gap-2 text-ink-primary">
                       <Icon size={16} aria-hidden="true" />
                       <ArrowRight
                         size={14}
                         aria-hidden="true"
-                        className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-forest"
+                        className="text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink-primary"
                       />
                     </div>
-                    <h2 className="font-display text-sm font-semibold text-forest">
+                    <h2 className="font-display text-sm font-semibold text-ink-primary">
                       {item.title}
                     </h2>
-                    <p className="text-xs leading-relaxed text-muted">
+                    <p className="text-xs leading-relaxed text-ink-muted">
                       {item.description}
                     </p>
                   </div>
@@ -207,69 +207,69 @@ export function IntelligenceOverviewPage({
             aria-label="Gap analysis, readiness, and recommendations summaries"
             className="grid gap-4 lg:grid-cols-3"
           >
-            <article className="flex flex-col justify-between rounded-lg border border-border bg-white/85 p-5">
+            <article className="flex flex-col justify-between rounded-lg border border-line bg-panel p-5">
               <div className="space-y-2">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                   Gap summary
                 </p>
-                <h2 className="font-display text-base font-semibold text-forest">
+                <h2 className="font-display text-base font-semibold text-ink-primary">
                   {snapshot.gaps.status === "analysis_available"
                     ? `${snapshot.gaps.gaps.length} priority gaps identified`
                     : "No gap diagnosis recorded"}
                 </h2>
-                <p className="text-xs leading-relaxed text-graphite/85">
+                <p className="text-xs leading-relaxed text-ink-body">
                   {snapshot.gaps.summary}
                 </p>
               </div>
               <Link
                 to="/intelligence/gaps"
-                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <span>Open Gap Analysis</span>
                 <ArrowRight size={13} aria-hidden="true" />
               </Link>
             </article>
 
-            <article className="flex flex-col justify-between rounded-lg border border-border bg-white/85 p-5">
+            <article className="flex flex-col justify-between rounded-lg border border-line bg-panel p-5">
               <div className="space-y-2">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                   Readiness overview
                 </p>
-                <h2 className="font-display text-base font-semibold text-forest">
+                <h2 className="font-display text-base font-semibold text-ink-primary">
                   {snapshot.readiness.overallLatestScore !== null
                     ? `${snapshot.readiness.overallLatestScore}% latest verified`
                     : "Readiness unavailable"}
                 </h2>
-                <p className="text-xs leading-relaxed text-graphite/85">
+                <p className="text-xs leading-relaxed text-ink-body">
                   {snapshot.readiness.summary}
                 </p>
               </div>
               <Link
                 to="/intelligence/readiness"
-                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <span>Open Readiness Overview</span>
                 <ArrowRight size={13} aria-hidden="true" />
               </Link>
             </article>
 
-            <article className="flex flex-col justify-between rounded-lg border border-border bg-white/85 p-5">
+            <article className="flex flex-col justify-between rounded-lg border border-line bg-panel p-5">
               <div className="space-y-2">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                   Development recommendations
                 </p>
-                <h2 className="font-display text-base font-semibold text-forest">
+                <h2 className="font-display text-base font-semibold text-ink-primary">
                   {snapshot.recommendations.status === "available"
                     ? `${snapshot.recommendations.items.length} next actions prioritized`
                     : "No recommendations active"}
                 </h2>
-                <p className="text-xs leading-relaxed text-graphite/85">
+                <p className="text-xs leading-relaxed text-ink-body">
                   {snapshot.recommendations.summary}
                 </p>
               </div>
               <Link
                 to="/intelligence/recommendations"
-                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <span>Open Recommendations</span>
                 <ArrowRight size={13} aria-hidden="true" />
@@ -295,10 +295,10 @@ export function IntelligenceOverviewPage({
           {/* Connected Workspace Journey Links */}
           <section
             aria-label="Connected platform modules"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-ivory/80 p-4 text-xs"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-canvas p-4 text-xs"
           >
-            <div className="flex items-center gap-2 text-graphite/85">
-              <GitBranch size={14} aria-hidden="true" className="text-forest" />
+            <div className="flex items-center gap-2 text-ink-body">
+              <GitBranch size={14} aria-hidden="true" className="text-ink-primary" />
               <span>
                 Connected journey: <strong>Discover</strong> here →{" "}
                 <strong>Develop</strong> in Learning →{" "}
@@ -309,25 +309,25 @@ export function IntelligenceOverviewPage({
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/learning"
-                className="font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Learning Workspace
               </Link>
               <Link
                 to="/assessments"
-                className="font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Assessments
               </Link>
               <Link
                 to="/roadmap"
-                className="font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Roadmap
               </Link>
               <Link
                 to="/progress"
-                className="font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="font-medium text-ink-primary underline decoration-line underline-offset-4 hover:decoration-focus-ring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Progress
               </Link>

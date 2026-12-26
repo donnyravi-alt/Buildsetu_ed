@@ -20,10 +20,10 @@ export function AssessmentCard({ assessment, category }: AssessmentCardProps) {
     assessment.availability === "available" && assessment.problems.length > 0;
 
   return (
-    <article className="flex flex-col justify-between rounded-lg border border-border bg-white/85 p-5 transition-colors hover:border-forest/40">
+    <article className="flex flex-col justify-between rounded-lg border border-line bg-panel p-5 transition-colors hover:border-line-strong">
       <div className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
             {category?.label ?? assessment.categoryId}
           </p>
           <AssessmentStatus
@@ -35,22 +35,22 @@ export function AssessmentCard({ assessment, category }: AssessmentCardProps) {
         </div>
 
         <div>
-          <h3 className="font-display text-base font-semibold leading-snug text-forest">
+          <h3 className="font-display text-base font-semibold leading-snug text-ink-primary">
             <Link
               to={`/assessments/${assessment.id}`}
-              className="transition-colors hover:text-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="transition-colors hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
               {assessment.title}
             </Link>
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-graphite/85">
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-body">
             {assessment.shortDescription}
           </p>
         </div>
 
-        <dl className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border/70 pt-3 text-xs text-muted">
+        <dl className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 text-xs text-ink-muted">
           <div className="inline-flex items-center gap-1.5">
-            <Clock size={13} aria-hidden="true" className="text-muted/80" />
+            <Clock size={13} aria-hidden="true" className="text-ink-muted" />
             <dt className="sr-only">Duration</dt>
             <dd>
               {assessment.estimatedMinutes !== null
@@ -59,7 +59,7 @@ export function AssessmentCard({ assessment, category }: AssessmentCardProps) {
             </dd>
           </div>
           <div className="inline-flex items-center gap-1.5">
-            <ListChecks size={13} aria-hidden="true" className="text-muted/80" />
+            <ListChecks size={13} aria-hidden="true" className="text-ink-muted" />
             <dt className="sr-only">Questions or tasks</dt>
             <dd>
               {assessment.questionCount}{" "}
@@ -68,7 +68,7 @@ export function AssessmentCard({ assessment, category }: AssessmentCardProps) {
           </div>
           {assessment.supportedLanguages.length > 0 && (
             <div className="inline-flex items-center gap-1.5">
-              <Code2 size={13} aria-hidden="true" className="text-muted/80" />
+              <Code2 size={13} aria-hidden="true" className="text-ink-muted" />
               <dt className="sr-only">Supported languages</dt>
               <dd>
                 {assessment.supportedLanguages
@@ -80,16 +80,16 @@ export function AssessmentCard({ assessment, category }: AssessmentCardProps) {
         </dl>
 
         {assessment.unavailableReason && (
-          <p className="rounded border border-border bg-ivory px-3 py-2 text-xs text-muted">
+          <p className="rounded border border-line bg-canvas px-3 py-2 text-xs text-ink-muted">
             {assessment.unavailableReason}
           </p>
         )}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border/70 pt-4">
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
         <Link
           to={`/assessments/${assessment.id}`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-forest px-3 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-action-bg px-3 text-xs font-medium text-action-fg transition-colors hover:bg-action-bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           <span>View details</span>
           <ArrowRight size={13} aria-hidden="true" />
@@ -98,7 +98,7 @@ export function AssessmentCard({ assessment, category }: AssessmentCardProps) {
         {canOpenWorkspace && (
           <Link
             to={`/assessments/${assessment.id}/workspace`}
-            className="inline-flex h-8 items-center rounded-md border border-border bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex h-8 items-center rounded-md border border-line bg-canvas px-3 text-xs font-medium text-ink-primary transition-colors hover:border-line-strong hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             Preview workspace
           </Link>
@@ -106,7 +106,7 @@ export function AssessmentCard({ assessment, category }: AssessmentCardProps) {
 
         <Link
           to={`/assessments/${assessment.id}/results`}
-          className="ml-auto inline-flex h-8 items-center text-xs font-medium text-muted transition-colors hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="ml-auto inline-flex h-8 items-center text-xs font-medium text-ink-muted transition-colors hover:text-ink-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           Results
         </Link>

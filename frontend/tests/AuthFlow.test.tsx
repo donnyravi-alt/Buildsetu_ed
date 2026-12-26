@@ -133,7 +133,7 @@ describe("Public vs Protected Routes & Mandatory Auth Flow", () => {
       screen.getByText(/Your account has been created\. Sign In below to continue/i)
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: /ASCENDARY Student Readiness Workspace/i })
+      screen.queryByRole("heading", { name: /^Student Dashboard$/i })
     ).not.toBeInTheDocument();
   });
 
@@ -165,7 +165,7 @@ describe("Public vs Protected Routes & Mandatory Auth Flow", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Sign In$/i }));
 
     expect(
-      await screen.findByRole("heading", { name: /ASCENDARY Student Readiness Workspace/i })
+      await screen.findByRole("heading", { name: /^Student Dashboard$/i })
     ).toBeInTheDocument();
 
     // Sign Out invalidates session & returns to Sign In
@@ -197,7 +197,7 @@ describe("Public vs Protected Routes & Mandatory Auth Flow", () => {
       await screen.findByText(/Google OAuth 2\.0 \/ OIDC sign-in requires configured backend/i)
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: /ASCENDARY Student Readiness Workspace/i })
+      screen.queryByRole("heading", { name: /^Student Dashboard$/i })
     ).not.toBeInTheDocument();
     unmount();
 
@@ -210,7 +210,7 @@ describe("Public vs Protected Routes & Mandatory Auth Flow", () => {
     );
 
     expect(
-      await screen.findByRole("heading", { name: /ASCENDARY Student Readiness Workspace/i })
+      await screen.findByRole("heading", { name: /^Student Dashboard$/i })
     ).toBeInTheDocument();
   });
   it("renders a single primary ASCENDARY brand presentation across all authentication pages", async () => {

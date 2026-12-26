@@ -52,7 +52,7 @@ export const PRIMARY_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     group: "primary",
     icon: LayoutDashboard,
     eyebrow: "Discover · Develop · Demonstrate · Rise",
-    pageTitle: "ASCENDARY Student Readiness Workspace",
+    pageTitle: "Student Dashboard",
     description:
       "The shared application shell is established here. Student readiness metrics, domain progress, and next steps will connect once Milestones 4 through 6 and backend APIs are complete.",
     plannedMilestone: "Milestone 4",
@@ -225,17 +225,17 @@ export const ACCOUNT_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     eyebrow: "Account · Preferences",
     pageTitle: "Settings",
     description:
-      "Account preferences, notification controls, and session management will live here. Theme switching remains deferred until after the core frontend milestones.",
+      "Account preferences, appearance options, notification controls, and session management.",
     plannedMilestone: "Milestone 8",
     plannedCapabilities: [
       "Notification preferences backed by server-side delivery rules",
       "Session security overview and linked account visibility",
-      "Accessibility and motion preferences",
+      "Accessibility, motion, and Light / Dark / System theme preferences",
     ],
     emptyTitle: "Workspace preferences pending",
     emptyDescription:
-      "Configurable settings will appear here once backend preference storage is implemented. Light/dark theme toggling is intentionally deferred past Milestone 9.",
-    emptyNote: "Theme mode deferred · Pending Milestone 8",
+      "Server-persisted settings will connect once backend preference storage is implemented. Theme selection applies immediately in this browser.",
+    emptyNote: "Pending backend preference storage",
   },
 ];
 

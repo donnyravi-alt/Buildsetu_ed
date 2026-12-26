@@ -27,7 +27,7 @@ export function JourneyOverview({ stages }: JourneyOverviewProps) {
         title="Your learning journey"
         description="Four connected stages from diagnosing gaps to demonstrating practical readiness."
       />
-      <ol className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
+      <ol className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
         {stages.map((stage) => {
           const isComplete = stage.status === "completed";
           const isInProgress = stage.status === "in_progress";
@@ -35,31 +35,31 @@ export function JourneyOverview({ stages }: JourneyOverviewProps) {
             <li key={stage.id} className="flex">
               <Link
                 to={stage.to}
-                className="group flex w-full flex-col justify-between bg-white/80 p-5 transition-colors hover:bg-sand/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brass"
+                className="group flex w-full flex-col justify-between bg-panel p-5 transition-colors hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring"
               >
                 <div>
-                  <div className="flex flex-col gap-1">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-brass">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-ink-accent">
                       {stage.order} · {stage.label}
                     </span>
                     <span
-                      className={`font-mono text-[10px] uppercase tracking-[0.08em] ${
+                      className={`font-mono text-[11px] uppercase tracking-[0.06em] ${
                         isComplete
-                          ? "text-forest"
+                          ? "text-status-success-fg"
                           : isInProgress
-                            ? "text-brass"
-                            : "text-muted"
+                            ? "text-status-warning-fg"
+                            : "text-ink-muted"
                       }`}
                     >
                       {STAGE_STATUS_LABELS[stage.status]}
                     </span>
                   </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-graphite/90">
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-body">
                     {stage.purpose}
                   </p>
                 </div>
 
-                <span className="mt-4 inline-flex items-center gap-1.5 border-t border-border pt-3 text-xs font-medium text-forest transition-colors group-hover:text-brass">
+                <span className="mt-4 inline-flex items-center gap-1.5 border-t border-line pt-3 text-xs font-medium text-ink-primary transition-colors group-hover:text-ink-accent">
                   <span>{stage.ctaLabel}</span>
                   <ArrowRight size={13} aria-hidden="true" />
                 </span>

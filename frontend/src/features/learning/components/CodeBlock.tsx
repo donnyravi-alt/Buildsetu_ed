@@ -69,11 +69,11 @@ const SQL_KEYWORDS = new Set([
 ]);
 
 const TOKEN_CLASSES: Record<TokenKind, string> = {
-  plain: "text-ivory",
-  keyword: "text-[#E9C48A]",
-  string: "text-[#A9C9B3]",
-  comment: "text-sage italic",
-  number: "text-sand",
+  plain: "text-nav-text",
+  keyword: "text-[var(--asc-code-keyword)]",
+  string: "text-[var(--asc-code-string)]",
+  comment: "text-[var(--asc-code-comment)] italic",
+  number: "text-[var(--asc-code-number)]",
 };
 
 /**
@@ -147,20 +147,20 @@ export function CodeBlock({
   const lines = code.split("\n");
 
   return (
-    <figure className="my-6 overflow-hidden rounded-lg border border-forest-deep bg-forest-deep">
-      <div className="flex items-center justify-between gap-3 border-b border-ivory/10 px-4 py-2">
-        <span className="truncate font-mono text-[11px] text-sand/90">
+    <figure className="my-6 overflow-hidden rounded-lg border border-line-strong bg-editor shadow-ws-sm">
+      <div className="flex items-center justify-between gap-3 border-b border-nav-border/12 bg-sidebar-active/55 px-4 py-2">
+        <span className="truncate font-mono text-[11px] text-[var(--asc-code-number)]">
           {filename ? `${filename} · ${language.toUpperCase()}` : language.toUpperCase()}
         </span>
         <button
           type="button"
           onClick={() => void handleCopy()}
           aria-label={copied ? "Code copied" : "Copy code"}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded border border-ivory/15 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ivory/80 transition-colors hover:border-brass hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded border border-nav-border/20 px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-nav-text/85 transition-colors hover:border-focus-ring hover:text-nav-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           {copied ? (
             <>
-              <Check size={12} aria-hidden="true" className="text-sage" />
+              <Check size={12} aria-hidden="true" className="text-[var(--asc-code-string)]" />
               <span>Copied</span>
             </>
           ) : (
@@ -172,7 +172,7 @@ export function CodeBlock({
         </button>
       </div>
 
-      <pre className="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-[1.65] text-ivory">
+      <pre className="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-[1.68] text-nav-text">
         <code>
           {lines.map((line, lineIdx) => (
             <div key={lineIdx} className="min-w-max">
@@ -189,7 +189,7 @@ export function CodeBlock({
       </pre>
 
       {caption && (
-        <figcaption className="border-t border-ivory/10 bg-forest/35 px-4 py-2 text-xs text-ivory/75">
+        <figcaption className="border-t border-nav-border/12 bg-sidebar-active/40 px-4 py-2 text-xs text-nav-muted">
           {caption}
         </figcaption>
       )}

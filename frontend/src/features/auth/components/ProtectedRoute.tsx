@@ -18,10 +18,10 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   if (status === "checking") {
     return (
       <main
-        className="flex min-h-screen items-center justify-center bg-ivory px-6 text-graphite"
+        className="flex min-h-screen items-center justify-center bg-canvas px-6 text-ink-body"
         aria-busy="true"
       >
-        <p className="text-sm text-muted">Verifying session…</p>
+        <p className="text-sm text-ink-muted">Verifying session…</p>
       </main>
     );
   }
