@@ -1,6 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Compass } from "lucide-react";
 import { Suspense, lazy } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { EmptyState } from "../components/ui/workspace";
 import { ProtectedRoute } from "../features/auth/components/ProtectedRoute";
 import { AuthProvider } from "../features/auth/context/AuthContext";
 import { ForgotPasswordPage } from "../features/auth/pages/ForgotPasswordPage";
@@ -10,11 +12,20 @@ import { ResetPasswordPage } from "../features/auth/pages/ResetPasswordPage";
 import { VerifyEmailPage } from "../features/auth/pages/VerifyEmailPage";
 import { DashboardShell } from "../features/dashboard/DashboardShell";
 import { PROTECTED_APP_PATHS } from "../features/dashboard/navigation";
-import { EarlyAccessPlaceholder } from "../features/landing/EarlyAccessPlaceholder";
-import { LandingPage } from "../features/landing/LandingPage";
 import type { AuthService } from "../types/auth";
 
 const queryClient = new QueryClient();
+
+const LandingPage = lazy(() =>
+  import("../features/landing/LandingPage").then((m) => ({
+    default: m.LandingPage,
+  }))
+);
+const EarlyAccessPlaceholder = lazy(() =>
+  import("../features/landing/EarlyAccessPlaceholder").then((m) => ({
+    default: m.EarlyAccessPlaceholder,
+  }))
+);
 
 /**
  * TEMPORARY DEVELOPMENT-ONLY PREVIEW (remove folder + branch before backend auth integration).
@@ -24,6 +35,55 @@ const DevPreviewShell =
   import.meta.env.DEV && import.meta.env.VITE_DEV_PREVIEW === "true"
     ? lazy(() => import("../features/dev-preview/DevPreviewShell"))
     : null;
+
+function RouteFallback() {
+  return (
+    <main
+      className="flex min-h-screen items-center justify-center bg-ivory text-sm text-muted"
+      aria-busy="true"
+    >
+      Loading ASCENDARY…
+    </main>
+  );
+}
+
+function RouteNotFound() {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-ivory p-6 text-graphite">
+      <div className="w-full max-w-lg space-y-4">
+        <header className="space-y-1">
+          <p className="font-mono text-[11px] uppercase tracking-[0.13em] text-brass">
+            ASCENDARY · 404
+          </p>
+          <h1 className="font-display text-2xl font-bold text-forest">
+            Page not found
+          </h1>
+        </header>
+        <EmptyState
+          icon={Compass}
+          title="Route unavailable"
+          description="The requested ASCENDARY URL does not match any public or workspace route."
+          action={
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/"
+                className="inline-flex h-9 items-center rounded-md bg-forest px-4 text-xs font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              >
+                Return to Home
+              </Link>
+              <Link
+                to="/dashboard"
+                className="inline-flex h-9 items-center rounded-md border border-border bg-white px-4 text-xs font-medium text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              >
+                Open Dashboard
+              </Link>
+            </div>
+          }
+        />
+      </div>
+    </main>
+  );
+}
 
 interface AppRoutesProps {
   authService?: AuthService;
@@ -37,9 +97,23 @@ export function AppRoutes({ authService }: AppRoutesProps) {
   return (
     <AuthProvider service={authService}>
       <Routes>
-        {/* Public routes */}
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/early-access" element={<EarlyAccessPlaceholder />} />
+        {/* Public routes (lazy-split cleanly from workspace bundles) */}
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <LandingPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/early-access"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <EarlyAccessPlaceholder />
+            </Suspense>
+          }
+        />
 
         {/* Authentication routes */}
         <Route path="/login" element={<LoginPage />} />
@@ -48,23 +122,24 @@ export function AppRoutes({ authService }: AppRoutesProps) {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
 
-        {/* Protected application routes (Milestones 3-8 will mount scoped screens here) */}
+        {/* Protected application routes (Milestones 3-8) */}
         {PROTECTED_APP_PATHS.map((protectedPath) => (
           <Route
             key={protectedPath}
-            path={protectedPath}
+            path={
+              protectedPath === "/learning"
+                ? "/learning/*"
+                : protectedPath === "/assessments"
+                  ? "/assessments/*"
+                  : protectedPath === "/intelligence"
+                    ? "/intelligence/*"
+                    : protectedPath === "/roadmap"
+                      ? "/roadmap/*"
+                      : protectedPath
+            }
             element={
               DevPreviewShell ? (
-                <Suspense
-                  fallback={
-                    <main
-                      className="flex min-h-screen items-center justify-center bg-ivory text-sm text-muted"
-                      aria-busy="true"
-                    >
-                      Loading preview…
-                    </main>
-                  }
-                >
+                <Suspense fallback={<RouteFallback />}>
                   <DevPreviewShell />
                 </Suspense>
               ) : (
@@ -75,6 +150,9 @@ export function AppRoutes({ authService }: AppRoutesProps) {
             }
           />
         ))}
+
+        {/* Global calm 404 fallback */}
+        <Route path="*" element={<RouteNotFound />} />
       </Routes>
     </AuthProvider>
   );

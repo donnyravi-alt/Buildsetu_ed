@@ -53,7 +53,7 @@ describe("Development-Only Preview Gate Safety", () => {
 });
 
 describe("DevPreviewShell Visual Inspection Mode", () => {
-  it("renders all 9 protected routes with clear preview banner, no fake session, and no storage writes", () => {
+  it("renders all 9 protected routes with clear preview banner, no fake session, and no storage writes", async () => {
     const setItemSpy =
       typeof window.localStorage?.setItem === "function"
         ? vi.spyOn(window.localStorage, "setItem")
@@ -67,20 +67,33 @@ describe("DevPreviewShell Visual Inspection Mode", () => {
       const { unmount } = render(
         <MemoryRouter initialEntries={[item.path]}>
           <Routes>
-            <Route path={item.path} element={<DevPreviewShell />} />
+            <Route
+              path={
+                item.path === "/learning"
+                  ? "/learning/*"
+                  : item.path === "/assessments"
+                    ? "/assessments/*"
+                    : item.path === "/intelligence"
+                      ? "/intelligence/*"
+                      : item.path === "/roadmap"
+                        ? "/roadmap/*"
+                        : item.path
+              }
+              element={<DevPreviewShell />}
+            />
           </Routes>
         </MemoryRouter>
       );
 
+      expect(
+        await screen.findByRole("heading", { level: 1, name: item.pageTitle })
+      ).toBeInTheDocument();
       expect(
         screen.getByText(/PREVIEW MODE — NOT AUTHENTICATED/i)
       ).toBeInTheDocument();
       expect(
         screen.getByRole("link", { name: /Return to landing page/i })
       ).toHaveAttribute("href", "/");
-      expect(
-        screen.getByRole("heading", { level: 1, name: item.pageTitle })
-      ).toBeInTheDocument();
       expect(
         screen.queryByRole("button", { name: /Sign Out/i })
       ).not.toBeInTheDocument();
@@ -101,7 +114,21 @@ describe("DevPreviewShell Visual Inspection Mode", () => {
       <MemoryRouter initialEntries={["/dashboard"]}>
         <Routes>
           {PROTECTED_APP_PATHS.map((p) => (
-            <Route key={p} path={p} element={<DevPreviewShell />} />
+            <Route
+              key={p}
+              path={
+                p === "/learning"
+                  ? "/learning/*"
+                  : p === "/assessments"
+                    ? "/assessments/*"
+                    : p === "/intelligence"
+                      ? "/intelligence/*"
+                      : p === "/roadmap"
+                        ? "/roadmap/*"
+                        : p
+              }
+              element={<DevPreviewShell />}
+            />
           ))}
         </Routes>
       </MemoryRouter>

@@ -1,5 +1,8 @@
 import "@testing-library/jest-dom";
+import { configure } from "@testing-library/react";
 import { vi } from "vitest";
+
+configure({ asyncUtilTimeout: 8000 });
 
 const mockGradient = {
   addColorStop: vi.fn(),

@@ -1,6 +1,6 @@
 # BuildSetu — Development State Snapshot
 
-> **Last Updated:** 2026-12-25
+> **Last Updated:** 2026-12-26
 > **Purpose:** Exact Git, phase, and task handoff state for seamless continuation across sessions or accounts.
 
 ---
@@ -9,32 +9,34 @@
 - **Repository Path:** `c:\Users\donny\Downloads\BuildSetu_GitHub_Scaffold\BuildSetu`
 - **Remote (`origin`):** `https://github.com/donnyravi-alt/Buildsetu_ed.git`
 - **Current Branch:** `feature/frontend`
-- **HEAD Commit:** `4f6b189` (`feat(frontend): implement ASCENDARY landing page, sticky cinematic intro, and rebranding`; branched from `main` at `6ab7f5c`)
+- **HEAD Commit (Pushed):** `3d89344` (`docs(ledger): record Milestone 1–4 frontend commits`; pushed to `origin/feature/frontend`)
 - **Active Brand Identity:** **ASCENDARY** *(rebranded from SkillBridge AI; philosophy: `DISCOVER → DEVELOP → DEMONSTRATE → RISE`)*
 - **Uncommitted Changes on `feature/frontend` (No Commit/Push Performed):**
-  - Modified: `docs/project/DEVELOPMENT_STATE.md`, `docs/architecture/frontend-architecture.md`, `frontend/src/app/App.tsx`, `frontend/src/features/dashboard/DashboardShell.tsx`, `frontend/src/features/landing/EarlyAccessPlaceholder.tsx` (pre-existing from Milestone 2).
-  - Untracked: `docs/frontend/` (governance docs), `frontend/src/components/ui/workspace/`, `frontend/src/features/auth/`, `frontend/src/features/dashboard/{navigation.ts,workspace.css,components/*,pages/*}`, `frontend/src/services/`, `frontend/src/types/`, `frontend/src/vite-env.d.ts`, `frontend/tests/{AuthFlow,DashboardFoundation}.test.tsx`, `frontend/tsconfig.app.tsbuildinfo`, `frontend/tsconfig.node.tsbuildinfo`.
+  - **Shared / Modified files (M5–M9):** `docs/project/DEVELOPMENT_STATE.md`, `frontend/vite.config.ts`, `frontend/src/app/App.tsx`, `frontend/src/features/dashboard/DashboardShell.tsx`, `frontend/tests/setup.ts`, `frontend/tests/DevPreview.test.tsx`.
+  - **Milestone 5 (Learning Workspace — preserved intact):** `docs/frontend/LEARNING_WORKSPACE_IMPLEMENTATION.md`, `frontend/src/types/learning.ts`, `frontend/src/services/{learningFixtures,learningService}.ts`, `frontend/src/features/learning/`, `frontend/tests/LearningWorkspace.test.tsx`.
+  - **Milestone 6 (Assessment Workspace — preserved intact):** `docs/frontend/ASSESSMENT_WORKSPACE_IMPLEMENTATION.md`, `frontend/src/types/assessment.ts`, `frontend/src/services/{assessmentFixtures,assessmentService}.ts`, `frontend/src/features/assessments/`, `frontend/tests/AssessmentWorkspace.test.tsx`.
+  - **Milestone 7 (Skill Intelligence Centre — preserved intact):** `docs/frontend/SKILL_INTELLIGENCE_IMPLEMENTATION.md`, `frontend/src/types/intelligence.ts`, `frontend/src/services/{intelligenceFixtures,intelligenceService}.ts`, `frontend/src/features/intelligence/`, `frontend/tests/SkillIntelligence.test.tsx`.
+  - **Milestone 8 (Supporting Pages — preserved intact):** `docs/frontend/SUPPORTING_PAGES_IMPLEMENTATION.md`, `frontend/src/types/{roadmap,progress,achievement,profile,settings}.ts`, `frontend/src/services/{roadmapService,progressService,achievementService,profileService,settingsService}.ts`, `frontend/src/features/{roadmap,progress,achievements,profile,settings}/`, `frontend/tests/SupportingPages.test.tsx`.
+  - **Milestone 9 (Full Frontend Integration & QA — completed locally):** `docs/frontend/FULL_INTEGRATION_QA_REPORT.md`, route-level `React.lazy` + `<Suspense>` code splitting in `App.tsx` and `DashboardShell.tsx`, Rollup `manualChunks` in `vite.config.ts`, global `RouteNotFound` (`*`) fallback in `App.tsx`, async test configuration in `tests/setup.ts`, updated `tests/DevPreview.test.tsx`, and end-to-end `frontend/tests/FullIntegration.test.tsx`.
   - Video assets present: master film & logo poster in `frontend/video-production/dist/` (`ascendary-intro.mp4`, `ascendary-intro-poster.webp`); scrub-optimized web assets in `frontend/public/assets/video/`. SVG logos (`*.svg`): **Pending from owner** (raster reference JPEG only).
 
 ## 2. Current Phase, Milestone & Task
 - **Current Phase:** `FRONTEND DEVELOPMENT`
-- **Current Milestone:** `MILESTONES 1–4 IMPLEMENTED — MILESTONE 4 (STUDENT DASHBOARD) AWAITING OWNER VISUAL APPROVAL`
-- **Current Task:** `PRE-COMMIT CLEANUP COMPLETE (AWAITING OWNER APPROVAL TO STAGE/COMMIT)`
-  - Built modular Student Dashboard at `/dashboard` (`StudentDashboardPage` + 8 focused components under `frontend/src/features/dashboard/components/student/`: `DashboardHeader`, `NextStepSection`, `AssessmentSnapshot`, `JourneyOverview`, `SkillOverviewSection`, `RecentActivitySection`, `ProgressMilestones`, `QuickNavigation`).
-  - Added typed contracts (`frontend/src/types/dashboard.ts`) and clean data boundary (`frontend/src/services/dashboardService.ts`) aligned strictly to approved endpoints in `docs/architecture/api-contracts.md` with honest empty defaults (zero fabricated scores, streaks, badges, percentages, or activity).
-  - Removed unused `DashboardFoundationPage.tsx`; documented Milestone 4 in `docs/frontend/STUDENT_DASHBOARD_IMPLEMENTATION.md`.
-  - **Temporary Dev-Only Preview Preserved:** `frontend/src/features/dev-preview/` + `frontend/tests/DevPreview.test.tsx` (double-gated by `import.meta.env.DEV === true && import.meta.env.VITE_DEV_PREVIEW === "true"`; excluded from production bundles).
-  - **Hygiene & Governance Sync:** Added `*.tsbuildinfo` to `.gitignore`; synced `MEMORY.md`, `docs/architecture/frontend-architecture.md`, `docs/project/DEVELOPMENT_STATE.md`, and `docs/frontend/MASTER_FRONTEND_CONTROL.md` (preserving original `4f6b189` historical baseline and updating lifecycle target to **400+ meaningful Conventional Commits**).
-  - **Implemented vs. Planned:** Frontend Milestones 1–4 + frozen landing page (`/`) implemented; Milestones 5–9, `backend/`, `database/`, `ai-ml/`, and `infrastructure/` remain planned / not implemented.
+- **Current Milestone:** `MILESTONE 9 COMPLETE — FULL FRONTEND INTEGRATION AND QA (AWAITING OWNER APPROVAL)`
+- **Current Task:** `MILESTONE 9 REPORT DELIVERED (STOPPED BEFORE VISUAL REFINEMENT / BACKEND)`
+  - Audited all `44` internal route targets across `frontend/src/` and confirmed `0` broken static links.
+  - Added route-level `React.lazy` + `<Suspense>` code splitting (`App.tsx`, `DashboardShell.tsx`), Rollup vendor `manualChunks` (`vite.config.ts`), and global `<Route path="*" element={<RouteNotFound />} />` (`App.tsx`).
+  - Added `FullIntegration.test.tsx` (`3` end-to-end & landmark tests) and configured `asyncUtilTimeout: 8000` in `tests/setup.ts`.
+  - Documented full results in `docs/frontend/FULL_INTEGRATION_QA_REPORT.md`.
 - **Latest Verified Checks (`frontend/`):**
   - `npm run typecheck` (`tsc --noEmit`): **PASS (`0` errors)**
   - `npm run lint` (`eslint .`): **PASS (`0` errors, `0` warnings)**
-  - `npm test` (`vitest run`): **PASS (`37/37` tests across 5 files: `LandingPage.test.tsx` 8, `StudentDashboard.test.tsx` 6, `DashboardFoundation.test.tsx` 7, `AuthFlow.test.tsx` 12, `DevPreview.test.tsx` 4)**
-  - `npm run build` (`tsc -b && vite build`): **PASS (`3.79s`, CSS `51.72 kB`, JS `421.70 kB`; `0` preview strings/chunks)**
-  - **Browser QA (Headless Edge):** Verified all 5 viewports (`1440×900`, `1280×800`, `768×1024`, `390×844`, `360×800`) in dev preview (`bannerVisible: true`, `greetingNeutral: true`, `noFakePercents: true`, `hasSignOut: false`, `overflow: false`), Quick Navigation (`/intelligence`), production `/dashboard` redirect (`/login?next=%2Fdashboard`), and `/` landing regression (`hasSticky: true`, `hasCompare: true`, `hasForestFooter: true`, `overflow: false`). `consoleErrors: []`.
+  - `npm test` (`vitest run`): **PASS (`85/85` tests across `10/10` files: `LandingPage` 8, `StudentDashboard` 6, `LearningWorkspace` 6, `AuthFlow` 12, `SkillIntelligence` 12, `SupportingPages` 13, `AssessmentWorkspace` 14, `DashboardFoundation` 7, `DevPreview` 4, `FullIntegration` 3)**
+  - `npm run build` (`tsc -b && vite build`): **PASS (`3.96s`, `1785` modules; ZERO `>500 kB` chunk warnings; main `index` JS `82.65 kB` down from `733.56 kB`; max chunk `vendor-react` `182.18 kB`; `0` preview strings/chunks)**
+  - **Browser QA (Headless Edge `headless: "new"`):** `45/45` route × viewport checks (`dashboard`, `learningLesson`, `assessmentWorkspace`, `intelligence`, `roadmap`, `progress`, `achievements`, `profile`, `settings` across `1440×900`, `1280×800`, `768×1024`, `390×844`, `360×800`) passed `overflow: false`; verified sidebar collapse (`aria-expanded: "false"`), mobile drawer `Escape` close, global `404` fallback, `/` landing 6-chunk initial fetch (`hasSticky`, `hasCompare`, `hasForestFooter`), and production guard redirects to `/login` on all 9 protected/nested routes (`consoleErrors: []`).
 - **Blocked / Unverified Until Backend Exists:**
-  - Live FastAPI auth/session/OAuth, `/api/v1/readiness`, `/api/v1/gaps`, `/api/v1/learning/recommendations`, `/api/v1/diagnostics`, `/api/v1/submissions`, physical iOS/Android touch QA, and CodeRabbit/GSD/Ralph Loop CLIs (not installed locally).
+  - Live FastAPI auth/session/OAuth, `/api/v1/profile`, `/api/v1/readiness`, `/api/v1/gaps`, `/api/v1/learning/recommendations`, `/api/v1/questions`, `/api/v1/diagnostics/attempts`, `/api/v1/submissions`, `/api/v1/jobs/{id}`, AI service `/v1/diagnose`, plus unspecified roadmap/achievement/certificate/settings persistence contracts; physical iOS/Android touch QA; owner visual review; and CodeRabbit/GSD/Ralph Loop CLIs.
 
 ## 3. Scope Restrictions & Next Action
-- **Restrictions:** Landing page `/` remains **FROZEN**; auth & dev preview safety preserved; dark/light mode toggle remains deferred post-Milestone-9; backend/database/AI-ML untouched; no Git commits/pushes/merges without owner approval; do not begin Milestone 5 (Learning Workspace) until Milestone 4 is approved.
-- **Exact Next Action:** Await owner review and approval of Milestone 4 before starting **Milestone 5 — Learning Workspace**.
+- **Restrictions:** Landing page `/` remains **FROZEN**; auth & all Milestones 4–9 modules preserved; dark/light mode global theming & global visual refinement remain deferred pending owner go-ahead; backend/database/AI-ML untouched; no Git commits/pushes/merges without owner approval.
+- **Exact Next Action:** Await owner review and approval of **Milestone 9 — Full Frontend Integration and QA** (and checkpoint commit decision for M5–M9) before beginning the visual refinement phase or backend work.
